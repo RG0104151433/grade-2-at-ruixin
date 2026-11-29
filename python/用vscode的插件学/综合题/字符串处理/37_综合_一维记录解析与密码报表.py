@@ -75,7 +75,68 @@
 # -------- 请先补全下方函数体，再在下方完成主程序 --------
 def caesar_shift(text, shift):
     # 请在下面写你的代码，返回加密后的新字符串 str：
-    pass
+    encrypted = ""
+    for c in text :
+        if c.islower() or c.isupper() :
+            base = ord('a') if c.islower() else ord('A')
+            cur = chr((ord(c) - base + shift) % 26 + base)
+        else :
+            cur = c
+        encrypted += cur
+    return encrypted
 
 
 # 请在下面继续写主程序：
+key_word = input().strip()
+shift = 0
+for c in key_word :
+    shift += ord(c)
+shift %= 26
+
+log = []
+refined_log = []
+total_log = 0
+bad = 0
+while True :
+    cur = input()
+    if not cur :
+        break
+    log.append(cur)
+    total_log += 1
+for tmp in log :
+    # 要确认长度再解包
+    part = tmp.split('|')
+    if len(part) != 3 :
+        bad += 1
+        continue
+    Name, Sector, Point = tmp.split('|')
+    name = Name.strip()
+    sector = Sector.strip()
+    point = Point.strip()
+    if not name or not sector or not (point.isdecimal() and point.isascii()) or not 0 <= int(point) <= 100 :
+        bad += 1
+        continue
+    refined_log.append([name, sector, int(point)])
+refined_log.sort(key=lambda x: (-x[2], x[0]))
+
+print(f"SHIFT={shift} VALID={total_log - bad} BAD={bad}")
+
+if not refined_log :
+    print("EMPTY_REPORT")
+else :
+    table = str.maketrans("0123456789", "**********")
+    total_point = 0
+    names = []
+    for cur in refined_log :
+        cur_shift = 0
+        for c in key_word :
+            cur_shift += ord(c)
+        cur_shift %= 26
+        print(f"[{cur[0]:10}|{cur[1].translate(table):^10}|{int(cur[2]):4}|{caesar_shift(cur[0], cur_shift)}]")
+        total_point += int(cur[2])
+        names.append(cur[0])
+
+    print(f"AVG={total_point / (total_log - bad):.2f} NAMES={'/'.join(names)}")
+
+# 思考1："Alice | dev-1 | 95 | extra" 含 3 个竖线，split('|') 后长度为 4，会在段数校验 `len(part) != 3` 处被拦截归入 BAD（避免解包报错）；"Alice |   | 80" 切分后虽然有 3 段，但中间段 `.strip()` 后变成空串 `""`，会在非空校验 `not sector` 处被拦截归入 BAD。
+# 思考2：排序关键字 `(-x[2], x[0])` 只依赖分数与清洗后姓名（脱敏仅在输出时进行），且 Python 的 `list.sort()` 采用稳定排序，即使分数和姓名都相同也会严格保持输入先后顺序；若要求超长名字自动截断前 10 位，应将格式说明符改为 `{cur[0]:<10.10}`（`.10` 控制最大截断长度，`10` 保证不足时补齐 10 格）。

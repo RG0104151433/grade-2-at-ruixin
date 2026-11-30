@@ -53,3 +53,62 @@
 # 保存后按 Ctrl+Shift+B 评测，或告诉我“检查第38题”。
 #
 # 请在下面写你的代码：
+raw = input().strip()
+text = input()
+roman = input()
+plain, cipher = input().split()
+
+cleaning = []
+for c in raw :
+    if c.isascii() :
+        if c.isalpha() :
+            cleaning.append(c.lower())
+        elif c.isalnum() :
+            cleaning.append(c)
+        else :
+            continue
+clean = "".join(cleaning)
+print("YES" if cleaning[::-1] == cleaning else "NO", clean if clean else "EMPTY")
+
+compress = []
+cnt = 1
+cur = text[0]
+for i in range(len(text)) :
+    if i > 0 :
+        if text[i] != text[i - 1] :
+            compress.append(cur)
+            compress.append(str(cnt))
+            cnt = 1
+            cur = text[i]
+        else :
+            cnt += 1
+    if i == len(text) - 1 :
+        compress.append(cur)
+        compress.append(str(cnt))
+print(''.join(compress))
+
+table = str.maketrans("IVXLCDM", "abcdefg")
+cal_roman = roman.translate(table)
+result = 0
+for i in range(len(cal_roman)) :
+    worth = 10 ** ((ord(cal_roman[i]) - ord('a')) // 2) * (1 if (ord(cal_roman[i]) - ord('a')) % 2 == 0 else 5)
+    if i + 1 < len(roman) :
+        if cal_roman[i] < cal_roman[i + 1] :
+            result -= worth
+        else :
+            result += worth
+    else :
+        result += worth
+print(result)
+
+dif = -1
+for i in range(len(plain)) :
+    if dif != -1 and (ord(cipher[i]) - ord(plain[i])) % 26 != dif :
+        dif = -1
+        break
+    else :
+        dif = (ord(cipher[i]) - ord(plain[i])) % 26
+print(dif)
+
+# 思考1：因为游程压缩是在“发现当前字符与上一段字符不同”的切换边界才把上一段提交写入结果，而字符串的最后一段后面已经没有新字符能触发这种切换（比如 "aaabcc" 的最后一个 'c' 后面是字符串结尾），所以循环结束时当前统计的 (cur, cnt) 还留在变量里；必须在循环末尾（或当 i == len(text) - 1 时）额外补一次提交，否则最后一段（以及只有 1 个字符的字符串）都会丢失。
+# 思考2：罗马字符只有固定的 7 个符号，不用字典 dict 也能通过平行序列查表或编码映射直接得到每个字符对应的面值并比较大小（如本题用 `str.maketrans("IVXLCDM", "abcdefg")` 既按面值升序映射成 `'a'..'g'`，又能由索引直接算面值）；由于合法罗马数字中所有左减特例（IV/IX/XL/XC/CD/CM）都恰好表现为“当前位面值 < 下一位面值”，一次从左到右扫描即可处理全部情况。以 "MCMIV" 为例：第 0 位 M(1000)>=C(100) 得 +1000；第 1 位 C(100)<M(1000) 得 -100；第 2 位 M(1000)>=I(1) 得 +1000；第 3 位 I(1)<V(5) 得 -1；最后第 4 位 V(5) 得 +5，合计 1000 - 100 + 1000 - 1 + 5 = 1904。

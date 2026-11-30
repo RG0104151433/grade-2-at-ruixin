@@ -1,0 +1,58 @@
+{
+  "title": "集合运算与原地更新陷阱",
+  "solution": "../../基础题/元组字典与集合/40_集合运算与原地更新陷阱.py",
+  "comparison": "exact",
+  "timeout_seconds": 2,
+  "cases": [
+    {
+      "name": "01 样例课程标签与frozenset",
+      "input": "py math ds py\nmath algo\nalgo java\nabca\n",
+      "expected": "algo,ds,math,py | math | ds,py | algo,ds,py\nFalse False False False\nalgo,math | 3\nalgo,math\n3 False\n"
+    },
+    {
+      "name": "02 双空行测试set()非字典",
+      "input": "\n\npy java\nhello\n",
+      "expected": "NONE | NONE | NONE | NONE\nTrue False True True\nNONE | 0\nNONE\n2 True\n"
+    },
+    {
+      "name": "03 sa是sb真子集与group合并",
+      "input": "a b\na b c\nc b\nabc\n",
+      "expected": "a,b,c | a,b | NONE | c\nTrue True False False\na,c | 2\nNONE\n2 True\n"
+    },
+    {
+      "name": "04 sa与sb完全相等且fc与sa相同",
+      "input": "x y z\nz x y\nw x\nxyz\n",
+      "expected": "x,y,z | x,y,z | NONE | NONE\nTrue False True False\ny,z | 3\nNONE\n1 True\n"
+    },
+    {
+      "name": "05 互不相交且drop_tag不存在",
+      "input": "java cpp go\nrust python\nrust ruby\naabbcc\n",
+      "expected": "cpp,go,java,python,rust | NONE | cpp,go,java | cpp,go,java,python,rust\nFalse False False True\nrust | 3\njava\n3 False\n"
+    },
+    {
+      "name": "06 sa为空而sb非空且含长词a",
+      "input": "\ndata ml ai\ndata none\nxyza\n",
+      "expected": "ai,data,ml | NONE | NONE | ai,data,ml\nTrue True False True\ndata | 0\ndata\n3 True\n"
+    },
+    {
+      "name": "07 add与drop为同一标签且不在sa中",
+      "input": "code test\nrun test\nnew new\n12345\n",
+      "expected": "code,run,test | test | code | code,run\nFalse False False False\ntest | 2\nNONE\n3 False\n"
+    },
+    {
+      "name": "08 sa超集sb且sa|sb恰等于sa在group中",
+      "input": "alpha beta gamma\nbeta\ndelta gamma\nxyz\n",
+      "expected": "alpha,beta,gamma | beta | alpha,gamma | alpha,gamma\nFalse False True False\nbeta | 3\nalpha,beta,gamma\n3 True\n"
+    },
+    {
+      "name": "09 重复元素大量去重与单字符标签",
+      "input": "a a b aa aaa\na b aaa bbb\nbb aa\na\n",
+      "expected": "a,aa,aaa,b,bbb | a,aaa,b | aa | aa,bbb\nFalse False False False\na,aaa,b | 4\naaa\n3 False\n"
+    },
+    {
+      "name": "10 sc更新后变为空集而sa保留",
+      "input": "art music\nmath code\nfilm dance\nbanana\n",
+      "expected": "art,code,math,music | NONE | art,music | art,code,math,music\nFalse False False True\nNONE | 2\nart,math\n3 False\n"
+    }
+  ]
+}

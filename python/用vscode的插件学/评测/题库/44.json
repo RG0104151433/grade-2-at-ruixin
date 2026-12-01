@@ -1,0 +1,68 @@
+{
+  "title": "挑战_复合容器边界与冲突仲裁",
+  "solution": "../../挑战题/元组字典与集合/44_挑战_复合容器边界与冲突仲裁.py",
+  "comparison": "exact",
+  "timeout_seconds": 2,
+  "cases": [
+    {
+      "name": "01 样例配置合并无向边与技能仲裁",
+      "input": "auth|timeout=30\nnet|retry=3\n\nauth|timeout=+5\ncache|size=64\n\nAlice Bob\nBob Alice\nAlice Alice\nCarol Bob\n\npy sql\nAlice:py,sql,ml;Bob:py;Carol:sql,py,go;Dave:\n",
+      "expected": "auth:timeout=35 | cache:size=64 | net:retry=3 | BASE_INTACT=True\nEDGES=2 TOP=Alice-Bob:2\nCOMMON=NONE | MISSING=NONE\nBEST=Alice EXTRA=ml\n"
+    },
+    {
+      "name": "02 全空段输入与EMPTY_CFG",
+      "input": "\n\n\n\n\n\n",
+      "expected": "EMPTY_CFG | BASE_INTACT=True\nEDGES=0 TOP=NONE\nCOMMON=NONE | MISSING=NONE\nBEST=NONE\n"
+    },
+    {
+      "name": "03 仅基准无补丁且所有边均为自环",
+      "input": "api|port=8080\n\n\nU1 U1\nU2 U2\n\njava\nTim:py,go;Ann:c\n",
+      "expected": "api:port=8080 | BASE_INTACT=True\nEDGES=0 TOP=NONE\nCOMMON=NONE | MISSING=java\nBEST=NONE\n"
+    },
+    {
+      "name": "04 负增量减至负数与仅补丁新建模块",
+      "input": "core|limit=10\n\ncore|limit=-15\ndb|pool=8\n\nX Y\n\n\nBob:py;Alice:go\n",
+      "expected": "core:limit=-5 | db:pool=8 | BASE_INTACT=True\nEDGES=1 TOP=X-Y:1\nCOMMON=NONE | MISSING=NONE\nBEST=Alice EXTRA=go\n"
+    },
+    {
+      "name": "05 多边同频取最小有序对与反向累加",
+      "input": "m|a=1\n\nm|a=+2\n\nZoe Amy\nBob Dan\nAmy Zoe\nDan Bob\n\ncpp\nLin:cpp;Han:cpp,rust\n",
+      "expected": "m:a=3 | BASE_INTACT=True\nEDGES=2 TOP=Amy-Zoe:2\nCOMMON=cpp | MISSING=NONE\nBEST=Lin EXTRA=NONE\n"
+    },
+    {
+      "name": "06 精准0多余技能胜出",
+      "input": "s|x=0\n\n\nA B\n\npy sql\nNeo:py,sql,ml;Ada:sql,py;Bob:py,sql,go\n",
+      "expected": "s:x=0 | BASE_INTACT=True\nEDGES=1 TOP=A-B:1\nCOMMON=py,sql | MISSING=NONE\nBEST=Ada EXTRA=NONE\n"
+    },
+    {
+      "name": "07 多余技能数量相同按姓名字典序",
+      "input": "x|k=5\n\nx|k=-5\n\nU V\n\ngo\nZack:go,a;Amy:go,b;Ben:go,c\n",
+      "expected": "x:k=0 | BASE_INTACT=True\nEDGES=1 TOP=U-V:1\nCOMMON=go | MISSING=NONE\nBEST=Amy EXTRA=b\n"
+    },
+    {
+      "name": "08 技能重复且含Dave:空技能集",
+      "input": "a|b=1\n\n\nP Q\nQ P\n\nml\nEve:;Mia:ml,ml,dl;Leo:ml,cv\n",
+      "expected": "a:b=1 | BASE_INTACT=True\nEDGES=1 TOP=P-Q:2\nCOMMON=NONE | MISSING=NONE\nBEST=Leo EXTRA=cv\n"
+    },
+    {
+      "name": "09 候选人全员共同技能与部分紧缺",
+      "input": "c|n=2\n\nc|n=+8\n\nA C\nB C\nC A\n\npy sql k8s rust\nU1:py,sql,go;U2:py,java;U3:py,sql\n",
+      "expected": "c:n=10 | BASE_INTACT=True\nEDGES=2 TOP=A-C:2\nCOMMON=py | MISSING=k8s,rust\nBEST=NONE\n"
+    },
+    {
+      "name": "10 无人满足BEST=NONE与全紧缺",
+      "input": "m1|k1=10\nm1|k2=20\n\nm1|k1=+1\nm2|k3=3\n\nE F\n\ndocker k8s\nSam:py,git;Max:py,sql\n",
+      "expected": "m1:k1=11,k2=20 | m2:k3=3 | BASE_INTACT=True\nEDGES=1 TOP=E-F:1\nCOMMON=py | MISSING=docker,k8s\nBEST=NONE\n"
+    },
+    {
+      "name": "11 空req所有候选人满足取最少技能者",
+      "input": "cfg|v=1\n\ncfg|v=+0\n\nX Y\n\n\nZed:a,b;Amy:;Bob:c\n",
+      "expected": "cfg:v=1 | BASE_INTACT=True\nEDGES=1 TOP=X-Y:1\nCOMMON=NONE | MISSING=NONE\nBEST=Amy EXTRA=NONE\n"
+    },
+    {
+      "name": "12 无候选人COMMON和MISSING校验",
+      "input": "base|x=7\n\nbase|x=+3\n\nP Q\n\npy go\n\n",
+      "expected": "base:x=10 | BASE_INTACT=True\nEDGES=1 TOP=P-Q:1\nCOMMON=NONE | MISSING=go,py\nBEST=NONE\n"
+    }
+  ]
+}

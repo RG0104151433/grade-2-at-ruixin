@@ -1,0 +1,68 @@
+{
+  "title": "综合_词频分组与多表关联报表",
+  "solution": "../../综合题/元组字典与集合/43_综合_词频分组与多表关联报表.py",
+  "comparison": "exact",
+  "timeout_seconds": 2,
+  "cases": [
+    {
+      "name": "01 样例词频2与dev跨部门查询",
+      "input": "2\nPython, is great! Python & data;\ndata is fun.\n\ndev | Alice | 90\ndev | Bob | 80\nbad_line\nqa | Alice | 100\ndev | Alice | 90\n\ndev\n",
+      "expected": "WORD_TOP=data:2,is:2\nRECORDS VALID=4 BAD=1 DEPTS=dev,qa\n[dev:Alice,Bob | avg=86.67 | star=Alice]\n[qa:Alice | avg=100.00 | star=Alice]\nQUERY dev: MEMBERS=2 CROSS=1\n"
+    },
+    {
+      "name": "02 空文本段与全无效记录",
+      "input": "3\n\nbad|1\n | Alice | 80\nqa | Bob | 101\nqa | Eve | -1\n\nqa\n",
+      "expected": "EMPTY_TEXT\nRECORDS VALID=0 BAD=4 DEPTS=NONE\nQUERY qa: NOT_FOUND\n"
+    },
+    {
+      "name": "03 仅单字符标点文本得EMPTY_TEXT与无记录",
+      "input": "5\na, b! c? 1.\n\n\nhr\n",
+      "expected": "EMPTY_TEXT\nRECORDS VALID=0 BAD=0 DEPTS=NONE\nQUERY hr: NOT_FOUND\n"
+    },
+    {
+      "name": "04 top_n大于词数且标点粘连词切分",
+      "input": "10\nhello,world! HELLO...python:2026\n\nops | Jack | 0\nops | Amy | 100\n\nops\n",
+      "expected": "WORD_TOP=hello:2,2026:1,python:1,world:1\nRECORDS VALID=2 BAD=0 DEPTS=ops\n[ops:Amy,Jack | avg=50.00 | star=Amy]\nQUERY ops: MEMBERS=2 CROSS=0\n"
+    },
+    {
+      "name": "05 star个人均分同分取字典序最小姓名",
+      "input": "1\ngo go rust\n\neng | Zack | 90\neng | Amy | 90\n\neng\n",
+      "expected": "WORD_TOP=go:2\nRECORDS VALID=2 BAD=0 DEPTS=eng\n[eng:Amy,Zack | avg=90.00 | star=Amy]\nQUERY eng: MEMBERS=2 CROSS=0\n"
+    },
+    {
+      "name": "06 跨部门均分拉高star选择",
+      "input": "2\ncode test code\n\ndev | Tom | 70\ndev | Leo | 75\nqa | Tom | 100\n\ndev\n",
+      "expected": "WORD_TOP=code:2,test:1\nRECORDS VALID=3 BAD=0 DEPTS=dev,qa\n[dev:Leo,Tom | avg=72.50 | star=Tom]\n[qa:Tom | avg=100.00 | star=Tom]\nQUERY dev: MEMBERS=2 CROSS=1\n"
+    },
+    {
+      "name": "07 多部门无交叉成员CROSS=0",
+      "input": "2\nalpha beta alpha\n\nd1 | U1 | 60\nd2 | U2 | 80\nd3 | U3 | 90\n\nd2\n",
+      "expected": "WORD_TOP=alpha:2,beta:1\nRECORDS VALID=3 BAD=0 DEPTS=d1,d2,d3\n[d1:U1 | avg=60.00 | star=U1]\n[d2:U2 | avg=80.00 | star=U2]\n[d3:U3 | avg=90.00 | star=U3]\nQUERY d2: MEMBERS=1 CROSS=0\n"
+    },
+    {
+      "name": "08 查询部门全员均在多部门交叉",
+      "input": "3\none two three one two\n\na | P1 | 80\na | P2 | 90\nb | P1 | 85\nc | P2 | 95\n\na\n",
+      "expected": "WORD_TOP=one:2,two:2,three:1\nRECORDS VALID=4 BAD=0 DEPTS=a,b,c\n[a:P1,P2 | avg=85.00 | star=P2]\n[b:P1 | avg=85.00 | star=P1]\n[c:P2 | avg=95.00 | star=P2]\nQUERY a: MEMBERS=2 CROSS=2\n"
+    },
+    {
+      "name": "09 同频多词字典序排序截断",
+      "input": "2\nzebra apple mango\n\nsec | Neo | 88\n\nsec\n",
+      "expected": "WORD_TOP=apple:1,mango:1\nRECORDS VALID=1 BAD=0 DEPTS=sec\n[sec:Neo | avg=88.00 | star=Neo]\nQUERY sec: MEMBERS=1 CROSS=0\n"
+    },
+    {
+      "name": "10 合法0分与100分边界及多竖线拦截",
+      "input": "1\nhi hi\n\nfin | A | 0\nfin | B | 100\nfin | C | 50 | extra\nfin | D | 99.5\n\nfin\n",
+      "expected": "WORD_TOP=hi:2\nRECORDS VALID=2 BAD=2 DEPTS=fin\n[fin:A,B | avg=50.00 | star=B]\nQUERY fin: MEMBERS=2 CROSS=0\n"
+    },
+    {
+      "name": "11 单个部门单人多次记录均值计算",
+      "input": "2\nml ai ml dl ai ml\n\nai | Ada | 80\nai | Ada | 95\nai | Ada | 90\n\nai\n",
+      "expected": "WORD_TOP=ml:3,ai:2\nRECORDS VALID=3 BAD=0 DEPTS=ai\n[ai:Ada | avg=88.33 | star=Ada]\nQUERY ai: MEMBERS=1 CROSS=0\n"
+    },
+    {
+      "name": "12 首尾空白记录清理与非空格查询",
+      "input": "3\n  Test: test; TEST!  \n\n  core  |  Ben  |  77  \n  core  |  Ben  |  80  \n  ops   |  Ben  |  70  \n\nmissing_dept\n",
+      "expected": "WORD_TOP=test:3\nRECORDS VALID=3 BAD=0 DEPTS=core,ops\n[core:Ben | avg=78.50 | star=Ben]\n[ops:Ben | avg=70.00 | star=Ben]\nQUERY missing_dept: NOT_FOUND\n"
+    }
+  ]
+}

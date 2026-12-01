@@ -7,6 +7,7 @@
 #
 # 1. 集合创建、{} vs set() 与核心特征（返回 set）：
 #    - 集合是无序、元素互异（自动去重）的可变容器；不支持下标/切片（s[0] 报 TypeError），成员检测 x in s -> bool 速度极快；
+#    - len(s) -> int：通用内置函数，返回集合 s 当前不重复元素的个数（对 str/list/tuple/set/frozenset/dict 均通用）；
 #    - ⚠️ **空集合大坑**：{} 创建的是空字典 dict，创建空集合**必须写成 set()**！
 #    - set(iterable) -> set：把字符串/列表/元组等可迭代对象去重转为集合（传入字典时仅收集字典的**键**）；
 #    - 集合推导式：{expr for x in iterable if cond} -> set；
@@ -27,7 +28,8 @@
 #    - s.add(elem) -> None：加入 1 个元素；
 #    - s.remove(elem) -> None vs s.discard(elem) -> None：存在时均删去；**不存在时 remove 报 KeyError，discard 静默不报错**；
 #    - s.pop() -> elem：随机弹出并返回 1 个元素，**空集合调用报 KeyError**；
-#    - s.clear() -> None（清空为 set()）；s.copy() -> set（返回浅拷贝新集合）。
+#    - s.clear() -> None（清空为 set()）；
+#    - **独立副本 vs 直接赋值（重要）**：直接写 sc = sa 只是起别名，两者指向同一个集合，修改 sc 会连原集合 sa 一起改坏！需要独立修改而不影响原集合时，必须写成 sc = sa.copy() -> set（或 set(sa)）创建新集合副本。
 #    - **四大原地更新方法（全部原地改原集合、返回 None，切勿写成 A = A.update(B)！）**：
 #      * A.update(*others)（等价 |=，传入字典时只添加其键）
 #      * A.intersection_update(*others)（等价 &=）
@@ -35,10 +37,22 @@
 #      * A.symmetric_difference_update(other)（等价 ^=）
 #
 # 4. 不可变集合 frozenset(iterable=()) -> frozenset：
-#    - 不可增删修改（没有 add/remove/update 等方法），但支持只读数学运算与关系判断；
-#    - 因为不可变（可哈希），可以作为元素放进外层集合 set 中，或用作字典的键！
+#    - 与 set() 的核心区别：frozenset 构造好后内容锁死、不可增删修改（没有 add/remove/update/pop/clear 方法，调用会报 AttributeError），
+#      但它保留全部只读运算与查询（|、&、-、^、in、len()、<=、issubset 等，数学运算返回新的 frozenset）；
+#    - 构造与字符串拆字注意：
+#      * frozenset() -> 空不可变集合（直接 print 会印成 frozenset()）；
+#      * frozenset(sa) -> 把已有集合 sa 冻结成不可变副本（print 印成 frozenset({'a', 'b'})）；
+#      * frozenset(text) -> 因字符串可迭代，直接传 text 会拆成去重字符集（如 "abca" 得 frozenset({'a', 'b', 'c'})）；若写成 frozenset([text]) 则变成只含整个单词的 1 元集合。
+#    - 为什么第 5 步必须先转成 frozenset 再放进 group？
+#      * 普通集合 set 是可变的（不可哈希），直接写 {sa, sb} 把集合放进另一个集合会立刻报 TypeError: unhashable type: 'set'；
+#      * frozenset 不可变（可哈希），因此可以合法放进外层集合 group = {fa, fb, fc} 中，或作为字典的键；
+#      * 放入外层集合 group 后同样遵守“元素互异自动去重”原则：内容完全相等的 frozenset（如双空行时的空 fa 和 fb）会自动合并成 1 个！
+#      * 用 frozenset(sa | sb) in group 可以判断“sa 与 sb 的并集”是否恰好等于 fa、fb、fc 中的某一个（返回 bool）。
 #
-# 5. ⚠️ 评测打印提示：集合本身无序，直接 print(s) 输出顺序随进程随机变化！按有序列表输出前请先 sorted(s)。
+# 5. ⚠️ 集合的打印形态与有序格式化技巧：
+#    - 直接 print(s) 的打印形态：非空集印成 {'a', 'b'}（随机顺序），空集合专门印成 set()（不会印 {}）；
+#    - **sorted(s) -> list**：不修改原集合，返回排序后的新列表！只写 sorted(s) 不接返回值等于没起作用；
+#    - 按“升序逗号拼接、空集输出 NONE”格式输出的标准写法：",".join(sorted(s)) if s else "NONE"。
 #
 # 输入（4 行，勿打印输入提示）：
 # 第 1 行：若干空格分隔的标签字符串 tags_a（0～20 项，**可能为空行**或有重复）。
@@ -75,3 +89,42 @@
 # 保存后按 Ctrl+Shift+B 评测，或告诉我“检查第40题”。
 #
 # 请在下面写你的代码：
+tags_a = [x for x in input().split()]
+tags_b = [x for x in input().split()]
+add_tag, drop_tag = input().split()
+text = input().strip()
+
+set_a = set(x for x in tags_a)
+set_b = set(x for x in tags_b)
+u, inter, diff, sym = set_a | set_b, set_a & set_b, set_a - set_b, set_a ^ set_b
+print(
+    ",".join(sorted(u)) if u else "NONE", "|",
+    ",".join(sorted(inter)) if inter else "NONE", "|",
+    ",".join(sorted(diff)) if diff else "NONE", "|",
+    ",".join(sorted(sym)) if sym else "NONE",
+)
+
+print(set_a <= set_b, set_a < set_b, set_a >= set_b, set_a.isdisjoint(set_b))
+
+set_c = set_a.copy()
+set_c.add(add_tag)
+set_c.discard(drop_tag)
+set_c.intersection_update(set_b)
+print(",".join(sorted(set_c)) if set_c else "NONE", '|', len(set_a))
+
+set_select = {x for x in (set_a | set_b) if len(x) >= 3 and 'a' in x}
+print(",".join(sorted(set_select)) if set_select else "NONE")
+
+fa = frozenset(set_a)
+fb = frozenset(set_b)
+fc = frozenset(text)
+group = {fa, fb, fc}
+print(len(group), frozenset(set_a | set_b) in group)
+
+# 思考1：若空行误写成 `sa = {}`，得到的是空字典 `dict`（不是集合），因此 `sa | sb` 会因类型不兼容报 `TypeError`、`sa.add('x')` 会报 `AttributeError`；若写成 `sc = sc.intersection_update(sb)`，因原地更新方法返回 `None`，`sc` 会变成 `None`，后续再对 `sc` 调用 `sorted(sc)` 或集合操作会立刻报 `TypeError`。
+# 思考2：可变集合 `set` 是不可哈希类型，直接写 `{sa, sb}` 放进外层集合会报 `TypeError: unhashable type: 'set'`；转换成不可变集合 `frozenset` 后变为可哈希对象，既能放进 `group` 让相等的子集合自动去重合并，也能作为字典的键。
+
+# 易错与问答补充（本次最小改动修复记录）：
+# 1. `sorted(s)` 返回新列表而非原地修改集合，且题目要求按逗号拼接、空集输出 `NONE`，因此不能直接 `print(集合)`（直接 `print` 非空集印 `{...}`、空集印 `set()`），应写 `",".join(sorted(s)) if s else "NONE"`。
+# 2. 安全删除应使用 `set_c.discard(drop_tag)` 而不是 `remove(drop_tag)`（元素不存在时 `remove` 会报 `KeyError`，`discard` 静默跳过）。
+# 3. 第 4 步需从并集 `set_a | set_b`（而非交集 `&`）筛选；复制独立副本优先写 `set_a.copy()`，求元素个数通用 `len(set_a)`。

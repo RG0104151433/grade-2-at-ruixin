@@ -1,0 +1,58 @@
+{
+  "title": "字典多方式构造与视图分组",
+  "solution": "../../基础题/元组字典与集合/41_字典多方式构造与视图分组.py",
+  "comparison": "exact",
+  "timeout_seconds": 2,
+  "cases": [
+    {
+      "name": "01 样例Alice更新95与分组统计",
+      "input": "Alice Bob Carol\n75 78 92\nDave Alice 95\ndev:Alice qa:Bob dev:Carol dev:Alice\n",
+      "expected": "Alice:95,Bob:78,Carol:92 | True | 3\nMISSING -1\nAlice:95 (total=2)\ndev:Alice,Carol,Alice | qa:Bob\n3 | ('dev', 'Alice') | dev:3,qa:1\n"
+    },
+    {
+      "name": "02 全部低于80输出NONE与query命中",
+      "input": "Tom Jerry\n60 79\nTom Neo 70\nhr:Tom\n",
+      "expected": "Jerry:79,Neo:70,Tom:60 | True | 3\n60 60\nNONE\nhr:Tom\n1 | ('hr', 'Tom') | hr:1\n"
+    },
+    {
+      "name": "03 第1行重复键覆盖且高分同分取最小姓名",
+      "input": "Ben Ada Ben\n90 90 85\nAda Carl 90\nsec:Ada sec:Carl ops:Ada\n",
+      "expected": "Ada:90,Ben:85,Carl:90 | True | 3\n90 90\nAda:90 (total=3)\nops:Ada | sec:Ada,Carl\n3 | ('ops', 'Ada') | ops:1,sec:2\n"
+    },
+    {
+      "name": "04 bonus_key为全新键新增进merged",
+      "input": "Zoe Amy\n81 82\nZoe Max 100\nfin:Zoe fin:Max fin:Amy\n",
+      "expected": "Amy:82,Max:100,Zoe:81 | True | 3\n81 81\nMax:100 (total=3)\nfin:Zoe,Max,Amy\n3 | ('fin', 'Amy') | fin:3\n"
+    },
+    {
+      "name": "05 high边界恰好80分入围",
+      "input": "U1 U2 U3\n79 80 70\nU2 U1 80\na:U1 b:U2 a:U1\n",
+      "expected": "U1:80,U2:80,U3:70 | True | 3\n80 80\nU1:80 (total=2)\na:U1,U1 | b:U2\n2 | ('a', 'U1') | a:2,b:1\n"
+    },
+    {
+      "name": "06 pair_cnt同频次取元组字典序最小",
+      "input": "Mia Leo\n95 95\nLeo Mia 90\nqa:Zack dev:Amy qa:Zack dev:Amy\n",
+      "expected": "Leo:95,Mia:90 | True | 2\n95 95\nLeo:95 (total=2)\ndev:Amy,Amy | qa:Zack,Zack\n2 | ('dev', 'Amy') | dev:2,qa:2\n"
+    },
+    {
+      "name": "07 多人同组保持输入顺序不去重姓名",
+      "input": "A B\n50 60\nC A 85\nit:B it:A it:B it:C it:A\n",
+      "expected": "A:85,B:60 | True | 2\nMISSING -1\nA:85 (total=1)\nit:B,A,B,C,A\n3 | ('it', 'A') | it:5\n"
+    },
+    {
+      "name": "08 0分与100分极值校验",
+      "input": "Zero Full\n0 100\nZero Full 100\nx:Zero y:Full\n",
+      "expected": "Full:100,Zero:0 | True | 2\n0 0\nFull:100 (total=1)\nx:Zero | y:Full\n2 | ('x', 'Zero') | x:1,y:1\n"
+    },
+    {
+      "name": "09 query_key不存在且bonus_key拉低分数退出high",
+      "input": "King Queen\n85 70\nPrince King 75\nroyal:King\n",
+      "expected": "King:75,Queen:70 | True | 2\nMISSING -1\nNONE\nroyal:King\n1 | ('royal', 'King') | royal:1\n"
+    },
+    {
+      "name": "10 10人混合分组与重复组合计数",
+      "input": "P1 P2 P3 P4 P5 P6 P7 P8 P9 P10\n10 20 30 40 50 60 70 80 90 100\nP8 P1 95\nd1:P1 d2:P2 d1:P1 d3:P3 d2:P2 d1:P1\n",
+      "expected": "P1:95,P10:100,P2:20,P3:30,P4:40,P5:50,P6:60,P7:70,P8:80,P9:90 | True | 10\n80 80\nP10:100 (total=4)\nd1:P1,P1,P1 | d2:P2,P2 | d3:P3\n3 | ('d1', 'P1') | d1:3,d2:2,d3:1\n"
+    }
+  ]
+}

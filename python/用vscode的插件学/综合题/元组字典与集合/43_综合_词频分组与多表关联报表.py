@@ -78,7 +78,86 @@ import string
 
 def tokenize_and_count(lines):
     # 请在下面写你的代码，返回 dict[str, int]：
-    pass
+    table = str.maketrans(string.punctuation, ' ' * len(string.punctuation))
+    count = {}
+    for cur_line in lines :
+        clean_line = cur_line.translate(table)
+        for word in clean_line.lower().split() :
+            if len(word) < 2 :
+                continue
+            count[word] = count.get(word, 0) + 1
+    return count
 
 
 # 请在下面继续写主程序：
+top_n = int(input())
+text = []
+record = []
+while True :
+    cur_line = input().strip()
+    if not cur_line :
+        break
+    text.append(cur_line)
+while True :
+    cur_line = input().strip()
+    if not cur_line :
+        break
+    record.append(cur_line)
+query_dept = input().strip()
+
+word_cnt = tokenize_and_count(text)
+if not word_cnt :
+    print("EMPTY_TEXT")
+else :
+    top_items = sorted(word_cnt.items(), key = lambda x : (-x[1], x[0]))[:top_n]
+    print(f"WORD_TOP={','.join(f'{key}:{val}' for key, val in top_items)}")
+
+bad_record = 0
+valid_record = 0
+dept_members = {}
+dept_scores = {}
+member_scores = {}
+for cur_record in record :
+    parts = cur_record.split("|")
+    if len(parts) != 3 :
+        bad_record += 1
+        continue
+    dept, name, Score = [p.strip() for p in parts]
+    if not dept or not name or not Score or not Score.isdecimal() or not Score.isascii() or not 0 <= int(Score) <= 100 :
+        bad_record += 1
+        continue
+    score = int(Score)
+    dept_members.setdefault(dept, set()).add(name)
+    dept_scores.setdefault(dept, []).append(score)
+    member_scores.setdefault(name, []).append(score)
+    valid_record += 1
+print(f"RECORDS VALID={valid_record} BAD={bad_record} DEPTS={','.join(sorted(dept_members)) if dept_members else 'NONE'}")
+
+for dept in sorted(dept_members) :
+    members = sorted(dept_members[dept])
+    star = members[0]
+    avg = sum(member_scores[star]) / len(member_scores[star])
+    for cur_member in members :
+        cur_avg = sum(member_scores[cur_member]) / len(member_scores[cur_member])
+        if cur_avg > avg :
+            star = cur_member
+            avg = cur_avg
+    print(f"[{dept}:{','.join(members)} | avg={(sum(dept_scores[dept]) / len(dept_scores[dept])):.2f} | star={star}]")
+
+if query_dept not in dept_members :
+    print(f"QUERY {query_dept}: NOT_FOUND")
+else :
+    other = set()
+    for dept, members in dept_members.items() :
+        if dept != query_dept :
+            other.update(members)
+    cross = other & dept_members[query_dept]
+    print(f"QUERY {query_dept}: MEMBERS={len(dept_members[query_dept])} CROSS={len(cross)}")
+
+# 思考1：如果直接删掉标点，`"hello,world"` 会粘成 `"helloworld"` 造成两词合并；先把英文标点替换成空格 `' '` 再用 `.split()` 切分，不仅能把标点两侧的词准确拆开，连续多个标点变成多空格后也会被无参 `.split()` 自动折叠，不会产生空字符串词。
+# 思考2：因为全局字典 `member_scores` 是以“个人姓名”为键收集的全公司所有有效分数列表，无论这条分数记录属于哪个部门都会追加到该员工名下；因此在任意部门里遍历成员 `cur_member` 时，直接查 `member_scores[cur_member]` 即可拿到跨部门总均分，无需再到其他部门临时翻找。
+#
+# 错因复盘（第 43 题排查记录）：
+# 1. `tokenize_and_count`：曾把排序放进函数破坏了“返回 `dict[str, int]`”的接口约定，且用了内置名 `dict` 作变量名（会遮蔽内置函数 `dict()`）；主程序漏 `EMPTY_TEXT` 分支、把 `=` 写成 `:`、并写成了无效的 `":".join(key, val)`（`val` 是整数且 `join` 只收单参数序列）。
+# 2. 记录解析与列表输出：切分后未对 `parts` 逐段 `.strip()` 且漏判 `not name`；存进分数列表的 `score` 未转 `int`（导致 `sum` 报错）；第 131 行 `dept_members.keys` 漏括号且未按 `sorted(dept_members)` 升序。
+# 3. 部门明细与集合交集：遍历字典漏 `.items()`；对无序集合 `dept_members[dept]` 用 `[0]` 取下标且未先 `sorted(...)` 排成员（导致 `star` 同分无法保证取最小姓名）；跨部门合并成员集合时误写了 `other.add(members)`（`set` 不可哈希，合并另一个集合的所有元素必须用 `other.update(members)`）；最后一行 `QUERY:` 多写了冒号。

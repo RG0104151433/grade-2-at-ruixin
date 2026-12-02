@@ -73,3 +73,94 @@
 # 保存后按 Ctrl+Shift+B 评测，或告诉我“检查第44题”。
 #
 # 请在下面写你的代码：
+import copy
+
+# 1. 第 1 段：读入基准配置 base_cfg（注意用 setdefault(mod, {}) 直接返回并绑定子字典，值存整数 int 即可，重复键自然覆盖）
+base_cfg = {}
+while True :
+    cur_cfg = input().strip()
+    if not cur_cfg :
+        break
+    module, cfg = cur_cfg.split('|')
+    key, val = cfg.split('=')
+    base_cfg.setdefault(module.strip(), {})[key.strip()] = int(val.strip())
+
+# 保存合并前的基准深拷贝快照与待修改副本 merged_cfg（防止内层子字典共享串线）
+base_snapshot = copy.deepcopy(base_cfg)
+merged_cfg = copy.deepcopy(base_cfg)
+
+# 第 2 段：读入增量补丁并累加进 merged_cfg（若模块或键不存在则以 0 起步累加）
+while True :
+    cur_patch = input().strip()
+    if not cur_patch :
+        break
+    module, cfg = cur_patch.split('|')
+    key, delta = cfg.split('=')
+    mod_dict = merged_cfg.setdefault(module.strip(), {})
+    k = key.strip()
+    mod_dict[k] = mod_dict.get(k, 0) + int(delta.strip())
+
+base_intact = (base_cfg == base_snapshot)
+if not merged_cfg :
+    print(f"EMPTY_CFG | BASE_INTACT={base_intact}")
+else :
+    cfg_parts = []
+    for mod in sorted(merged_cfg) :
+        kvs = ",".join(f"{k}={merged_cfg[mod][k]}" for k in sorted(merged_cfg[mod]))
+        cfg_parts.append(f"{mod}:{kvs}")
+    print(f"{' | '.join(cfg_parts)} | BASE_INTACT={base_intact}")
+
+# 2. 第 3 段：用 frozenset({u, v}) 作为不可变无向边键归并正反边，忽略 u == v 的自环
+edge_cnt = {}
+while True :
+    cur_edge = input().strip()
+    if not cur_edge :
+        break
+    u, v = cur_edge.split()
+    if u == v :
+        continue
+    edge_key = frozenset({u, v})
+    edge_cnt[edge_key] = edge_cnt.get(edge_key, 0) + 1
+
+if not edge_cnt :
+    print("EDGES=0 TOP=NONE")
+else :
+    # sorted 返回列表：按频次降序，并列时按排好序的人名二元组 tuple(sorted(x[0])) 升序
+    top_edge, top_times = sorted(edge_cnt.items(), key = lambda x : (-x[1], tuple(sorted(x[0]))))[0]
+    u1, u2 = sorted(top_edge)
+    print(f"EDGES={len(edge_cnt)} TOP={u1}-{u2}:{top_times}")
+
+# 3. 第 4 段：读取需求技能集合 req 与各候选人技能集合（切分空串时务必过滤 ''）
+req = set(input().split())
+cand_line = input().strip()
+cands = []
+if cand_line :
+    for entry in cand_line.split(';') :
+        name, skills_str = entry.split(':')
+        skills = {s for s in skills_str.split(',') if s}
+        cands.append((name.strip(), skills))
+
+# 求全员共同技能（初值从第 1 位候选人的独立副本开始连续求交）与紧缺技能（req - 全员并集）
+if not cands :
+    common = set()
+    all_skills = set()
+else :
+    common = cands[0][1].copy()
+    all_skills = set()
+    for _, sk in cands :
+        common &= sk
+        all_skills |= sk
+
+missing = req - all_skills
+print(f"COMMON={','.join(sorted(common)) if common else 'NONE'} | MISSING={','.join(sorted(missing)) if missing else 'NONE'}")
+
+# 4. 超集筛选（req <= sk）并按 (多余技能数, 姓名) 升序仲裁最优人选
+matched = [(len(sk - req), name, sk - req) for name, sk in cands if req <= sk]
+if not matched :
+    print("BEST=NONE")
+else :
+    _, best_name, extra = sorted(matched)[0]
+    print(f"BEST={best_name} EXTRA={','.join(sorted(extra)) if extra else 'NONE'}")
+
+# 思考1：如果只用浅拷贝 `merged_cfg = base_cfg.copy()`，外层字典虽然新建了，但里面的内层模块字典 `'auth': {'timeout': 30}` 依然和 `base_cfg['auth']` 指向同一个对象；执行 `merged_cfg['auth']['timeout'] += 5` 时会把原 `base_cfg['auth']['timeout']` 一并改成 `35`，导致最后的 `BASE_INTACT` 校验失败变成 `False`（还注意原本你写的 `if base_cfg[module][key]:` 在键未写入前直接索引会报 `KeyError`，且配置值是整数不是 `set`，用 `setdefault(module, {})[key] = int(val)` 才稳妥）。
+# 思考2：面对 `"Dave:"` 时 `skills_str` 为空串 `""`，而 `"".split(',')` 按显式分隔符会返回 `['']`（含 1 个空字符串），直接转 `set` 会误多出一个 `""` 元素导致技能个数变成 `1` 而非 `0`（须写 `{s for s in skills_str.split(',') if s}` 过滤）；另外连续求交集 `common &= sk` 时如果从空集 `set()` 起步，空集和任何集合求交永远还是空集，所以初值必须取第 1 位候选人的副本 `cands[0][1].copy()`。

@@ -147,3 +147,6 @@ while True :
         print(result if isinstance(result, str) else f"{result:.2f}")
 if not cmd_cnt :
     print("NO_CMD")
+
+# 思考1：`shallow = orig.copy()` 只复制了最外层字典本身，所以往 `shallow` 新增顶层键 `score` 不会影响 `orig`；但 `'nums'` 这个键的值指向的是一个可变列表，浅拷贝没有复制内层列表对象，因此 `shallow['nums'].append(...)` 会通过共享引用把 `orig['nums']` 同步改长。如果字典的值全都是 `int`/`str` 等不可变类型且没有任何嵌套可变容器，用 `.copy()` 就已经完全独立，不需要换成 `deepcopy()`。
+# 思考2：字典分发表存的是“函数对象本身”（供后面拿到再传参数执行），写成 `'abs': abs()` 会立刻尝试无参调用 `abs()` 引发 `TypeError`；对只接收 2 个位置参数的 `+` 传入 3 个数字并写 `func(*args)` 解包调用时，会直接抛出 `TypeError: add() takes 2 positional arguments but 3 were given`。

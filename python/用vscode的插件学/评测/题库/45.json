@@ -1,0 +1,58 @@
+{
+  "title": "基础_参数机制与作用域边界",
+  "solution": "../../基础题/函数与代码组织/45_参数机制与作用域边界.py",
+  "comparison": "exact",
+  "timeout_seconds": 2,
+  "cases": [
+    {
+      "name": "01 样例标准全流程",
+      "input": "12.5 0.8 10 3\nalpha beta\npy git\nai\n2 3 5\npack=4 ship=6.5\n",
+      "expected": "CALLS=2 LOG_RET=None HAS_DOC=True\nBUF1=alpha BUF2=beta\nSTEP=13,19\nBILL qty=10 fee=10.50 total=110.50\nORIG=py,git NEW=py,git,ai SAME_OBJ=False\n"
+    },
+    {
+      "name": "02 空标签列表与空数量空费用",
+      "input": "20 0.9 0 5\nx y\n\nfirst\n\n\n",
+      "expected": "CALLS=2 LOG_RET=None HAS_DOC=True\nBUF1=x BUF2=y\nSTEP=5,15\nBILL qty=0 fee=0.00 total=0.00\nORIG=NONE NEW=first SAME_OBJ=False\n"
+    },
+    {
+      "name": "03 负数步长与零折扣",
+      "input": "15.0 0.0 5 -2\nhead tail\na b c\nd\n1 4\ntax=3.5\n",
+      "expected": "CALLS=2 LOG_RET=None HAS_DOC=True\nBUF1=head BUF2=tail\nSTEP=3,-1\nBILL qty=5 fee=3.50 total=3.50\nORIG=a,b,c NEW=a,b,c,d SAME_OBJ=False\n"
+    },
+    {
+      "name": "04 单个数量与多项附加费",
+      "input": "9.99 1.0 -10 10\none two\nonly\nend\n3\na=1.2 b=2.3 c=0.5\n",
+      "expected": "CALLS=2 LOG_RET=None HAS_DOC=True\nBUF1=one BUF2=two\nSTEP=0,20\nBILL qty=3 fee=4.00 total=33.97\nORIG=only NEW=only,end SAME_OBJ=False\n"
+    },
+    {
+      "name": "05 无附加费与零数量边界",
+      "input": "100 0.5 100 0\np1 p2\nt1 t2\nt3\n0 0 0\n\n",
+      "expected": "CALLS=2 LOG_RET=None HAS_DOC=True\nBUF1=p1 BUF2=p2\nSTEP=100,100\nBILL qty=0 fee=0.00 total=0.00\nORIG=t1,t2 NEW=t1,t2,t3 SAME_OBJ=False\n"
+    },
+    {
+      "name": "06 原标签含重复项且新标签同名",
+      "input": "5.5 0.85 1 1\nm1 m2\ndup dup\ndup\n10\nwrap=1.25\n",
+      "expected": "CALLS=2 LOG_RET=None HAS_DOC=True\nBUF1=m1 BUF2=m2\nSTEP=2,4\nBILL qty=10 fee=1.25 total=48.00\nORIG=dup,dup NEW=dup,dup,dup SAME_OBJ=False\n"
+    },
+    {
+      "name": "07 空数量且仅有附加费",
+      "input": "50 1.0 7 -3\nk1 k2\nclean\nmore\n\nservice=12.50 box=2.50\n",
+      "expected": "CALLS=2 LOG_RET=None HAS_DOC=True\nBUF1=k1 BUF2=k2\nSTEP=4,-2\nBILL qty=0 fee=15.00 total=15.00\nORIG=clean NEW=clean,more SAME_OBJ=False\n"
+    },
+    {
+      "name": "08 小单价精度与多数量",
+      "input": "0.25 0.5 2 4\nin1 in2\nfast\nsafe\n4 6 10\ndispatch=0.1\n",
+      "expected": "CALLS=2 LOG_RET=None HAS_DOC=True\nBUF1=in1 BUF2=in2\nSTEP=6,14\nBILL qty=20 fee=0.10 total=2.60\nORIG=fast NEW=fast,safe SAME_OBJ=False\n"
+    },
+    {
+      "name": "09 负步长递减与零费用",
+      "input": "8.0 1.2 99 -10\nleft right\nr1 r2 r3\nr4\n2 2\ntip=0\n",
+      "expected": "CALLS=2 LOG_RET=None HAS_DOC=True\nBUF1=left BUF2=right\nSTEP=89,69\nBILL qty=4 fee=0.00 total=38.40\nORIG=r1,r2,r3 NEW=r1,r2,r3,r4 SAME_OBJ=False\n"
+    },
+    {
+      "name": "10 多数量整数与负起点步进",
+      "input": "3.0 0.75 -5 2\nfoo bar\nbase\ntop\n1 2 3 4 5\n\n",
+      "expected": "CALLS=2 LOG_RET=None HAS_DOC=True\nBUF1=foo BUF2=bar\nSTEP=-3,1\nBILL qty=15 fee=0.00 total=33.75\nORIG=base NEW=base,top SAME_OBJ=False\n"
+    }
+  ]
+}

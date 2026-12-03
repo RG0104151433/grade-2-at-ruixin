@@ -83,7 +83,7 @@ while True :
         break
     module, cfg = cur_cfg.split('|')
     key, val = cfg.split('=')
-    base_cfg.setdefault(module.strip(), {})[key.strip()] = int(val.strip())
+    base_cfg.setdefault(module.strip(), {})[key.strip()] = int(val.strip()) #####################################
 
 # 保存合并前的基准深拷贝快照与待修改副本 merged_cfg（防止内层子字典共享串线）
 base_snapshot = copy.deepcopy(base_cfg)
@@ -96,7 +96,7 @@ while True :
         break
     module, cfg = cur_patch.split('|')
     key, delta = cfg.split('=')
-    mod_dict = merged_cfg.setdefault(module.strip(), {})
+    mod_dict = merged_cfg.setdefault(module.strip(), {}) ###############################################
     k = key.strip()
     mod_dict[k] = mod_dict.get(k, 0) + int(delta.strip())
 
@@ -105,7 +105,7 @@ if not merged_cfg :
     print(f"EMPTY_CFG | BASE_INTACT={base_intact}")
 else :
     cfg_parts = []
-    for mod in sorted(merged_cfg) :
+    for mod in sorted(merged_cfg) : ############################################################3
         kvs = ",".join(f"{k}={merged_cfg[mod][k]}" for k in sorted(merged_cfg[mod]))
         cfg_parts.append(f"{mod}:{kvs}")
     print(f"{' | '.join(cfg_parts)} | BASE_INTACT={base_intact}")

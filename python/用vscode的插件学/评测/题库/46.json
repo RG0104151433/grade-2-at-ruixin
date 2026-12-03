@@ -1,0 +1,68 @@
+{
+  "title": "综合_函数式流水线与职责拆分",
+  "solution": "../../综合题/函数与代码组织/46_综合_函数式流水线与职责拆分.py",
+  "comparison": "exact",
+  "timeout_seconds": 2,
+  "cases": [
+    {
+      "name": "01 样例标准过滤与同分字典序",
+      "input": "60 1.0\nAlice, 80, 5\nBob, 55, 10\nbad_line\nCara, 75, 10\nDan, 101, 0\n\n",
+      "expected": "STATS total=5 valid=3 invalid=2 passed=2\nRANK=Alice:85.00,Cara:85.00 | SUM=170.00\n"
+    },
+    {
+      "name": "02 空数据行直接结束",
+      "input": "60 1.2\n\n",
+      "expected": "STATS total=0 valid=0 invalid=0 passed=0\nRANK=NONE | SUM=0.00\n"
+    },
+    {
+      "name": "03 全部为无效记录",
+      "input": "50 1.0\n,80,5\nTom,abc,1\nEve,70,-1\nLeo,90,2.5\n\n",
+      "expected": "STATS total=4 valid=0 invalid=4 passed=0\nRANK=NONE | SUM=0.00\n"
+    },
+    {
+      "name": "04 有效记录全部低于min_score",
+      "input": "90 1.5\nAmy,89.9,20\nBob,60,10\n\n",
+      "expected": "STATS total=2 valid=2 invalid=0 passed=0\nRANK=NONE | SUM=0.00\n"
+    },
+    {
+      "name": "05 临界分数0与100及刚好等于min_score",
+      "input": "60 0.8\nZack,60,2\nAmy,0,10\nBen,100,0\n\n",
+      "expected": "STATS total=3 valid=3 invalid=0 passed=2\nRANK=Ben:80.00,Zack:50.00 | SUM=130.00\n"
+    },
+    {
+      "name": "06 折算系数大于1且加分拉开同分",
+      "input": "50 1.25\nU2,64,0\nU1,60,5\nU3,50,10\n\n",
+      "expected": "STATS total=3 valid=3 invalid=0 passed=3\nRANK=U1:80.00,U2:80.00,U3:72.50 | SUM=232.50\n"
+    },
+    {
+      "name": "07 多字段与多余逗号判无效",
+      "input": "40 1.0\nA,50,1,extra\nB,40,0\nC,39.99,5\n\n",
+      "expected": "STATS total=3 valid=2 invalid=1 passed=1\nRANK=B:40.00 | SUM=40.00\n"
+    },
+    {
+      "name": "08 浮点原始分与多组并列字典序",
+      "input": "70.5 1.1\nZoe,80.0,2\nAda,80,2\nMax,70.5,0\nEli,70.4,5\n\n",
+      "expected": "STATS total=4 valid=4 invalid=0 passed=3\nRANK=Ada:90.00,Zoe:90.00,Max:77.55 | SUM=257.55\n"
+    },
+    {
+      "name": "09 系数为0仅看加分排序",
+      "input": "0 0.0\nK2,10,5\nK1,99,5\nK3,0,8\n\n",
+      "expected": "STATS total=3 valid=3 invalid=0 passed=3\nRANK=K3:8.00,K1:5.00,K2:5.00 | SUM=18.00\n"
+    },
+    {
+      "name": "10 首尾空格清理与合法0加分",
+      "input": "80 1.0\n  Alice  ,  85  ,  0  \n  Bob  ,  80  ,  5  \n  bad  ,  -0.1  ,  1  \n\n",
+      "expected": "STATS total=3 valid=2 invalid=1 passed=2\nRANK=Alice:85.00,Bob:85.00 | SUM=170.00\n"
+    },
+    {
+      "name": "11 小数折算后同分精确对齐",
+      "input": "50 0.5\nP2,80,10\nP1,60,20\nP3,50,0\n\n",
+      "expected": "STATS total=3 valid=3 invalid=0 passed=3\nRANK=P1:50.00,P2:50.00,P3:25.00 | SUM=125.00\n"
+    },
+    {
+      "name": "12 单条极简达标数据",
+      "input": "100 1.5\nTop,100,10\n\n",
+      "expected": "STATS total=1 valid=1 invalid=0 passed=1\nRANK=Top:160.00 | SUM=160.00\n"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "title": "挑战_多文件模块与树形递归",
+  "solution": "../../挑战题/函数与代码组织/48_挑战_多文件模块与树形递归.py",
+  "comparison": "exact",
+  "timeout_seconds": 2,
+  "cases": [
+    {
+      "name": "01 样例多层合并路径查询与冲突",
+      "input": "4\ncore.net.port=8080\ncore.net.tls=1\ncore.net.port.sub=9\napp.workers=4\n\ncore.net.tls=2\ncore.db.pool.max=16\ncore.db.pool.min=2\n\ncore.net core.db.pool.max app.workers core.missing\n",
+      "expected": "BUILD BASE_CONFLICT=1 PATCH_CONFLICT=0 INTACT=True\nSTATS LEAVES=5 MAX_DEPTH=4 SUM=8104\nFLAT=app.workers=4,core.db.pool.max=16,core.db.pool.min=2,core.net.port=8080,core.net.tls=2\nQUERY core.net: SUB_LEAVES=2 SUM=8082\nQUERY core.db.pool.max: VAL=16\nQUERY app.workers: VAL=4\nQUERY core.missing: NOT_FOUND\n"
+    },
+    {
+      "name": "02 基准与补丁全空树与无查询",
+      "input": "3\n\n\n\n",
+      "expected": "BUILD BASE_CONFLICT=0 PATCH_CONFLICT=0 INTACT=True\nSTATS LEAVES=0 MAX_DEPTH=0 SUM=0\nFLAT=EMPTY\nQUERY=NONE\n"
+    },
+    {
+      "name": "03 超过最大深度触发DEPTH_EXCEEDED",
+      "input": "2\na.b.c=10\na.d=5\n\na.b.c=20\n\na a.b a.b.c\n",
+      "expected": "BUILD BASE_CONFLICT=0 PATCH_CONFLICT=0 INTACT=True\nSTATS LEAVES=2 MAX_DEPTH=3 SUM=25\nFLAT=DEPTH_EXCEEDED\nQUERY a: SUB_LEAVES=2 SUM=25\nQUERY a.b: SUB_LEAVES=1 SUM=20\nQUERY a.b.c: VAL=20\n"
+    },
+    {
+      "name": "04 补丁用标量覆盖基准子树与反向覆盖",
+      "input": "4\nmod.sub.x=10\nmod.sub.y=20\nscalar=5\n\nmod.sub=99\nscalar.inner.k=7\n\nmod mod.sub mod.sub.x scalar scalar.inner\n",
+      "expected": "BUILD BASE_CONFLICT=0 PATCH_CONFLICT=0 INTACT=True\nSTATS LEAVES=2 MAX_DEPTH=3 SUM=106\nFLAT=mod.sub=99,scalar.inner.k=7\nQUERY mod: SUB_LEAVES=1 SUM=99\nQUERY mod.sub: VAL=99\nQUERY mod.sub.x: NOT_FOUND\nQUERY scalar: SUB_LEAVES=1 SUM=7\nQUERY scalar.inner: SUB_LEAVES=1 SUM=7\n"
+    },
+    {
+      "name": "05 单层树刚好等于max_depth=1",
+      "input": "1\nx=10\ny=20\n\nz=30\nx=15\n\nx y z\n",
+      "expected": "BUILD BASE_CONFLICT=0 PATCH_CONFLICT=0 INTACT=True\nSTATS LEAVES=3 MAX_DEPTH=1 SUM=65\nFLAT=x=15,y=20,z=30\nQUERY x: VAL=15\nQUERY y: VAL=20\nQUERY z: VAL=30\n"
+    },
+    {
+      "name": "06 子节点冲突后不残留空字典",
+      "input": "4\na.b=10\na.b.c=99\n\np.q.r=5\np.q=88\n\na a.b a.b.c p p.q p.q.r\n",
+      "expected": "BUILD BASE_CONFLICT=1 PATCH_CONFLICT=1 INTACT=True\nSTATS LEAVES=2 MAX_DEPTH=3 SUM=15\nFLAT=a.b=10,p.q.r=5\nQUERY a: SUB_LEAVES=1 SUM=10\nQUERY a.b: VAL=10\nQUERY a.b.c: NOT_FOUND\nQUERY p: SUB_LEAVES=1 SUM=5\nQUERY p.q: SUB_LEAVES=1 SUM=5\nQUERY p.q.r: VAL=5\n"
+    },
+    {
+      "name": "07 深层5级嵌套与负数值聚合",
+      "input": "5\nl1.l2.l3.l4.l5=-10\nl1.l2.val=30\n\nl1.l2.l3.l4.extra=5\n\nl1 l1.l2 l1.l2.l3 l1.l2.l3.l4.l5\n",
+      "expected": "BUILD BASE_CONFLICT=0 PATCH_CONFLICT=0 INTACT=True\nSTATS LEAVES=3 MAX_DEPTH=5 SUM=25\nFLAT=l1.l2.l3.l4.extra=5,l1.l2.l3.l4.l5=-10,l1.l2.val=30\nQUERY l1: SUB_LEAVES=3 SUM=25\nQUERY l1.l2: SUB_LEAVES=3 SUM=25\nQUERY l1.l2.l3: SUB_LEAVES=2 SUM=-5\nQUERY l1.l2.l3.l4.l5: VAL=-10\n"
+    },
+    {
+      "name": "08 查询穿透标量叶子返回NOT_FOUND",
+      "input": "3\nsys.port=80\n\n\nsys.port sys.port.deep sys\n",
+      "expected": "BUILD BASE_CONFLICT=0 PATCH_CONFLICT=0 INTACT=True\nSTATS LEAVES=1 MAX_DEPTH=2 SUM=80\nFLAT=sys.port=80\nQUERY sys.port: VAL=80\nQUERY sys.port.deep: NOT_FOUND\nQUERY sys: SUB_LEAVES=1 SUM=80\n"
+    },
+    {
+      "name": "09 仅基准有数据且补丁为空",
+      "input": "3\nbeta.z=3\nalpha.a=1\nalpha.b=2\n\n\nalpha beta\n",
+      "expected": "BUILD BASE_CONFLICT=0 PATCH_CONFLICT=0 INTACT=True\nSTATS LEAVES=3 MAX_DEPTH=2 SUM=6\nFLAT=alpha.a=1,alpha.b=2,beta.z=3\nQUERY alpha: SUB_LEAVES=2 SUM=3\nQUERY beta: SUB_LEAVES=1 SUM=3\n"
+    },
+    {
+      "name": "10 仅补丁有数据且基准为空",
+      "input": "3\n\nserver.host=127\nserver.port=443\n\nserver server.port none\n",
+      "expected": "BUILD BASE_CONFLICT=0 PATCH_CONFLICT=0 INTACT=True\nSTATS LEAVES=2 MAX_DEPTH=2 SUM=570\nFLAT=server.host=127,server.port=443\nQUERY server: SUB_LEAVES=2 SUM=570\nQUERY server.port: VAL=443\nQUERY none: NOT_FOUND\n"
+    },
+    {
+      "name": "11 同名覆盖保持原深度与新旧总和",
+      "input": "4\na.b.c=1\na.b.d=2\n\na.b.c=100\n\na a.b a.b.c\n",
+      "expected": "BUILD BASE_CONFLICT=0 PATCH_CONFLICT=0 INTACT=True\nSTATS LEAVES=2 MAX_DEPTH=3 SUM=102\nFLAT=a.b.c=100,a.b.d=2\nQUERY a: SUB_LEAVES=2 SUM=102\nQUERY a.b: SUB_LEAVES=2 SUM=102\nQUERY a.b.c: VAL=100\n"
+    },
+    {
+      "name": "12 深度恰等于边界值4不超限",
+      "input": "4\nr.c1.c2.c3=40\n\nr.c1.c2.other=-5\n\nr r.c1.c2 r.c1.c2.c3.too_deep\n",
+      "expected": "BUILD BASE_CONFLICT=0 PATCH_CONFLICT=0 INTACT=True\nSTATS LEAVES=2 MAX_DEPTH=4 SUM=35\nFLAT=r.c1.c2.c3=40,r.c1.c2.other=-5\nQUERY r: SUB_LEAVES=2 SUM=35\nQUERY r.c1.c2: SUB_LEAVES=2 SUM=35\nQUERY r.c1.c2.c3.too_deep: NOT_FOUND\n"
+    }
+  ]
+}

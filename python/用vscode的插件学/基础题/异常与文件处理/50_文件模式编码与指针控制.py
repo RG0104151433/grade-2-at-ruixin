@@ -42,10 +42,19 @@
 #    - **⚠️ UTF-8 字节截断报错**：`seek(offset)` 按**字节**跳转而非按字符！
 #      如果在 UTF-8 文本模式下用 `seek(1)` 停在某个 3 字节汉字的中间，紧接着 `read()` 就会直接触发 **`UnicodeDecodeError`**！
 #
-# 5. 本题临时工作目录写法（确保真读写硬盘却不残留垃圾文件）：
-#      with tempfile.TemporaryDirectory() as workdir:
-#          note_p = f"{workdir}/note.txt"   # Python 在 Windows 下同样直接支持 `/` 拼临时文件路径！
-#          ...                              # 离开 with 缩进块后整个临时文件夹会被自动删除清理干净。
+# 5. 考场与日常中的 `path` 怎么写？以及本题临时目录怎么传 `path`？
+#    - **`path` 本质就是一个文件路径字符串 `str`，日常/考场主要有 3 种写法**：
+#      1) 同目录相对路径（考场真题最常见，如 `open("info.txt", "r", encoding="utf-8")`）：文件与 .py 在一起，直接写文件名；
+#      2) 子目录相对路径（推荐用正斜杠 `/`）：如 `"data/note.txt"`（Windows 下 Python 同样完全认正斜杠 `/`）；
+#      3) Windows 完整路径（⚠️ 避开反斜杠转义坑！）：`"C:\test\note.txt"` 里 `\t` `\n` 会被误当成制表符和换行符报错！
+#         必须改成原始字符串 **`r"C:\test\note.txt"`** 或正斜杠 **`"C:/test/note.txt"`**。
+#    - **本题为什么用 `tempfile.TemporaryDirectory()`，以及 4 个 `path` 怎么拼**：
+#        with tempfile.TemporaryDirectory() as workdir:
+#            note_p = f"{workdir}/note.txt"      # 1) 先交给 w+ 写入 title，之后它就真实存在于硬盘上了
+#            miss_p = f"{workdir}/missing.txt"   # 2) 故意不创建，传给 missing_path 专门触发 FileNotFoundError
+#            raw_p  = f"{workdir}/raw.txt"       # 3) 测 writelines 不加换行
+#            nl_p   = f"{workdir}/nl.txt"        # 4) 测 writelines 加换行 + 'a' 模式追加
+#            # ⚠️ 这 3 个函数的调用都必须写在 with 缩进里面！离开 with 缩进后整个临时文件夹会被自动删除！
 #
 # 输入（共 3 行，勿打印输入提示）：
 # 第 1 行：一个非空文本串 `title`（可能包含中文与英文字母/数字）。
@@ -101,22 +110,81 @@
 # 请在下面写你的代码：
 import tempfile
 
-
 def write_and_reread_wplus(path: str, text: str) -> tuple[int, str, int, str]:
-    pass
-
+    with open(path, "w+", encoding = "utf-8") as f:
+        written_chars = f.write(text)
+        before_seek = f.read()
+        pos_after_write = f.tell()
+        f.seek(0)
+        after_read = f.read()
+        return (written_chars, before_seek, pos_after_write, after_read)
 
 def test_modes_and_writelines(existing_path: str, missing_path: str, lines_path: str, lines_nl_path: str, items: list[str]):
-    pass
+    x_blocked, missing_caught = False, False
+    # 两个异常处理必须拆成两个独立的 try/except，否则第一个一报错第二个就永远跳过不执行
+    try :
+        with open(existing_path, "x", encoding = "utf-8") as f :
+            f.write("should not happen")
+    except FileExistsError :
+        x_blocked = True
+    try :
+        with open(missing_path, "r", encoding = "utf-8") as f :
+            f.read()
+    except FileNotFoundError :
+        missing_caught = True
+    # writelines 不会自动加 \n，所以无换行写入后会粘成同一行
+    with open(lines_path, "w", encoding = "utf-8") as f :
+        f.writelines(items)
+    with open(lines_path, "r", encoding = "utf-8") as f :
+        raw_lines = f.readlines()
+    # 每项末尾手动补 \n，再用 'a' 模式末尾追加 "END\n"，最后以 'r' 读回并清理行尾换行符
+    with open(lines_nl_path, "w", encoding = "utf-8") as f :
+        f.writelines(f"{s}\n" for s in items)
+    with open(lines_nl_path, "a", encoding = "utf-8") as f :
+        f.write("END\n")
+    with open(lines_nl_path, "r", encoding = "utf-8") as f :
+        clean_lines = [line.rstrip("\r\n") for line in f]
+    return (x_blocked, missing_caught, raw_lines, clean_lines)
 
 
 def inspect_binary_and_seek(path: str, seek_pos: int) -> tuple[int, str]:
-    pass
-
+    with open(path, "rb") as f :
+        byte_len = len(f.read())
+    # f.seek(seek_pos) 只是把字节指针拨到目标偏移；**真正读取内容靠后面的 f.read()**，切进汉字中间会触发 UnicodeDecodeError
+    try :
+        with open(path, "r", encoding = "utf-8") as f :
+            f.seek(seek_pos)
+            snippet = f.read()
+        return (byte_len, snippet if snippet else "EOF")
+    except UnicodeDecodeError :
+        return (byte_len, "DECODE_ERR")
 
 def main():
-    pass
+    title = input().strip()
+    items = [x for x in input().split()]
+    seek_pos = int(input())
+    with tempfile.TemporaryDirectory() as workdir:
+        note_p = f"{workdir}/note.txt"
+        miss_p = f"{workdir}/missing.txt"
+        raw_p  = f"{workdir}/raw.txt"
+        nl_p   = f"{workdir}/nl.txt"
+        written_chars, before_seek, pos_after_write, after_seek = write_and_reread_wplus(path = note_p, text = title)
+        x_blocked, missing_caught, raw_lines, clean_lines = test_modes_and_writelines(
+            existing_path = note_p,
+            missing_path = miss_p,
+            lines_path = raw_p,
+            lines_nl_path = nl_p,
+            items = items,
+        )
+        byte_len, snippet = inspect_binary_and_seek(path = note_p, seek_pos = seek_pos)
+    print(f"WPLUS chars={written_chars} before={'EMPTY' if not before_seek else before_seek} tell={pos_after_write} after={after_seek or 'EMPTY'}")
+    print(f"MODES x_blocked={x_blocked} missing_caught={missing_caught}")
+    print(f"WRITELINES no_nl={','.join(raw_lines) if raw_lines else 'EMPTY'} | with_a={','.join(clean_lines)}")
+    print(f"BIN bytes={byte_len} seek_{seek_pos}={snippet}")
 
 
 if __name__ == "__main__":
     main()
+    
+# 思考1：文本模式下 f.write("中文Py") 返回的是按字符个数算的 4；而在 UTF-8 编码下每个中文汉字占 3 字节、每个英文字符占 1 字节，一共 3+3+1+1=8 字节，所以按字节计量的 f.tell() 和 'rb' 二进制读到的 bytes 长度都是 8。
+# 思考2：因为 f.writelines(items) 只是把列表里的字符串首尾相接直接写入硬盘、绝不会自动补充 '\n'，所以 "alpha" 和 "beta" 粘连在了同一行里得 ["alphabeta"]；而当每项手动带上 '\n' 并在 'a' 模式继续写入 "END\n" 后，无论是 readlines() 还是 for line in f 都会把行尾的 '\n' 一并读入字符串里，如果不清理换行符再拼接或比对就会多出多余换行。

@@ -1,0 +1,58 @@
+{
+  "title": "基础_异常处理流转与raise校验",
+  "solution": "../../基础题/异常与文件处理/49_异常处理流转与raise校验.py",
+  "comparison": "exact",
+  "timeout_seconds": 2,
+  "cases": [
+    {
+      "name": "01 样例覆盖全部异常分支与finally",
+      "input": "10 20 40\na=100 b=0\nGET 1\nGET 9\nVAR missing\nSET a 250\nSET a 0\nDIV a 0\nDIV a 3\nPING\n\n",
+      "expected": "GET=20\nERR:INDEX\nERR:LOOKUP\nSET=a:250\nERR:VAL_DIV:ValueError\nERR:VAL_DIV:ZeroDivisionError\nDIV=83\nERR:OTHER:RuntimeError\nSUMMARY TOTAL=8 OK=3 ERR=5\n"
+    },
+    {
+      "name": "02 空指令段直接结束",
+      "input": "1 2\nx=5\n\n",
+      "expected": "SUMMARY TOTAL=0 OK=0 ERR=0\n"
+    },
+    {
+      "name": "03 空数组与空变量字典查错",
+      "input": "\n\nGET 0\nGET -1\nVAR k\nDIV k 2\n\n",
+      "expected": "ERR:INDEX\nERR:INDEX\nERR:LOOKUP\nERR:LOOKUP\nSUMMARY TOTAL=4 OK=0 ERR=4\n"
+    },
+    {
+      "name": "04 SET边界1与1000合法及1001与负数非法",
+      "input": "5\n\nSET p1 1\nSET p2 1000\nSET p3 0\nSET p4 -5\nSET p5 1001\nSET p6 abc\nVAR p2\n\n",
+      "expected": "SET=p1:1\nSET=p2:1000\nERR:VAL_DIV:ValueError\nERR:VAL_DIV:ValueError\nERR:VAL_DIV:ValueError\nERR:VAL_DIV:ValueError\nVAR=1000\nSUMMARY TOTAL=7 OK=3 ERR=4\n"
+    },
+    {
+      "name": "05 GET非整数下标触发ValueError而非IndexError",
+      "input": "10 20 30\n\nGET abc\nGET 1.5\nGET -1\nGET -4\n\n",
+      "expected": "ERR:VAL_DIV:ValueError\nERR:VAL_DIV:ValueError\nGET=30\nERR:INDEX\nSUMMARY TOTAL=4 OK=1 ERR=3\n"
+    },
+    {
+      "name": "06 DIV缺失键优先LookupError于ZeroDivisionError",
+      "input": "\na=10\nDIV ghost 0\nDIV a 0\nDIV a xyz\nDIV a -2\n\n",
+      "expected": "ERR:LOOKUP\nERR:VAL_DIV:ZeroDivisionError\nERR:VAL_DIV:ValueError\nDIV=-5\nSUMMARY TOTAL=4 OK=1 ERR=3\n"
+    },
+    {
+      "name": "07 负数整除与多次SET覆盖变量",
+      "input": "0\nx=7\nDIV x -2\nSET x 50\nDIV x 4\nVAR x\n\n",
+      "expected": "DIV=-4\nSET=x:50\nDIV=12\nVAR=50\nSUMMARY TOTAL=4 OK=4 ERR=0\n"
+    },
+    {
+      "name": "08 未知命令及缺参触发IndexError或RuntimeError",
+      "input": "1\nk=2\nFOO\nBAR 1\nGET\nDIV k\n\n",
+      "expected": "ERR:OTHER:RuntimeError\nERR:OTHER:RuntimeError\nERR:INDEX\nERR:INDEX\nSUMMARY TOTAL=4 OK=0 ERR=4\n"
+    },
+    {
+      "name": "09 全部指令成功验证CLEAN等于TOTAL",
+      "input": "9 8 7\np=12\nGET 0\nGET 2\nVAR p\nSET q 99\nDIV q 9\n\n",
+      "expected": "GET=9\nGET=7\nVAR=12\nSET=q:99\nDIV=11\nSUMMARY TOTAL=5 OK=5 ERR=0\n"
+    },
+    {
+      "name": "10 连续出错后状态未被污染继续正常执行",
+      "input": "100\nx=20\nSET x 9999\nVAR x\nDIV x 0\nSET x 50\nDIV x 5\n\n",
+      "expected": "ERR:VAL_DIV:ValueError\nVAR=20\nERR:VAL_DIV:ZeroDivisionError\nSET=x:50\nDIV=10\nSUMMARY TOTAL=5 OK=3 ERR=2\n"
+    }
+  ]
+}

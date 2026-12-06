@@ -1,0 +1,58 @@
+{
+  "title": "基础_文件模式编码与指针控制",
+  "solution": "../../基础题/异常与文件处理/50_文件模式编码与指针控制.py",
+  "comparison": "exact",
+  "timeout_seconds": 2,
+  "cases": [
+    {
+      "name": "01 样例中文UTF-8截断与w+指针回拨",
+      "input": "中文Py\nalpha beta\n1\n",
+      "expected": "WPLUS chars=4 before=EMPTY tell=8 after=中文Py\nMODES x_blocked=True missing_caught=True\nWRITELINES no_nl=alphabeta | with_a=alpha,beta,END\nBIN bytes=8 seek_1=DECODE_ERR\n"
+    },
+    {
+      "name": "02 偏移恰对齐UTF-8汉字边界seek=3",
+      "input": "中文Py\nalpha beta\n3\n",
+      "expected": "WPLUS chars=4 before=EMPTY tell=8 after=中文Py\nMODES x_blocked=True missing_caught=True\nWRITELINES no_nl=alphabeta | with_a=alpha,beta,END\nBIN bytes=8 seek_3=文Py\n"
+    },
+    {
+      "name": "03 偏移对齐英文边界seek=6",
+      "input": "中文Py\none two three\n6\n",
+      "expected": "WPLUS chars=4 before=EMPTY tell=8 after=中文Py\nMODES x_blocked=True missing_caught=True\nWRITELINES no_nl=onetwothree | with_a=one,two,three,END\nBIN bytes=8 seek_6=Py\n"
+    },
+    {
+      "name": "04 偏移正好到达文件末尾返回EOF",
+      "input": "中文Py\nx\n8\n",
+      "expected": "WPLUS chars=4 before=EMPTY tell=8 after=中文Py\nMODES x_blocked=True missing_caught=True\nWRITELINES no_nl=x | with_a=x,END\nBIN bytes=8 seek_8=EOF\n"
+    },
+    {
+      "name": "05 纯ASCII文本chars等于bytes与seek=0",
+      "input": "Hello2026\na b c\n0\n",
+      "expected": "WPLUS chars=9 before=EMPTY tell=9 after=Hello2026\nMODES x_blocked=True missing_caught=True\nWRITELINES no_nl=abc | with_a=a,b,c,END\nBIN bytes=9 seek_0=Hello2026\n"
+    },
+    {
+      "name": "06 空items列表writelines与仅append END",
+      "input": "北理工Python\n\n3\n",
+      "expected": "WPLUS chars=9 before=EMPTY tell=15 after=北理工Python\nMODES x_blocked=True missing_caught=True\nWRITELINES no_nl=EMPTY | with_a=END\nBIN bytes=15 seek_3=理工Python\n"
+    },
+    {
+      "name": "07 多字节汉字末尾字节截断seek=2",
+      "input": "你好世界\nitem1\n2\n",
+      "expected": "WPLUS chars=4 before=EMPTY tell=12 after=你好世界\nMODES x_blocked=True missing_caught=True\nWRITELINES no_nl=item1 | with_a=item1,END\nBIN bytes=12 seek_2=DECODE_ERR\n"
+    },
+    {
+      "name": "08 偏移越过文件末尾读出EOF",
+      "input": "ABC\np q\n20\n",
+      "expected": "WPLUS chars=3 before=EMPTY tell=3 after=ABC\nMODES x_blocked=True missing_caught=True\nWRITELINES no_nl=pq | with_a=p,q,END\nBIN bytes=3 seek_20=EOF\n"
+    },
+    {
+      "name": "09 单项items验证不加换行与a模式追加",
+      "input": "测试\nsolo\n1\n",
+      "expected": "WPLUS chars=2 before=EMPTY tell=6 after=测试\nMODES x_blocked=True missing_caught=True\nWRITELINES no_nl=solo | with_a=solo,END\nBIN bytes=6 seek_1=DECODE_ERR\n"
+    },
+    {
+      "name": "10 混合中英文精确偏移seek=5",
+      "input": "Hi编码!\nk1 k2 k3\n5\n",
+      "expected": "WPLUS chars=5 before=EMPTY tell=9 after=Hi编码!\nMODES x_blocked=True missing_caught=True\nWRITELINES no_nl=k1k2k3 | with_a=k1,k2,k3,END\nBIN bytes=9 seek_5=码!\n"
+    }
+  ]
+}

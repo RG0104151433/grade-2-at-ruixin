@@ -1,0 +1,68 @@
+{
+  "title": "综合_csv与json格式化流水线",
+  "solution": "../../综合题/异常与文件处理/51_综合_csv与json格式化流水线.py",
+  "comparison": "exact",
+  "timeout_seconds": 2,
+  "cases": [
+    {
+      "name": "01 样例含引号逗号字段与中文JSON",
+      "input": "{\"min_score\": 70, \"dept\": \"ALL\"}\nname,dept,score\n\"Li, Hua\",dev,88\n张伟,qa,92\nBob,dev,65\nbad_row\nEve,ops,105\n\n",
+      "expected": "CFG ok=True min=70.0 dept=ALL\nCSV valid=3 bad=2 kept=2 lines=3\nDEPTS=dev,qa | TOP=张伟:92\nJSON_OK reloaded_kept=张伟,Li, Hua no_unicode_escape=True\n"
+    },
+    {
+      "name": "02 畸形JSON回退默认配置全放行",
+      "input": "{\"min_score\":\nname,dept,score\nAmy,dev,50\nTom,qa,80\n\n",
+      "expected": "CFG ok=False min=0.0 dept=ALL\nCSV valid=2 bad=0 kept=2 lines=3\nDEPTS=dev,qa | TOP=Tom:80\nJSON_OK reloaded_kept=Tom,Amy no_unicode_escape=True\n"
+    },
+    {
+      "name": "03 指定部门筛选与中文部门名",
+      "input": "{\"min_score\": 60, \"dept\": \"研发\"}\nname,dept,score\n王芳,研发,85\n李雷,测试,95\n陈晨,研发,60\n\n",
+      "expected": "CFG ok=True min=60.0 dept=研发\nCSV valid=3 bad=0 kept=2 lines=3\nDEPTS=测试,研发 | TOP=王芳:85\nJSON_OK reloaded_kept=王芳,陈晨 no_unicode_escape=True\n"
+    },
+    {
+      "name": "04 仅表头无数据行",
+      "input": "{\"min_score\": 60, \"dept\": \"ALL\"}\nname,dept,score\n\n",
+      "expected": "CFG ok=True min=60.0 dept=ALL\nCSV valid=0 bad=0 kept=0 lines=1\nDEPTS=NONE | TOP=NONE\nJSON_OK reloaded_kept=NONE no_unicode_escape=True\n"
+    },
+    {
+      "name": "05 完全空CSV文件",
+      "input": "{\"min_score\": 50, \"dept\": \"ALL\"}\n\n",
+      "expected": "CFG ok=True min=50.0 dept=ALL\nCSV valid=0 bad=0 kept=0 lines=1\nDEPTS=NONE | TOP=NONE\nJSON_OK reloaded_kept=NONE no_unicode_escape=True\n"
+    },
+    {
+      "name": "06 全部数据行均非法",
+      "input": "{\"min_score\": 0, \"dept\": \"ALL\"}\nname,dept,score\n,dev,80\nA,qa,abc\nB,ops,-1\nC,dev,90,extra\n\n",
+      "expected": "CFG ok=True min=0.0 dept=ALL\nCSV valid=0 bad=4 kept=0 lines=1\nDEPTS=NONE | TOP=NONE\nJSON_OK reloaded_kept=NONE no_unicode_escape=True\n"
+    },
+    {
+      "name": "07 合法0分与100分临界值及同分姓名排序",
+      "input": "{\"min_score\": 0, \"dept\": \"ALL\"}\nname,dept,score\nZack,a,100\nAda,b,100\nZero,a,0\n\n",
+      "expected": "CFG ok=True min=0.0 dept=ALL\nCSV valid=3 bad=0 kept=3 lines=4\nDEPTS=a,b | TOP=Ada:100\nJSON_OK reloaded_kept=Ada,Zack,Zero no_unicode_escape=True\n"
+    },
+    {
+      "name": "08 JSON缺少min_score回退默认",
+      "input": "{\"dept\": \"dev\"}\nname,dept,score\nK1,dev,10\nK2,qa,20\n\n",
+      "expected": "CFG ok=False min=0.0 dept=ALL\nCSV valid=2 bad=0 kept=2 lines=3\nDEPTS=dev,qa | TOP=K2:20\nJSON_OK reloaded_kept=K2,K1 no_unicode_escape=True\n"
+    },
+    {
+      "name": "09 筛选后无人达标仅写表头共1行",
+      "input": "{\"min_score\": 95, \"dept\": \"ALL\"}\nname,dept,score\nU1,dev,94\nU2,qa,80\n\n",
+      "expected": "CFG ok=True min=95.0 dept=ALL\nCSV valid=2 bad=0 kept=0 lines=1\nDEPTS=dev,qa | TOP=NONE\nJSON_OK reloaded_kept=NONE no_unicode_escape=True\n"
+    },
+    {
+      "name": "10 带引号且内部含多个逗号与空白清理",
+      "input": "{\"min_score\": 75.5, \"dept\": \"eng\"}\nname,dept,score\n\"A, B, C\", eng , 80\n\"D, E\", eng , 75\n\n",
+      "expected": "CFG ok=True min=75.5 dept=eng\nCSV valid=2 bad=0 kept=1 lines=2\nDEPTS=eng | TOP=A, B, C:80\nJSON_OK reloaded_kept=A, B, C no_unicode_escape=True\n"
+    },
+    {
+      "name": "11 JSON为列表而非字典回退默认",
+      "input": "[1, 2, 3]\nname,dept,score\nP1,s,30\n\n",
+      "expected": "CFG ok=False min=0.0 dept=ALL\nCSV valid=1 bad=0 kept=1 lines=2\nDEPTS=s | TOP=P1:30\nJSON_OK reloaded_kept=P1 no_unicode_escape=True\n"
+    },
+    {
+      "name": "12 目标部门不存在于记录中",
+      "input": "{\"min_score\": 50, \"dept\": \"hr\"}\nname,dept,score\nM1,dev,90\n\n",
+      "expected": "CFG ok=True min=50.0 dept=hr\nCSV valid=1 bad=0 kept=0 lines=1\nDEPTS=dev | TOP=NONE\nJSON_OK reloaded_kept=NONE no_unicode_escape=True\n"
+    }
+  ]
+}

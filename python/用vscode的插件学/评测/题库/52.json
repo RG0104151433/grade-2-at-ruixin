@@ -1,0 +1,58 @@
+{
+  "title": "综合_os与pathlib目录管理",
+  "solution": "../../综合题/异常与文件处理/52_综合_os与pathlib目录管理.py",
+  "comparison": "exact",
+  "timeout_seconds": 2,
+  "cases": [
+    {
+      "name": "01 样例跨目录创建重命名与非空rmdir回退rmtree",
+      "input": "docs/readme.txt:hi src/app.py:code docs/notes.log:log1 notes.txt:abc\nnotes.txt archive/notes_bak.txt .txt\ndocs\n",
+      "expected": "INIT mkdir_blocked=True created=4 root=archive,docs,empty_box,src\nSCAN renamed=True files=4 bytes=13\nMATCHED ext=.txt items=archive/notes_bak.txt,docs/readme.txt\nCLEAN dir=docs rmdir_empty_ok=False exists_after=False\n"
+    },
+    {
+      "name": "02 删除空目录empty_box直接rmdir成功",
+      "input": "a.txt:hello b.log:world\na.txt bak/a.txt .txt\nempty_box\n",
+      "expected": "INIT mkdir_blocked=True created=2 root=b.log,bak,empty_box\nSCAN renamed=True files=2 bytes=10\nMATCHED ext=.txt items=bak/a.txt\nCLEAN dir=empty_box rmdir_empty_ok=True exists_after=False\n"
+    },
+    {
+      "name": "03 源文件不存在时rename捕获异常不崩溃",
+      "input": "docs/a.py:print1 docs/b.py:print22\nmissing.py out/m.py .py\ndocs\n",
+      "expected": "INIT mkdir_blocked=True created=2 root=docs,empty_box,out\nSCAN renamed=False files=2 bytes=13\nMATCHED ext=.py items=docs/a.py,docs/b.py\nCLEAN dir=docs rmdir_empty_ok=False exists_after=False\n"
+    },
+    {
+      "name": "04 无初始化文件仅剩empty_box",
+      "input": "\nmissing.txt sub/x.txt .txt\nempty_box\n",
+      "expected": "INIT mkdir_blocked=True created=0 root=empty_box,sub\nSCAN renamed=False files=0 bytes=0\nMATCHED ext=.txt items=NONE\nCLEAN dir=empty_box rmdir_empty_ok=True exists_after=False\n"
+    },
+    {
+      "name": "05 中文内容UTF-8字节数与无匹配后缀",
+      "input": "中文/笔记.md:你好世界\n中文/笔记.md 中文/新笔记.md .csv\n中文\n",
+      "expected": "INIT mkdir_blocked=True created=1 root=empty_box,中文\nSCAN renamed=True files=1 bytes=12\nMATCHED ext=.csv items=NONE\nCLEAN dir=中文 rmdir_empty_ok=False exists_after=False\n"
+    },
+    {
+      "name": "06 多层深嵌套目录与目标扩展名全命中",
+      "input": "a/b/c/d.json:{} x/y.json:[]\nx/y.json z/w/y.json .json\na\n",
+      "expected": "INIT mkdir_blocked=True created=2 root=a,empty_box,x,z\nSCAN renamed=True files=2 bytes=4\nMATCHED ext=.json items=a/b/c/d.json,z/w/y.json\nCLEAN dir=a rmdir_empty_ok=False exists_after=False\n"
+    },
+    {
+      "name": "07 删除不存在目录安全返回False",
+      "input": "k1.log:12345\nk1.log logs/k1.log .log\nghost_dir\n",
+      "expected": "INIT mkdir_blocked=True created=1 root=empty_box,logs\nSCAN renamed=True files=1 bytes=5\nMATCHED ext=.log items=logs/k1.log\nCLEAN dir=ghost_dir rmdir_empty_ok=False exists_after=False\n"
+    },
+    {
+      "name": "08 同目录平级重命名与无后缀文件",
+      "input": "README:hello src/main.py:abcde\nREADME NOTICE .py\nsrc\n",
+      "expected": "INIT mkdir_blocked=True created=2 root=NOTICE,empty_box,src\nSCAN renamed=True files=2 bytes=10\nMATCHED ext=.py items=src/main.py\nCLEAN dir=src rmdir_empty_ok=False exists_after=False\n"
+    },
+    {
+      "name": "09 多个文件含空内容0字节统计",
+      "input": "p/e.txt: p/f.txt:12\np/e.txt q/e.txt .txt\np\n",
+      "expected": "INIT mkdir_blocked=True created=2 root=empty_box,p,q\nSCAN renamed=True files=2 bytes=2\nMATCHED ext=.txt items=p/f.txt,q/e.txt\nCLEAN dir=p rmdir_empty_ok=False exists_after=False\n"
+    },
+    {
+      "name": "10 目标重命名路径已存在触发FileExistsError",
+      "input": "a.txt:111 b.txt:222\na.txt b.txt .txt\nempty_box\n",
+      "expected": "INIT mkdir_blocked=True created=2 root=a.txt,b.txt,empty_box\nSCAN renamed=False files=2 bytes=6\nMATCHED ext=.txt items=a.txt,b.txt\nCLEAN dir=empty_box rmdir_empty_ok=True exists_after=False\n"
+    }
+  ]
+}

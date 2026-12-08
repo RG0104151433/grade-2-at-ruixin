@@ -1,0 +1,68 @@
+{
+  "title": "挑战_多格式日志清洗与原子持久化",
+  "solution": "../../挑战题/异常与文件处理/53_挑战_多格式日志清洗与原子持久化.py",
+  "comparison": "exact",
+  "timeout_seconds": 2,
+  "cases": [
+    {
+      "name": "01 样例混合格式原子替换与中文UTF-8截断",
+      "input": "{\"threshold\": 60, \"dept\": \"ALL\", \"note\": \"旧配置\"}\n{\"threshold\": 80, \"dept\": \" \", \"note\": \"新策略\"}\ninbox/missing.csv inbox/a.csv\nFILE inbox/a.csv\nname,dept,score\n\"Li, Hua\",dev,88\nbad_row\nFILE inbox/sub/b.json\n[{\"name\": \"张伟\", \"dept\": \"qa\", \"score\": 95}, {\"name\": \"Bob\", \"dept\": \"dev\", \"score\": 75}, {\"name\": \"Fake\", \"dept\": \"qa\", \"score\": true}]\nFILE inbox/c.log\n王芳|研发|85\nAlice|dev|105\nFILE inbox/readme.bak\nignore me\n===END===\n",
+      "expected": "STATE updated=True tmp_cleaned=True threshold=80.0 dept=ALL note=新策略\nSCAN missing=1 bad_files=0 ignored=1 valid=4 bad_rows=3\nKEEP depts=dev,qa,研发 | count=3 | top=张伟:95\nVERIFY csv_lines=4 wplus_bytes=45 wplus_items=张伟:qa:95,Li, Hua:dev:88,王芳:研发:85 seek1=DECODE_ERR\n"
+    },
+    {
+      "name": "02 畸形JSON原子回滚保住旧state且ASCII正常seek1",
+      "input": "{\"threshold\": 50, \"dept\": \"ALL\", \"note\": \"旧保底\"}\n{broken_json\ninbox/a.csv\nFILE inbox/a.csv\nname,dept,score\nAda,dev,90\nZack,qa,45\n===END===\n",
+      "expected": "STATE updated=False tmp_cleaned=True threshold=50.0 dept=ALL note=旧保底\nSCAN missing=0 bad_files=0 ignored=0 valid=2 bad_rows=0\nKEEP depts=dev,qa | count=1 | top=Ada:90\nVERIFY csv_lines=2 wplus_bytes=11 wplus_items=Ada:dev:90 seek1=ASCII_OK\n"
+    },
+    {
+      "name": "03 布尔threshold拦截并回滚旧配置",
+      "input": "{\"threshold\": 40, \"dept\": \"dev\", \"note\": \"原配置\"}\n{\"threshold\": true, \"dept\": \"qa\", \"note\": \"坏阈值\"}\n\nFILE inbox/a.log\nTom|dev|60\nAmy|qa|99\n===END===\n",
+      "expected": "STATE updated=False tmp_cleaned=True threshold=40.0 dept=dev note=原配置\nSCAN missing=0 bad_files=0 ignored=0 valid=2 bad_rows=0\nKEEP depts=dev,qa | count=1 | top=Tom:60\nVERIFY csv_lines=2 wplus_bytes=11 wplus_items=Tom:dev:60 seek1=ASCII_OK\n"
+    },
+    {
+      "name": "04 threshold越界大于100回滚且空缺探针",
+      "input": "{\"threshold\": 70, \"dept\": \"ALL\", \"note\": \"原件\"}\n{\"threshold\": 100.5, \"dept\": \"ALL\"}\ninbox/no1.log inbox/no2.json\nFILE inbox/x.log\nKen|ops|70\nSue|ops|69\n===END===\n",
+      "expected": "STATE updated=False tmp_cleaned=True threshold=70.0 dept=ALL note=原件\nSCAN missing=2 bad_files=0 ignored=0 valid=2 bad_rows=0\nKEEP depts=ops | count=1 | top=Ken:70\nVERIFY csv_lines=2 wplus_bytes=11 wplus_items=Ken:ops:70 seek1=ASCII_OK\n"
+    },
+    {
+      "name": "05 损坏JSON数据文件计入bad_files不影响其余文件",
+      "input": "{\"threshold\": 0, \"dept\": \"ALL\"}\n{\"threshold\": 60, \"dept\": \"ALL\", \"note\": \"ok\"}\ninbox/bad.json inbox/good.csv\nFILE inbox/bad.json\n[{\"name\": \"X\"\nFILE inbox/good.csv\nname,dept,score\nEve,sec,100\nFILE inbox/good.log\nLeo|sec|59\n===END===\n",
+      "expected": "STATE updated=True tmp_cleaned=True threshold=60.0 dept=ALL note=ok\nSCAN missing=0 bad_files=1 ignored=0 valid=2 bad_rows=0\nKEEP depts=sec | count=1 | top=Eve:100\nVERIFY csv_lines=2 wplus_bytes=12 wplus_items=Eve:sec:100 seek1=ASCII_OK\n"
+    },
+    {
+      "name": "06 空inbox目录与全缺失探针且wplus为空",
+      "input": "{\"threshold\": 30, \"dept\": \"ALL\", \"note\": \"空测试\"}\n{\"threshold\": 30, \"dept\": \"ALL\", \"note\": \"空测试\"}\ninbox/m1.csv inbox/m2.log\n===END===\n",
+      "expected": "STATE updated=True tmp_cleaned=True threshold=30.0 dept=ALL note=空测试\nSCAN missing=2 bad_files=0 ignored=0 valid=0 bad_rows=0\nKEEP depts=NONE | count=0 | top=NONE\nVERIFY csv_lines=1 wplus_bytes=0 wplus_items=EMPTY seek1=EMPTY\n"
+    },
+    {
+      "name": "07 指定中文部门筛选与0分边界",
+      "input": "{\"threshold\": 50, \"dept\": \"ALL\"}\n{\"threshold\": 0, \"dept\": \" 研发 \", \"note\": \"全零放行\"}\ninbox/d.json\nFILE inbox/d.json\n[{\"name\": \"陈晨\", \"dept\": \"研发\", \"score\": 0}, {\"name\": \"李明\", \"dept\": \"测试\", \"score\": 100}]\nFILE inbox/d.log\n赵敏|研发|80\n===END===\n",
+      "expected": "STATE updated=True tmp_cleaned=True threshold=0.0 dept=研发 note=全零放行\nSCAN missing=0 bad_files=0 ignored=0 valid=3 bad_rows=0\nKEEP depts=测试,研发 | count=2 | top=赵敏:80\nVERIFY csv_lines=3 wplus_bytes=33 wplus_items=赵敏:研发:80,陈晨:研发:0 seek1=DECODE_ERR\n"
+    },
+    {
+      "name": "08 JSON文件顶层为dict而非list计为bad_files",
+      "input": "{\"threshold\": 50, \"dept\": \"ALL\"}\n{\"threshold\": 50, \"dept\": \"ALL\", \"note\": \"结构检查\"}\n\nFILE inbox/not_list.json\n{\"name\": \"A\", \"dept\": \"dev\", \"score\": 90}\nFILE inbox/valid.csv\nname,dept,score\n\"Wu, Ming\",dev,92\n===END===\n",
+      "expected": "STATE updated=True tmp_cleaned=True threshold=50.0 dept=ALL note=结构检查\nSCAN missing=0 bad_files=1 ignored=0 valid=1 bad_rows=0\nKEEP depts=dev | count=1 | top=Wu, Ming:92\nVERIFY csv_lines=2 wplus_bytes=16 wplus_items=Wu, Ming:dev:92 seek1=ASCII_OK\n"
+    },
+    {
+      "name": "09 空CSV与仅表头CSV及含空行log文件",
+      "input": "{\"threshold\": 10, \"dept\": \"ALL\"}\n{\"threshold\": 10, \"dept\": \"ALL\", \"note\": \"空表\"}\ninbox/empty.csv inbox/hdr.csv inbox/sp.log\nFILE inbox/empty.csv\nFILE inbox/hdr.csv\nname,dept,score\nFILE inbox/sp.log\n\n   \nBad|dev|notint\n===END===\n",
+      "expected": "STATE updated=True tmp_cleaned=True threshold=10.0 dept=ALL note=空表\nSCAN missing=0 bad_files=0 ignored=0 valid=0 bad_rows=1\nKEEP depts=NONE | count=0 | top=NONE\nVERIFY csv_lines=1 wplus_bytes=0 wplus_items=EMPTY seek1=EMPTY\n"
+    },
+    {
+      "name": "10 同分按姓名与部门三级排序与非字典新state回滚",
+      "input": "{\"threshold\": 80, \"dept\": \"ALL\", \"note\": \"原排序\"}\n[1, 2, 3]\n\nFILE inbox/r.csv\nname,dept,score\nSam,qa,90\nSam,dev,90\nAmy,ops,90\n===END===\n",
+      "expected": "STATE updated=False tmp_cleaned=True threshold=80.0 dept=ALL note=原排序\nSCAN missing=0 bad_files=0 ignored=0 valid=3 bad_rows=0\nKEEP depts=dev,ops,qa | count=3 | top=Amy:90\nVERIFY csv_lines=4 wplus_bytes=32 wplus_items=Amy:ops:90,Sam:dev:90,Sam:qa:90 seek1=ASCII_OK\n"
+    },
+    {
+      "name": "11 多层嵌套子目录与各类非法行校验",
+      "input": "{\"threshold\": 50, \"dept\": \"ALL\"}\n{\"threshold\": 50, \"dept\": \"ALL\", \"note\": \"嵌套\"}\ninbox/a/b/c.csv\nFILE inbox/a/b/c.csv\nname,dept,score\n ,dev,80\nJim, ,80\nTim,dev,-1\nPam,dev,75\nFILE inbox/a/note.md\n# markdown\nFILE inbox/a/b/j.json\n[123, {\"name\": \"Zoe\", \"dept\": \"qa\", \"score\": 88.5}, {\"name\": \"Max\", \"dept\": \"qa\", \"score\": 60}]\n===END===\n",
+      "expected": "STATE updated=True tmp_cleaned=True threshold=50.0 dept=ALL note=嵌套\nSCAN missing=0 bad_files=0 ignored=1 valid=2 bad_rows=5\nKEEP depts=dev,qa | count=2 | top=Pam:75\nVERIFY csv_lines=3 wplus_bytes=21 wplus_items=Pam:dev:75,Max:qa:60 seek1=ASCII_OK\n"
+    },
+    {
+      "name": "12 无人达标阈值100.0且新state无note键",
+      "input": "{\"threshold\": 20, \"dept\": \"ALL\", \"note\": \"将被覆盖\"}\n{\"threshold\": 100}\n\nFILE inbox/c.log\nBob|dev|99\n===END===\n",
+      "expected": "STATE updated=True tmp_cleaned=True threshold=100.0 dept=ALL note=NONE\nSCAN missing=0 bad_files=0 ignored=0 valid=1 bad_rows=0\nKEEP depts=dev | count=0 | top=NONE\nVERIFY csv_lines=1 wplus_bytes=0 wplus_items=EMPTY seek1=EMPTY\n"
+    }
+  ]
+}

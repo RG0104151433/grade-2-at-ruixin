@@ -1,0 +1,21 @@
+{
+  "title": "M1-02：递归二分查找与递归 GCD（harness 模式）",
+  "mode": "harness",
+  "solution": "../../03_核心代码/02_递归与二分ADT.c",
+  "harness": "../驱动/02_driver.c",
+  "include_dirs": ["../驱动"],
+  "comparison": "tokens",
+  "timeout_seconds": 1.0,
+  "cases": [
+    {
+      "name": "递归二分查找（空区间/单元素/非2幂/10万规模）",
+      "input": "1\n",
+      "expected": "PASS\n"
+    },
+    {
+      "name": "递归欧几里得 GCD（零边界/互序/大素数/long long）",
+      "input": "2\n",
+      "expected": "PASS\n"
+    }
+  ]
+}

@@ -14,9 +14,14 @@
 # 2) pathlib.Path：Python 3.4+ 推荐的现代写法（把路径封装成对象），用 / 就能直接拼路径，写法更清爽；
 # 3) shutil（shell utilities）：补充 os 做不到的“高层批量操作”，比如一次删掉非空文件夹。
 #
-# 下面对每个用到的函数，都按“参数含义 -> 操作对象 -> 达到效果 -> 返回值 -> 常见报错”讲清楚：
+# 下面对每个用到的模块和函数，都按“模块关系 -> 参数含义 -> 操作对象 -> 效果与返回值 -> 例子”讲清楚：
 #
-# ==================== 一、os 模块：目录与系统操作 ====================
+# ==================== 一、os 与 os.path 是什么关系？ ====================
+# - os 是 Python 标准库里的一个【核心模块】，专门负责和操作系统打交道（建目录、改名、删目录、遍历等）。
+# - os.path 是【os 模块内部自带的一个子模块】（专门装“路径字符串工具”：拼路径、拆后缀、查存在、查字节数）。
+# - 用法：只要写了一句 import os，os.path 就已经自动可用了，直接写 os.path.join(...) 即可，无需另外 import os.path。
+#
+# ==================== 二、os 模块：目录与系统操作 ====================
 #
 # 1. os.mkdir(path)
 # - 参数含义：path 是要创建的单层目录路径（str 或 PathLike）。
@@ -40,15 +45,21 @@
 # - 操作对象：磁盘目录树。
 # - 达到效果：递归补齐路径上缺失的所有中间文件夹（类似 mkdir -p）。
 # - 返回值：None。
-# - 注意：如果目标路径不为空串 ""（例如 os.path.dirname("notes.txt") 返回 ""），直接传 "" 给
+# - 注意：如果目标路径为空串 ""（例如 os.path.dirname("notes.txt") 返回 ""），直接传 "" 给
 #   os.makedirs("") 会报 FileNotFoundError，因此调用前通常要判断 parent_dir != ""。
+#   示例：
+#     target = os.path.join(workdir, "archive", "2026", "notes.txt")
+#     parent_dir = os.path.dirname(target)        # 取出父目录 ".../archive/2026"
+#     if parent_dir:
+#         os.makedirs(parent_dir, exist_ok=True)  # 一口气把 archive 和 2026 两级都建出来
 #
 # 3. os.listdir(path=".")
 # - 参数含义：path 为目标目录路径，默认 "."（当前工作目录）。
 # - 操作对象：单个目录下的“直接子项”（只看这一层，不会钻进子文件夹里）。
 # - 达到效果：扫描该目录下所有的文件名和直接子目录名（不包含 "." 和 ".."）。
 # - 返回值：list[str]，元素只是“名称字符串”（不含父路径），且顺序不固定，通常配合 sorted() 排序。
-#   示例：sorted(os.listdir(workdir))  ->  ["archive", "docs", "empty_box", "src"]
+#   示例：
+#     names = sorted(os.listdir(workdir))  # -> ["archive", "docs", "empty_box", "src"]
 #
 # 4. os.rename(src, dst)
 # - 参数含义：
@@ -61,6 +72,11 @@
 #   * src 不存在 -> 报错 FileNotFoundError；
 #   * Windows 下如果 dst 已经存在 -> 报错 FileExistsError（注意：Linux 下会覆盖，Windows 下会报错！）；
 #   * dst 的父目录还没创建 -> 报错 FileNotFoundError。
+#   示例：
+#     try:
+#         os.rename(src_path, dst_path)  # 把 src_path 改名/移动到 dst_path
+#     except (FileNotFoundError, FileExistsError):
+#         print("源文件不存在，或目标文件已存在")
 #
 # 5. os.walk(top, topdown=True)
 # - 参数含义：
@@ -72,19 +88,37 @@
 #   * dirnames (list[str])：当前目录下的直接子目录名列表；
 #   * filenames (list[str])：当前目录下的直接文件名列表。
 # - 返回值：一个生成器（generator），通常用 for dirpath, dirnames, filenames in os.walk(top): 来遍历。
-#   注意：要得到每个文件的完整路径，必须写 os.path.join(dirpath, fname)，不能只拿 fname！
+#   注意：filenames 里只有纯文件名，要得到完整路径必须写 os.path.join(dirpath, fname)！
+#   示例：
+#     for dirpath, dirnames, filenames in os.walk(workdir):
+#         for fname in filenames:
+#             full_path = os.path.join(dirpath, fname)
+#             print(full_path, os.path.getsize(full_path))
 #
 # 6. os.rmdir(path) 与 os.remove(path)
 # - os.rmdir(path)：只能删除【空目录】。如果目录里哪怕只有一个文件或子目录，就会报 OSError
 #   （具体在 Windows/Linux 上通常是 Directory not empty / 权限相关错误，OSError 可以稳妥接住）。
-# - os.remove(path)：只能删除【单个文件】，传目录路径会报错。两者返回值均为 None。
+# - os.remove(path)：只能删除【单个文件】，传目录路径会报 PermissionError / IsADirectoryError。两者返回值均为 None。
+#   示例：
+#     os.remove(os.path.join(workdir, "old.txt"))  # 删除单个文件
+#     try:
+#         os.rmdir(target_path)                    # 尝试删空目录
+#     except OSError:
+#         shutil.rmtree(target_path)               # 非空时改用递归删除
 #
-# ==================== 二、os.path 模块：路径字符串处理与查询 ====================
+# ==================== 三、os.path 模块：路径字符串处理与查询 ====================
 #
 # 1. os.path.join(path, *paths)
-# - 参数含义：传入多段路径片段，如 os.path.join(workdir, "docs", "readme.txt")。
-# - 达到效果：自动用当前系统的路径分隔符（Windows 是 "\"，Linux/macOS 是 "/"）拼起来，
-#   再也不用自己手写 +"/"+ 导致跨平台出错。返回值：str。
+# - 参数含义：传入 1 个或多个路径片段字符串（从左到右按从外层目录到内层文件名的顺序排）。
+# - 具体怎么拼：
+#   * 正常情况：按从左到右的顺序，在每两段之间自动填上当前系统的分隔符（Windows 是 "\"，Linux/macOS 是 "/"）；
+#     如果前一段末尾已经带了分隔符，不会重复多添。返回值：str。
+#   * 特殊情况 1（极其重要）：如果中间某个片段是“绝对路径”（比如以 "/" 或 "C:\" 开头），前面所有片段都会被直接丢弃，
+#     从那个绝对路径重新开始拼！所以除了第 1 个根目录片段外，后面传进来的片段不要带开头的 "/"。
+#   * 特殊情况 2：最后一段传空串 "" 会在末尾补一个分隔符（如 os.path.join("docs", "") -> "docs\\"）。
+#   示例：
+#     os.path.join("C:\\work", "docs", "readme.txt")  # -> "C:\\work\\docs\\readme.txt"
+#     os.path.join("C:\\work", "/docs", "a.txt")      # -> 前面的 "C:\\work" 被丢弃！
 #
 # 2. os.path.dirname(p) 与 os.path.basename(p) / os.path.split(p)
 # - 参数含义：p 是一个路径字符串。
@@ -112,33 +146,74 @@
 # - os.path.isfile(p)：路径是否存在且是一个普通文件 -> bool
 # - os.path.getsize(p)：返回文件的字节大小（单位：字节）-> int（文件不存在会报 FileNotFoundError）
 #
-# ==================== 三、shutil 模块：删除非空目录 ====================
+# ==================== 四、shutil 模块：批量文件与目录操作 ====================
+# shutil（shell utilities）不止一个函数，它专门负责 os 没做完的高层批量操作：
+# - shutil.copy(src, dst) / shutil.copy2(src, dst)：复制单个文件（copy2 顺带保留修改时间等元数据）
+# - shutil.copytree(src_dir, dst_dir)：把整个文件夹树完整复制到新位置
+# - shutil.move(src, dst)：移动文件或目录（支持跨磁盘分区移动）
+# - shutil.rmtree(path)：递归删除【非空】目录树（本题核心使用它）
 #
-# 1. shutil.rmtree(path)
+# 重点看 shutil.rmtree(path)：
 # - 参数含义：path 是要删除的目录路径。
 # - 操作对象：整个目录树（包括里面所有的子文件夹和所有文件）。
 # - 达到效果：不管里面有没有文件，递归删个精光（对应 os.rmdir 删不掉非空目录的痛点）。
 # - 返回值：None。（注意：真删磁盘文件不可恢复，练手时一定要放在 tempfile.TemporaryDirectory() 里！）
+#   示例：
+#     shutil.rmtree(os.path.join(workdir, "docs"))  # 把 docs 以及它里面所有文件一并删除
 #
-# ==================== 四、pathlib.Path：现代面向对象路径 ====================
+# ==================== 五、pathlib.Path：现代面向对象路径 ====================
+# 先分清库名、类名和变量名：
+# - 库名是 pathlib（Python 标准库）；Path 是 pathlib 库里面定义的一个【类】。
+# - 如果写 import pathlib，就要写 pathlib.Path(...)；
+#   如果像本题下方模板写了 from pathlib import Path，代码里直接写 Path(...) 就行。
+# - 下面例子里的 file_p 只是我自己起的普通【变量名】（file_path 的简写），不是关键字也不是固定函数名！
+#   你完全可以改成 fp、p 或 target_file。
 #
 # 1. Path(p) 与 "/" 运算符
 # - 参数含义：p 是基础路径（str 或 Path）。
-# - 达到效果：把普通字符串包装成 Path 对象；用斜杠 "/" 就能直接把后面一段相对路径接上去：
+# - 达到效果：把普通字符串包装成 Path 路径对象；用 "/" 就能按从外到内顺序把后面的路径片段接上去：
 #     file_p = Path(workdir) / "docs/readme.txt"
-#   哪怕后半段写成 "docs/readme.txt"，Path 在 Windows 上也会自动正确解析子目录关系。
+#   哪怕后半段写成 "docs/readme.txt"，Path 在 Windows 上也会自动正确解析目录层级。
 #
-# 2. Path.parent / Path.mkdir(parents=False, exist_ok=False) / Path.write_text(...)
-# - file_p.parent：属性（不是方法，不用加括号！），返回上一级目录对应的 Path 对象。
-# - file_p.parent.mkdir(parents=True, exist_ok=True)：
-#   * parents=True：自动补齐缺失的多级父目录（相当于 os.makedirs）；
-#   * exist_ok=True：父目录已经存在时不报错。返回值：None。
-# - file_p.write_text(data, encoding="utf-8")：
-#   * 内部自动以 "w" 模式打开文件 -> 写入字符串 data -> 自动关闭文件，省去写 with open(...) 的样板代码。
-#   * 返回值：写入的字符数 int。
-# - 另外：Path 对象还常用 .exists()、.is_dir()、.name、.suffix（如 ".txt"）等属性和方法。
+# 2. Path 对象的“属性”（不加括号）与“方法”（必须加括号）：
+# 假设此时 file_p = Path("C:/tmp/docs/readme.txt")：
+# - 常用属性（直接读取信息，后面不能加 ()）：
+#   * file_p.parent -> 上一级目录对应的 Path 对象：Path("C:/tmp/docs")
+#   * file_p.name   -> 最后的文件名 str："readme.txt"
+#   * file_p.stem   -> 不带扩展名的主文件名 str："readme"
+#   * file_p.suffix -> 扩展名 str（自带前导点）：".txt"
+# - 常用方法（执行操作或查询，必须加 ()）：
+#   * file_p.parent.mkdir(parents=True, exist_ok=True)
+#     先把父目录建出来（parents=True 允许一次建多级，exist_ok=True 已存在时不报错），返回 None。
+#   * file_p.write_text("hi", encoding="utf-8")
+#     内部自动以 "w" 模式打开文件 -> 写入字符串 "hi" -> 自动关闭，返回写入字符数 2（省掉 with open）。
+#   * file_p.read_text(encoding="utf-8")
+#     内部自动打开文件 -> 读出全部文本并关闭，返回 str。
+#   * file_p.exists() / file_p.is_file() / file_p.is_dir()
+#     查询该路径是否存在 / 是不是文件 / 是不是目录，返回 bool。
 #
-# ==================== 五、Windows 路径转义小贴士 ====================
+# ==================== 六、终极防混总表：“纯字符串 str 派” vs “Path 对象派”（最重要！） ====================
+# 写路径代码之所以总报错，90% 是因为把下面两条路线的函数混着用了：
+# - 路线 A（os / os.path）：所有路径都是普通字符串 str，全部是【函数(字符串)】的写法；
+# - 路线 B（pathlib.Path）：所有路径都是 Path 对象，全部是【路径对象.方法()】或【.属性】的写法。
+#
+#   操作目的       | 路线 A：os / os.path（返回/接收 str）      | 路线 B：pathlib.Path（返回/接收 Path 对象）
+#   ---------------|--------------------------------------------|--------------------------------------------
+#   拼接路径       | p = os.path.join(workdir, "docs/a.txt")    | p = Path(workdir) / "docs/a.txt"
+#   获取上一级目录 | parent = os.path.dirname(p)                | parent = p.parent        （注：不加括号）
+#   创建多级父目录 | if parent: os.makedirs(parent,exist_ok=True)| p.parent.mkdir(parents=True, exist_ok=True)
+#   检查是否存在   | os.path.exists(p)                          | p.exists()
+#   检查是否目录   | os.path.isdir(p)                           | p.is_dir()
+#   检查是否文件   | os.path.isfile(p)                          | p.is_file()
+#   获取扩展名     | os.path.splitext(p)[1]                     | p.suffix                 （注：不加括号）
+#
+# 一句话防错铁律：
+# 1) os.path.join(...) 产出的 p 是“裸字符串 str”，它身上绝没有 .parent / .is_dir() / .exists()！
+# 2) Path(...) / "..." 产出的 p 是“Path 对象”，不要忘记先拼上后半段（如 / "docs/a.txt"），
+#    然后它的 .parent 才是剥掉最后一段（a.txt）后的上级目录（docs），不会跑到 workdir 外面去！
+# 3) open(p)、os.rename(src, dst)、os.rmdir(p)、shutil.rmtree(p) 是“通用接口”，str 和 Path 对象都能吃。
+#
+# ==================== 七、Windows 路径转义小贴士 ====================
 # 以后你在自己电脑上写固定路径（如 C:\new\test.txt）时，"\n" 和 "\t" 会被当成换行和制表符。
 # 最安全的做法是加原始字符串前缀 r"C:\new\test.txt"，或者统一用正斜杠 "C:/new/test.txt"。
 # 本题为了让你安全练习“删目录、建目录、重命名”，主程序依然在 tempfile.TemporaryDirectory() 里做隔离沙盒！
@@ -232,9 +307,15 @@
 # 1. 为什么先学部分提醒“调用 os.makedirs(parent) 之前要检查 parent != "" ”？
 #    当 rename_dst 是直接放在根目录下的 "new_name.txt" 时，os.path.dirname("new_name.txt")
 #    会返回什么？如果不判空直接传给 os.makedirs，会发生什么异常？
+#    答：os.path.dirname("new_name.txt") 会返回空字符串 ""（因为文件名里不含任何目录斜杠）。
+#        如果直接传给 os.makedirs("")，系统找不到空路径，会直接抛出 FileNotFoundError。
+#        （注意：如果先拼了 workdir，例如 os.path.dirname(os.path.join(workdir, "new_name.txt"))，
+#        得到的是 workdir 本身，虽然非空，但养成 if parent: 的习惯能避免传入纯相对文件名时崩溃。）
 # 2. 在 Windows 下跑本地文件时，如果已经把 notes.txt 改名为 archive/notes_bak.txt，
 #    若 archive/notes_bak.txt 事先已经存在，os.rename 会发生什么？如果希望“存在就覆盖”，
 #    你知道 os.replace(src, dst) 和 os.rename(src, dst) 的区别吗？
+#    答：在 Windows 下如果目标文件已存在，os.rename(src, dst) 会抛出 FileExistsError 并拒绝覆盖；
+#        而 os.replace(src, dst) 无论是 Windows 还是 Linux，只要目标文件已存在就会直接覆盖替换（同磁盘下是原子替换）。
 
 
 # 请在下面写你的代码：
@@ -245,21 +326,164 @@ import tempfile
 
 
 def init_workspace(workdir: str, file_specs: list[str]) -> tuple[bool, int]:
-    pass
+    mkdir_blocked = False
+    file_created = 0
+    os.mkdir(os.path.join(workdir, "empty_box")) # 所以是说mkdir函数传入的path有什么要求？要从哪一级开始写到最深的一级？是从已有的目录中写入的那一个开始？请你说清楚
+    try :
+        os.mkdir(os.path.join(workdir, "empty_box"))
+    except FileExistsError :
+        mkdir_blocked = True
+    for item in file_specs :
+        # [原错写] rel_path, content = item.split(':')
+        # [原错写] work_path = os.path.join(workdir, rel_path)
+        # [原错写] try :
+        # [原错写]     # os.makedirs(work_path, exist_ok = False)
+        # [原错写]     work_path.parent.mkdir(parents = True, exist_ok = True)
+        # [原错写]     with open(work_path, "w", encoding = "utf-8") as f :
+        # [原错写]         f.write(content)
+        # [原错写]     file_created += 1
+        # [原错写] except FileNotFoundError :
+        # [原错写]     continue
+        #
+        # 【错因详解】
+        # 1) os.path.join(...) 返回的是普通字符串 str，不是 pathlib.Path 对象！
+        #    字符串没有 .parent 属性，因此 work_path.parent 会直接报 AttributeError。
+        # 2) 之前注释里的 os.makedirs(work_path, exist_ok=False) 也有两处错：
+        #    a) work_path 是“文件路径”（如 .../docs/readme.txt），对它调用 os.makedirs 会建出一个
+        #       名叫 readme.txt 的【空文件夹】，导致后面的 open(..., "w") 把文件夹当文件打开而报错；
+        #    b) exist_ok=False 在同目录建第 2 个文件（如 docs/notes.log）时会因为 docs 已存在而报 FileExistsError。
+        # 3) item.split(":") 万一内容里出现冒号会多劈，写成 split(":", 1) 只按第 1 个冒号拆更稳。
+        #
+        # 【正确写法与原理】
+        # 改用 Path(workdir) / rel_path 直接构造出 Path 路径对象：
+        # 1) .parent 只提取上一级父目录（如 .../docs），绝不会错把文件名当文件夹建；
+        # 2) .mkdir(parents=True, exist_ok=True) 自动递归补齐多级父目录，且目录已存在时不报错；
+        # 3) Path 对象可以直接交给 open(...)，然后写入 UTF-8 文本即可。
+        rel_path, content = item.split(":", 1)
+        work_path = Path(workdir) / rel_path
+        work_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(work_path, "w", encoding="utf-8") as f:
+            f.write(content)
+        file_created += 1
+    return mkdir_blocked, file_created
 
 
 def organize_and_scan(
     workdir: str, rename_src: str, rename_dst: str, target_ext: str
 ) -> dict:
-    pass
+    file_cnt = 0
+    total_bytes = 0
+    matched = []
+    src_p = os.path.join(workdir, rename_src)
+    # [原错写] dst_p = os.path.join(workdir, rename_dst)
+    # [原错写] dst_p.parent.mkdir(parents=True, exist_ok=True)
+    #
+    # 【错因详解】
+    # 与上面一样，os.path.join 返回的是字符串 str，不是 Path 对象，调用 .parent 会报 AttributeError。
+    #
+    # 【正确写法与原理】
+    # 本函数统一采用 os / os.path 纯字符串风格：
+    # 用 os.path.dirname(dst_p) 取出目标文件的父目录字符串，再判空（防止纯文件名得到 "" 报错）后
+    # 调用 os.makedirs(dst_parent, exist_ok=True) 确保目标父目录提前建好，再执行 os.rename。
+    dst_p = os.path.join(workdir, rename_dst)
+    dst_parent = os.path.dirname(dst_p)
+    if dst_parent:
+        os.makedirs(dst_parent, exist_ok=True)
+    try:
+        os.rename(src_p, dst_p)
+        renamed = True
+    except (FileNotFoundError, FileExistsError):
+        renamed = False
+    # [原错写] for dirpath, dirnames, filenames in os.walk(workdir):
+    # [原错写]     file_cnt += 1
+    # [原错写]     total_bytes += os.path.getsize(os.path.join(workdir, dirpath, filenames))
+    # [原错写]     if filenames == target_ext :
+    # [原错写]         matched.append(os.path.relpath(os.path.join(workdir, dirpath, filenames), start = workdir).replace('\\', '/')) # 记得等会sort一下
+    #
+    # 【错因详解（5 处误区）】
+    # 1) 少了一层循环：os.walk 每轮返回的是一个文件夹的信息，filenames 是“文件名列表（list[str]）”，
+    #    不是单个文件。在外层写 file_cnt += 1 统计的是“文件夹个数”，不是“文件总数”。
+    # 2) 路径拼接错：dirpath 本身就已经包含 workdir 前缀，前面不要再重复拼 workdir；
+    #    而且列表 filenames 不能直接传给 os.path.join，必须用内层循环拿到的单个文件名 fname。
+    # 3) 后缀比较错：filenames == target_ext 是拿整个列表去和 ".txt" 比较，结果永远是 False。
+    #    正确做法是用 os.path.splitext(fname)[1] 提取扩展名（自带前导点 "."）再比较。
+    # 4) 缺少排序：题目要求 matched 按字典序升序排列，收集完后需要调 matched.sort()。
+    #
+    # 【正确写法与原理】
+    # 外层遍历每个目录，内层遍历该目录里的每一个文件名 fname，拼出唯一完整路径 full_p，
+    # 分别统计文件数、累加 os.path.getsize(full_p)、筛选后缀并用 os.path.relpath 算出相对路径后排序。
+    for dirpath, _dirnames, filenames in os.walk(workdir):
+        for fname in filenames:
+            full_p = os.path.join(dirpath, fname)
+            file_cnt += 1
+            total_bytes += os.path.getsize(full_p)
+            if os.path.splitext(fname)[1] == target_ext:
+                rel_p = os.path.relpath(full_p, start=workdir).replace("\\", "/")
+                matched.append(rel_p)
+    matched.sort()
+    root_entries = sorted(os.listdir(workdir))
+    return {
+        "renamed": renamed, 
+        "matched": matched, 
+        "file_cnt": file_cnt, 
+        "total_bytes": total_bytes, 
+        "root_entries": root_entries
+    }
 
 
 def safe_remove_dir(workdir: str, target_dir: str) -> tuple[bool, bool]:
-    pass
+    # [原错写] work_path = os.path.join(workdir, target_dir)
+    # [原错写] rmdir_ok = False
+    # [原错写] if not work_path.is_dir() :
+    # [原错写]     return rmdir_ok, work_path.exists()
+    # [原错写] try :
+    # [原错写]     os.rmdir(work_path)
+    # [原错写]     rmdir_ok = True
+    # [原错写] except OSError :
+    # [原错写]     shutil.rmtree(os.path.join(workdir, work_path))
+    # [原错写] return rmdir_ok, work_path.exists()
+    #
+    # 【错因详解】
+    # 1) os.path.join 返回的是字符串 str，不能调用 Path 对象的方法 .is_dir() 和 .exists()，
+    #    否则直接报 AttributeError。os.path 对应的函数写法是 os.path.isdir(...) 与 os.path.exists(...)。
+    # 2) shutil.rmtree(os.path.join(workdir, work_path)) 重复拼接了 workdir，因为 work_path 本身就是完整路径。
+    #
+    # 【正确写法与原理】
+    # 全程保持 os / os.path 字符串风格一致：
+    # 先用 os.path.isdir(work_path) 检查目标是不是已存在目录；再尝试用 os.rmdir 删空目录；
+    # 若因目录非空触发 OSError，再用 shutil.rmtree(work_path) 递归清空整个目录树；
+    # 最后返回 (rmdir_ok, os.path.exists(work_path)) 确认清理结果。
+    work_path = os.path.join(workdir, target_dir)
+    rmdir_ok = False
+    if not os.path.isdir(work_path):
+        return rmdir_ok, os.path.exists(work_path)
+    try:
+        os.rmdir(work_path)
+        rmdir_ok = True
+    except OSError:
+        shutil.rmtree(work_path)
+    return rmdir_ok, os.path.exists(work_path)
 
 
 def main():
-    pass
+    # 读取输入信息
+    file_specs = [x for x in input().split()]
+    rename_src, rename_dst, target_ext = input().strip().split()
+    target_dir = input().strip()
+
+    # 调用函数进行操作
+    with tempfile.TemporaryDirectory() as workdir :
+        mkdir_blocked, created_count = init_workspace(workdir, file_specs)
+        scan = organize_and_scan(workdir, rename_src, rename_dst, target_ext)
+        rmdir_ok, after_exist = safe_remove_dir(workdir, target_dir)
+
+    # 4 行固定格式输出
+    root_str = ",".join(scan["root_entries"]) if scan["root_entries"] else "NONE"
+    matched_str = ",".join(scan["matched"]) if scan["matched"] else "NONE"
+    print(f"INIT mkdir_blocked={mkdir_blocked} created={created_count} root={root_str}")
+    print(f"SCAN renamed={scan['renamed']} files={scan['file_cnt']} bytes={scan['total_bytes']}")
+    print(f"MATCHED ext={target_ext} items={matched_str}")
+    print(f"CLEAN dir={target_dir} rmdir_empty_ok={rmdir_ok} exists_after={after_exist}")
 
 
 if __name__ == "__main__":

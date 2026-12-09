@@ -1,0 +1,39 @@
+{
+  "title": "M2-04：括号匹配与双栈模拟队列",
+  "mode": "stdio",
+  "solution": "../../03_核心代码/04_括号匹配与双栈队列.c",
+  "comparison": "tokens",
+  "timeout_seconds": 1.0,
+  "cases": [
+    {
+      "name": "括号匹配：多层嵌套与普通字符",
+      "input": "1\nif (arr[0] == 'x') { res = calc(x + (y * 2)); }\n",
+      "expected": "YES\n"
+    },
+    {
+      "name": "括号匹配：纯多层交叉闭合",
+      "input": "1\n{[()()]()}\n",
+      "expected": "YES\n"
+    },
+    {
+      "name": "括号匹配：交叉错配 ([)] 与右括号过多",
+      "input": "1\n([)]\n",
+      "expected": "NO\n"
+    },
+    {
+      "name": "括号匹配：右括号过多与左括号未闭合",
+      "input": "1\n((a+b)\n",
+      "expected": "NO\n"
+    },
+    {
+      "name": "括号匹配：空串约定 YES",
+      "input": "1\n\n",
+      "expected": "YES\n"
+    },
+    {
+      "name": "双栈队列：空队/交替入出/连续倾倒顺序",
+      "input": "2\n11\nDEQ\nFRONT\nENQ 10\nENQ 20\nFRONT\nDEQ\nENQ 30\nDEQ\nDEQ\nDEQ\nFRONT\n",
+      "expected": "EMPTY\nEMPTY\n10\n10\n20\n30\nEMPTY\nEMPTY\n"
+    }
+  ]
+}

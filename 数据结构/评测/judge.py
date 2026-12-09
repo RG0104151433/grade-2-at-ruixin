@@ -65,6 +65,7 @@ def compile_sources(sources, include_dirs, output_exe, compiler, std_flag):
         "-O2",
         "-Wall",
         "-Wextra",
+        "-Wno-unused-parameter",
         "-finput-charset=UTF-8",
     ]
     seen_dirs = set()
@@ -241,7 +242,7 @@ def main(argv=None):
             sources.append(harness)
             inc.append(harness.parent)
 
-        with tempfile.TemporaryDirectory(prefix="ds_judge_") as tmpdir:
+        with tempfile.TemporaryDirectory(prefix="ds_judge_", ignore_cleanup_errors=True) as tmpdir:
             exe_path = Path(tmpdir) / "solution.exe"
             ok, compile_err = compile_sources(sources, inc, exe_path, compiler, std_flag)
             if not ok:

@@ -23,23 +23,29 @@
 
 long long max_subseq_sum(const long long a[], int n) {
     /* TODO: 实现 O(N) 在线最大子序列和算法（全负返回 0） */
-    (void)a;
-    (void)n;
-    return 0;
+    long long max_sum = 0, sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum = (sum + a[i]) > 0 ? sum + a[i] : 0;
+        max_sum = sum > max_sum ? sum : max_sum;
+    }
+    return max_sum;
 }
 
 long long gcd_ll(long long a, long long b) {
     /* TODO: 实现欧几里得 GCD */
-    (void)a;
-    (void)b;
-    return 0;
+    while (b > 0) {
+        long long rem = a % b;
+        a = b;
+        b = rem;
+    }
+    return a;
 }
 
 long long lcm_ll(long long a, long long b) {
     /* TODO: 基于 gcd_ll 实现防溢出的 LCM（任一为 0 返回 0） */
-    (void)a;
-    (void)b;
-    return 0;
+    if (a == 0 || b == 0) return 0;
+    long long gcd = gcd_ll(a, b);
+    return (long long)a / gcd * b;
 }
 
 static long long buf[200005];

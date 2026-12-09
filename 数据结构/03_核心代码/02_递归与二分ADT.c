@@ -22,16 +22,16 @@
 
 int binary_search_rec(const int a[], int low, int high, int target) {
     /* TODO: 补全递归二分查找 */
-    (void)a;
-    (void)low;
-    (void)high;
-    (void)target;
-    return -1;
+    if (low > high) return -1;
+    int mid = low + (high - low) / 2;
+    if (a[mid] == target) return mid;
+    else if (a[mid] > target) return binary_search_rec(a, low, mid - 1, target);
+    else return binary_search_rec(a, mid + 1, high, target);
 }
 
 long long gcd_rec(long long a, long long b) {
     /* TODO: 补全递归欧几里得 GCD */
-    (void)a;
-    (void)b;
-    return -1;
+    if (a == 0 || b == 0) return a + b;
+    long long rem = a % b;
+    return gcd_rec(b, rem);
 }

@@ -1,0 +1,58 @@
+{
+  "title": "继承重写super与多态",
+  "solution": "../../基础题/面向对象基础/55_继承重写super与多态.py",
+  "comparison": "exact",
+  "timeout_seconds": 2,
+  "cases": [
+    {
+      "name": "01 样例四类员工多态计薪与两层isinstance统计",
+      "input": "EMP Alice 5000\nFULL Bob 6000 1500\nINTERN Tom 3000 12 200\nINTERN Amy 3000 20 200\nMGR Grace 8000 2000 5\n\n",
+      "expected": "PAY Alice[EMP]:5000.00\nPAY Bob[FULL]:7500.00\nPAY Tom[INTERN]:2400.00\nPAY Amy[INTERN]:3000.00\nPAY Grace[MGR]:11000.00\nTOTAL count=5 pay=28900.00\nISINSTANCE emp=5 full=2 mgr=1 intern=2\nTOP=Grace:11000.00\n"
+    },
+    {
+      "name": "02 空员工列表边界",
+      "input": "\n",
+      "expected": "TOTAL count=0 pay=0.00\nISINSTANCE emp=0 full=0 mgr=0 intern=0\nTOP=NONE\n"
+    },
+    {
+      "name": "03 仅含基类Employee验证子类计数全为0",
+      "input": "EMP E1 4200.5\nEMP E2 4200.5\n\n",
+      "expected": "PAY E1[EMP]:4200.50\nPAY E2[EMP]:4200.50\nTOTAL count=2 pay=8401.00\nISINSTANCE emp=2 full=0 mgr=0 intern=0\nTOP=E1:4200.50\n"
+    },
+    {
+      "name": "04 仅含Manager验证同时计入emp与full",
+      "input": "MGR M1 10000 3000 0\nMGR M2 9000 2000 10\n\n",
+      "expected": "PAY M1[MGR]:13000.00\nPAY M2[MGR]:13000.00\nTOTAL count=2 pay=26000.00\nISINSTANCE emp=2 full=2 mgr=2 intern=0\nTOP=M1:13000.00\n"
+    },
+    {
+      "name": "05 实习生0天与刚好达上限与超上限封顶",
+      "input": "INTERN I0 2000 0 250\nINTERN Ieq 2000 8 250\nINTERN Icap 2000 9 250\n\n",
+      "expected": "PAY I0[INTERN]:0.00\nPAY Ieq[INTERN]:2000.00\nPAY Icap[INTERN]:2000.00\nTOTAL count=3 pay=4000.00\nISINSTANCE emp=3 full=0 mgr=0 intern=3\nTOP=Icap:2000.00\n"
+    },
+    {
+      "name": "06 同薪资按姓名升序决定TOP",
+      "input": "EMP Zack 6000\nFULL Ada 5000 1000\nMGR Ben 4000 1000 5\n\n",
+      "expected": "PAY Zack[EMP]:6000.00\nPAY Ada[FULL]:6000.00\nPAY Ben[MGR]:6000.00\nTOTAL count=3 pay=18000.00\nISINSTANCE emp=3 full=2 mgr=1 intern=0\nTOP=Ada:6000.00\n"
+    },
+    {
+      "name": "07 小数底薪奖金与日薪精度验证",
+      "input": "FULL F1 5500.25 499.75\nINTERN I1 2500.5 10 185.55\nMGR M1 7000.5 500.25 3\n\n",
+      "expected": "PAY F1[FULL]:6000.00\nPAY I1[INTERN]:1855.50\nPAY M1[MGR]:8100.75\nTOTAL count=3 pay=15956.25\nISINSTANCE emp=3 full=2 mgr=1 intern=1\nTOP=M1:8100.75\n"
+    },
+    {
+      "name": "08 0奖金FullTime与0人团队Manager",
+      "input": "FULL F0 4800 0\nMGR M0 4800 0 0\n\n",
+      "expected": "PAY F0[FULL]:4800.00\nPAY M0[MGR]:4800.00\nTOTAL count=2 pay=9600.00\nISINSTANCE emp=2 full=2 mgr=1 intern=0\nTOP=F0:4800.00\n"
+    },
+    {
+      "name": "09 中文姓名与多态混合调度",
+      "input": "EMP 张伟 4500\nFULL 王芳 7000 1200\nINTERN 陈晨 3200 15 220\nMGR 李明 9000 1500 4\n\n",
+      "expected": "PAY 张伟[EMP]:4500.00\nPAY 王芳[FULL]:8200.00\nPAY 陈晨[INTERN]:3200.00\nPAY 李明[MGR]:11300.00\nTOTAL count=4 pay=27200.00\nISINSTANCE emp=4 full=2 mgr=1 intern=1\nTOP=李明:11300.00\n"
+    },
+    {
+      "name": "10 单名高日薪实习生封顶为TOP",
+      "input": "INTERN Solo 3500 30 300\n\n",
+      "expected": "PAY Solo[INTERN]:3500.00\nTOTAL count=1 pay=3500.00\nISINSTANCE emp=1 full=0 mgr=0 intern=1\nTOP=Solo:3500.00\n"
+    }
+  ]
+}

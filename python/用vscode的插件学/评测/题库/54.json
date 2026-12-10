@@ -1,0 +1,58 @@
+{
+  "title": "类对象封装与私有属性",
+  "solution": "../../基础题/面向对象基础/54_类对象封装与私有属性.py",
+  "comparison": "exact",
+  "timeout_seconds": 2,
+  "cases": [
+    {
+      "name": "01 样例封装私有陷阱与动态属性",
+      "input": "NEW Mary 90\nNEW Tom 105\nFAKE Mary 98\nSET Mary 95\nSET Mary -5\nTAG Mary BigData\nSCHOOL CS_Dept\nSHOW Mary\nNEW Jerry 59\n\n",
+      "expected": "NEW Mary(Ruixin):90[A] count=1\nERR NEW Tom\nFAKE Mary outer=98 inner=90\nSET Mary(Ruixin):95[A]\nERR SET Mary keep=95\nTAG Mary major=BigData deleted=True\nSCHOOL CS_Dept\nSHOW Mary(CS_Dept):95[A]\nNEW Jerry(CS_Dept):59[F] count=2\nSUMMARY total_created=2 alive=2\n"
+    },
+    {
+      "name": "02 空指令段直接汇总0",
+      "input": "\n",
+      "expected": "SUMMARY total_created=0 alive=0\n"
+    },
+    {
+      "name": "03 边界分数0/59/60/89/90/100等级切换",
+      "input": "NEW S0 0\nNEW S59 59\nNEW S60 60\nNEW S89 89\nNEW S90 90\nNEW S100 100\n\n",
+      "expected": "NEW S0(Ruixin):0[F] count=1\nNEW S59(Ruixin):59[F] count=2\nNEW S60(Ruixin):60[B] count=3\nNEW S89(Ruixin):89[B] count=4\nNEW S90(Ruixin):90[A] count=5\nNEW S100(Ruixin):100[A] count=6\nSUMMARY total_created=6 alive=6\n"
+    },
+    {
+      "name": "04 非数字分数与非法初始化不增加count",
+      "input": "NEW A abc\nNEW B -1\nNEW C 101\nNEW D 88\nSET D xyz\nSHOW D\n\n",
+      "expected": "ERR NEW A\nERR NEW B\nERR NEW C\nNEW D(Ruixin):88[B] count=1\nERR SET D keep=88\nSHOW D(Ruixin):88[B]\nSUMMARY total_created=1 alive=1\n"
+    },
+    {
+      "name": "05 查询操作不存在的学生返回NOT_FOUND",
+      "input": "SHOW Ghost\nSET Ghost 80\nFAKE Ghost 99\nTAG Ghost AI\n\n",
+      "expected": "NOT_FOUND Ghost\nNOT_FOUND Ghost\nNOT_FOUND Ghost\nNOT_FOUND Ghost\nSUMMARY total_created=0 alive=0\n"
+    },
+    {
+      "name": "06 同名重建覆盖字典但累计count持续递增",
+      "input": "NEW Alice 70\nNEW Alice 92\nSHOW Alice\n\n",
+      "expected": "NEW Alice(Ruixin):70[B] count=1\nNEW Alice(Ruixin):92[A] count=2\nSHOW Alice(Ruixin):92[A]\nSUMMARY total_created=2 alive=1\n"
+    },
+    {
+      "name": "07 先FAKE再SET验证内部值独立演化",
+      "input": "NEW Bob 60\nFAKE Bob 100\nSHOW Bob\nSET Bob 50\nFAKE Bob 77\nSHOW Bob\n\n",
+      "expected": "NEW Bob(Ruixin):60[B] count=1\nFAKE Bob outer=100 inner=60\nSHOW Bob(Ruixin):60[B]\nSET Bob(Ruixin):50[F]\nFAKE Bob outer=77 inner=50\nSHOW Bob(Ruixin):50[F]\nSUMMARY total_created=1 alive=1\n"
+    },
+    {
+      "name": "08 多次修改类属性SCHOOL同步影响所有实例",
+      "input": "NEW P1 85\nNEW P2 91\nSCHOOL Lab1\nSHOW P1\nSCHOOL Lab2\nSHOW P1\nSHOW P2\n\n",
+      "expected": "NEW P1(Ruixin):85[B] count=1\nNEW P2(Ruixin):91[A] count=2\nSCHOOL Lab1\nSHOW P1(Lab1):85[B]\nSCHOOL Lab2\nSHOW P1(Lab2):85[B]\nSHOW P2(Lab2):91[A]\nSUMMARY total_created=2 alive=2\n"
+    },
+    {
+      "name": "09 动态属性TAG不影响其他对象且可反复挂载删除",
+      "input": "NEW M1 75\nNEW M2 82\nTAG M1 Math\nTAG M1 Physics\nSHOW M2\n\n",
+      "expected": "NEW M1(Ruixin):75[B] count=1\nNEW M2(Ruixin):82[B] count=2\nTAG M1 major=Math deleted=True\nTAG M1 major=Physics deleted=True\nSHOW M2(Ruixin):82[B]\nSUMMARY total_created=2 alive=2\n"
+    },
+    {
+      "name": "10 中文姓名与专业混合指令",
+      "input": "NEW 张伟 89\nSET 张伟 90\nFAKE 张伟 10\nTAG 张伟 人工智能\nSCHOOL 计算机学院\nSHOW 张伟\n\n",
+      "expected": "NEW 张伟(Ruixin):89[B] count=1\nSET 张伟(Ruixin):90[A]\nFAKE 张伟 outer=10 inner=90\nTAG 张伟 major=人工智能 deleted=True\nSCHOOL 计算机学院\nSHOW 张伟(计算机学院):90[A]\nSUMMARY total_created=1 alive=1\n"
+    }
+  ]
+}

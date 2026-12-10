@@ -3,63 +3,85 @@
 # 参考：课程课件 `lec9-os-oop.pdf` / `os-oop.ipynb`（Student 类、__init__、self、双下划线私有属性 __score、
 # get/set 封装、动态属性 major 与 del 删除属性），结合《Python编程三剑客》第 9 章，自编题。
 #
-# 先学（本节重点：从零看懂 class、self、实例属性 vs 类属性、__attr 封装陷阱与 __str__）：
+# 先学（全面优化版：从零打通“概念 -> 内存流程 -> 动态字典管理 -> 实战代码”的全部技术细节）：
 #
 # 1. 为什么要用面向对象（OOP）？类（class）和对象（instance）是什么关系？
 #    - 以前表示一个学生，往往要写字典 std = {"name": "Mary", "score": 90}，再在外面另写函数 print_score(std)。
 #      数据和处理数据的函数是分开的，字典的键还很容易被外部随便改乱（比如把 score 改成 -999）。
 #    - 面向对象把“数据（属性）”和“操作数据的函数（方法）”打包进一个【类（class）】：
-#      * 类（class Student）：像一张“房屋设计图纸”（本身不占具体某人的数据）；
-#      * 对象 / 实例（Mary = Student("Mary", 90)）：按图纸造出来的“具体房子”，可以造出成百上千个，互不干扰！
+#      * 类（class Student）：像一张“房屋设计图纸”（本身不存具体某一个人的成绩）；
+#      * 对象 / 实例（stu = Student("Mary", 90)）：按图纸在内存里造出来的“具体房子”，可以造出成百上千个，互不干扰！
 #
-# 2. `__init__` 构造方法与 `self` 的本质（初学最关键概念！）：
-#      class Student:
-#          def __init__(self, name, score):    # 构造方法：每次执行 Student("Mary", 90) 时自动触发！
-#              self.name = name                # 把数据挂在“当前这个新造出来的对象”身上
-#              self.score = score
+# 2. `stu = Student("Mary", 90)` 底层按什么顺序走？`self` 到底是什么？
+#    执行 `stu = Student("Mary", 90)` 时，Python 底层严格走 3 步：
+#    - 第 1 步：在堆内存里开辟一块空白的 Student 对象空间；
+#    - 第 2 步：自动把这块空间作为第 1 个参数 `self`，去调用你写的 `def __init__(self, name, score):`；
+#      * 如果 __init__ 里校验发现非法而执行 `raise ValueError(...)`，初始化原地中止，对象根本不会造出来！
+#      * 因此类属性计数 `Student.count += 1` 必须写在所有校验 `if ... raise` 之后；
+#      * `__init__` 不能有 return 某个值（只能自然结束返回 None）。
+#    - 第 3 步：`__init__` 顺利跑完后，`Student(...)` 表达式整体返回【这个新对象的内存引用】，赋给左边的 `stu`。
 #
-#          def get_grade(self):                # 实例方法：定义时第一个参数【必须】写 self！
-#              if self.score >= 90:
-#                  return "A"
-#              return "B"
+#    方法里的 `self` 怎么工作？（为什么 `set_score(self, new_score)` 不需要传学生姓名！）
+#    - 面向过程思维（错路）：用类名调 `Student.set_score("Mary", 95)`，让函数去外面查字典找人；
+#    - 面向对象思维（正解）：先在外面把“Mary 这个对象”找出来（`stu = students["Mary"]`），再让【对象自己】调用：
+#        stu.set_score(95)
+#      调用时 Python 会自动把点号左边的 `stu` 塞进第 1 个参数 `self`！
+#      所以在方法内部，`self` 本身就已经是 Mary 了，直接改 `self.__score = new_score` 就改了 Mary 自己的成绩！
+#      （若定义方法时漏写 self，调用 `stu.get_grade()` 会直接报 TypeError: takes 0 positional arguments but 1 was given。）
 #
-#      m = Student("Mary", 90)                 # 实例化：Python 自动把新对象 m 传给 self，你只传 ("Mary", 90)
-#      print(m.get_grade())                    # 调用方法：Python 自动把 m 传给 self，括号里【不要】写 m！
-#    - 参数与返回值规则：
-#      * `__init__` 只能返回 None（不要在 __init__ 里写 return 某个值，写了会报 TypeError）；
-#      * 如果在定义实例方法时漏写了 self（例如写成 def get_grade():），外部调用 m.get_grade() 会直接报：
-#        TypeError: Student.get_grade() takes 0 positional arguments but 1 was given（因为 Python 自动塞了 m 进去！）。
+# 3. 名字从 `input()` 动态读入时，造出来的对象存哪？（字典管理对象引用）
+#    - 课件里只有两个固定学生，所以直接写死变量名 `Mary = Student(...)`。
+#    - 实战做题时，学生名字是运行时从键盘读进来的字符串 `name`，Python 字典的 value 可以直接存自定义类对象：
+#        students = {}                       # 花名册：键=姓名str，值=Student对象引用
+#        stu = Student(name, score)          # 1) 造对象，务必拿变量接住！
+#        students[name] = stu                # 2) 登记进字典（不存进字典对象立刻丢失！）
+#        # 后面收到 SET/SHOW 等指令拿到字符串 name 时：
+#        if name not in students:            # 3) 先查在不在花名册里
+#            print(f"NOT_FOUND {name}")
+#        else:
+#            stu = students[name]            # 4) 捞出堆里【同一个对象】的引用
+#            stu.set_score(95)               # 5) 原地改它内部属性，字典里的对象自动同步变化，无需重新赋值！
+#    - 注意：如果创建了两次同名的 `NEW Alice`，字典里的 `"Alice"` 会被覆盖成新对象，
+#      所以累计创建数 `Student.count` 是 2，但当前存活数 `len(students)` 是 1。
 #
-# 3. 实例属性 vs 类属性（区别极重要！）：
-#    - 实例属性：写在 __init__ 里、挂在 self.xxx 上，【每个对象独享一份】（Mary 的分数改了不影响 Jerry）。
-#    - 类属性：直接写在 class 缩进内、所有 def 方法外面，【所有实例共同共享一份】！
-#      示例：
-#        class Student:
-#            school = "Ruixin"                 # 类属性：所有学生默认共享学校名
-#            count = 0                         # 类属性：用来统计一共创建了多少个学生
-#            def __init__(self, name):
-#                self.name = name              # 实例属性
-#                Student.count += 1            # 修改类属性【必须】写 类名.属性名（不要写 self.count += 1！）
-#    - 常见坑：修改类属性时如果错写成 self.count += 1，会在当前实例上新建一个同名的实例属性 count，
-#      把类属性遮蔽掉，导致 Student.count 永远停在 0！读取类属性可写 Student.school 或 self.school。
+# 4. 类属性 vs 实例属性（读写规则极其重要！）：
+#    - 实例属性：挂在 `self.xxx` 上，【每个对象独享一份】（Mary 改分数不影响 Jerry）。
+#    - 类属性：写在 `class Student:` 缩进内、所有 `def` 外面，【所有实例共享一份】（如 `school = "Ruixin"`、`count = 0`）。
+#    - 读取规则：访问 `self.school` 时，Python 先看该对象自己身上有没有实例属性 `school` -> 没有，就去类上找 `Student.school`！
+#      因此外面修改 `Student.school = "CS_Dept"` 后，所有已创建的学生调用 `self.school` 都会同步变成 `"CS_Dept"`。
+#    - ⚠️ 修改规则：想改类属性，【必须】写 `类名.属性名`（如 `Student.count += 1`、`Student.school = ...`）！
+#      如果错写成 `self.count += 1`，等价于 `self.count = self.count + 1`，是在当前对象自己身上新建了一个实例属性 `count`
+#      把类属性遮蔽掉，真正的 `Student.count` 永远停在 0！
 #
-# 4. 数据封装：公有属性 vs 双下划线私有属性（`self.__score`）与头号陷阱！
-#    - 在类内部以双下划线开头（且不以双下划线结尾）的属性，如 self.__name、self.__score，叫【私有属性】：
-#      * 在类的内部方法里（如 get_score、set_score、__str__）可以正常读写 self.__score；
-#      * 在类的外部直接读 m.__score -> 直接报错 AttributeError！（Python 底层悄悄把它改名成了 _Student__score）
-#    - ⚠️ 课件头号经典陷阱：在类的外部直接写 `m.__score = 98`！
-#      * Python 不会报错！但它【根本没有修改】类里面真正的私有属性 self.__score！
-#      * 相反，它只是给对象 m 动态挂载了一个名叫 "__score" 的全新普通属性！
-#      * 所以外部读 m.__score 看到的是 98，而调用 m.get_score() 读出的内部真实分数依然是原来的 90！
-#    - 规范封装做法：把核心数据藏成私有属性，对外提供 get_xxx() 读取与 set_xxx(val) 修改；
-#      在 __init__ 和 set_xxx 中做范围校验（如不在 [0, 100] 就主动 raise ValueError(...)），守住数据合法性。
+# 5. 双下划线私有属性（`self.__score`）、底层改名与异常分工铁律：
+#    - Python 没有 C++/Java 的 `private` 关键字，官方内置的解释器级私有机制就是在类内属性名前加双下划线 `__`
+#      （且末尾不加双下划线），例如 `self.__name`、`self.__score`：
+#      * 底层机制（Name Mangling 名称改写）：凡写在 `class Student:` 内部的代码里，`self.__score` 会被 Python
+#        自动改名为 `self._Student__score`；所以类外部直接读 `stu.__score` 会报 `AttributeError`。
+#      * ⚠️ 课件头号陷阱：如果在类外部（如 `main()` 里）强行写 `stu.__score = 98`：
+#        因为这句写在类外部，Python 不会改名，而是直接往 `stu` 身上贴了一个名叫 `"__score"` 的全新普通公有属性！
+#        此时 `stu` 肚子里同时存在互不相干的两份数据：`{"_Student__score": 90, "__score": 98}`！
+#        所以外部读 `stu.__score` 得到 98，而调用 `stu.get_score()` 读内部 `_Student__score` 依然是 90！
+#    - 什么时候加 `__`，什么时候不加 `__`？
+#      * 需要受类保护、禁止外部乱改的核心数据（如 `__name`、`__score`）-> 在类内部加 `__`，对外只提供 `get/set` 方法；
+#      * 外部故意临时贴上去的公开标签（如 `stu.major = "BigData"`）-> 本来就是公开动态属性，直接写 `stu.major`，不加 `__`！
+#    - ⚠️ 异常分工铁律（防吞错！）：
+#      * 在 `__init__` 和 `set_score` 内部，校验不合法时【只管 `raise ValueError(...)` 往外甩】，
+#        绝对不要在方法内部自己写 `try / except ValueError: return` 把错偷偷吞掉（否则外面 `main()` 以为创建成功！）；
+#      * `try / except ValueError:` 统一写在外面调用它们的 `main()` 里，负责接住错误并打印 `ERR NEW` / `ERR SET`。
 #
-# 5. `__str__(self) -> str` 魔术方法、动态属性与 `del`：
-#    - `__str__(self)`：定义后，只要你执行 print(stu)、str(stu) 或 f"{stu}"，Python 会自动调用它并展示你返回的字符串
-#      （注意：__str__ 必须【返回 str】，不能只 print 不 return，否则会报 TypeError）。
-#    - 动态属性与 del（对照课件 os-oop.ipynb）：
-#      Python 允许在运行期随时给单个对象临时挂新属性（如 stu.major = "BigData"，只影响这个 stu，不影响其他学生）；
-#      用 `del stu.major` 可以把该属性从对象上删掉；删除后再访问 stu.major 会立即抛出 AttributeError！
+# 6. `__str__(self) -> str` 自动触发、动态属性与 `del` 验删：
+#    - `__str__(self)`：定义后，外面执行 `print(stu)`、`str(stu)` 或 `f"NEW {stu}"` 时，Python 自动调用 `stu.__str__()`
+#      并把你 `return` 的字符串嵌进输出（注意：必须 `return` 一个 `str`，不要在里面写 `print`）。
+#    - 动态挂载属性 + `del` 删除 + 验证已删除的标准写法：
+#        stu.major = "BigData"          # 1) 给单个对象临时贴属性（不影响其他学生）
+#        before = stu.major             # 2) 先记下删除前的值
+#        del stu.major                  # 3) 删掉该属性
+#        deleted = False
+#        try:
+#            _ = stu.major              # 4) 故意再读一次刚删掉的属性，预期抛 AttributeError
+#        except AttributeError:
+#            deleted = True             # 5) 抓到报错，证明确实删干净了！
 #
 # 输入（多行指令，以一个空行终止，勿打印输入提示）：
 # 若干行操作指令（可能直接为空行），每行属于以下 6 种之一（所有名字、专业、学校名均不含空格）：
@@ -138,27 +160,113 @@ class Student:
     count = 0
 
     def __init__(self, name: str, score: int):
-        pass
+        # [补全校验] 除 0 <= score <= 100 外，一并拦截空白姓名、bool 与非整数；
+        #            且仅在全部校验通过后才执行 Student.count += 1（防止非法创建误增计数）
+        clean_name = name.strip()
+        if not clean_name:
+            raise ValueError("EMPTY_NAME")
+        if isinstance(score, bool) or not isinstance(score, int) or not (0 <= score <= 100):
+            raise ValueError("INVALID_SCORE")
+        self.__name = clean_name
+        self.__score = score
+        Student.count += 1
 
     def get_name(self) -> str:
-        pass
+        return self.__name
 
     def get_score(self) -> int:
-        pass
+        return self.__score
 
     def set_score(self, new_score: int) -> None:
-        pass
+        if isinstance(new_score, bool) or not isinstance(new_score, int) or not (0 <= new_score <= 100):
+            raise ValueError("INVALID_SCORE")
+        self.__score = new_score
 
     def get_grade(self) -> str:
-        pass
+        score = self.__score
+        if score >= 90:
+            return "A"
+        if score >= 60:
+            return "B"
+        return "F"
 
     def __str__(self) -> str:
-        pass
+        # [补全] 外部写 f"{stu}" / print(stu) 时自动调用；读 self.school 会自动追踪类属性 Student.school 的变化
+        return f"{self.__name}({self.school}):{self.__score}[{self.get_grade()}]"
 
 
 def main():
-    pass
+    # [优化] 把 students 字典放在 main() 内部作为局部变量，避免污染模块全局状态
+    students = {}
+    while True:
+        try:
+            line = input().strip()
+        except EOFError:
+            break
+        if not line:
+            break
+        cur = line.split()
+        if cur[0] == "NEW":
+            try:
+                cur_stu = Student(cur[1], int(cur[2]))
+                students[cur[1]] = cur_stu
+                # [修正] 这里必须放对象 {cur_stu}（触发 __str__），原写 {cur[1]} 只会印纯姓名
+                print(f"NEW {cur_stu} count={Student.count}")
+            except ValueError:
+                print(f"ERR NEW {cur[1]}")
+        elif cur[0] == "SET":
+            name = cur[1]
+            if name not in students:
+                print(f"NOT_FOUND {name}")
+                continue
+            stu = students[name]
+            try:
+                stu.set_score(int(cur[2]))
+                print(f"SET {stu}")
+            except ValueError:
+                print(f"ERR SET {name} keep={stu.get_score()}")
+        elif cur[0] == "FAKE":
+            name = cur[1]
+            if name not in students:
+                print(f"NOT_FOUND {name}")
+                continue
+            stu = students[name]
+            stu.__score = int(cur[2])
+            # [修正] 上一行挂的是 stu.__score，原写误写成 stu.__price（来自 Book 示例）
+            print(f"FAKE {name} outer={stu.__score} inner={stu.get_score()}")
+        elif cur[0] == "TAG":
+            name = cur[1]
+            if name not in students:
+                print(f"NOT_FOUND {name}")
+                continue
+            stu = students[name]
+            # [解答注释疑问] major 是类外部临时挂载的普通公开动态属性（不需要封装保护，且在类外写 __ 也不会触发改名），所以不加 __
+            stu.major = cur[2]
+            before = stu.major
+            # [修正] 挂的是 stu.major，删除也必须写 del stu.major（原写误写成 del stu.tag）
+            del stu.major
+            deleted = False
+            try:
+                _ = stu.major
+            except AttributeError:
+                deleted = True
+            print(f"TAG {name} major={before} deleted={deleted}")
+        elif cur[0] == "SCHOOL":
+            Student.school = cur[1]
+            print(f"SCHOOL {Student.school}")
+        elif cur[0] == "SHOW":
+            # [补全] SHOW 指令：先查字典是否存在，存在再打印对象（自动触发 __str__）
+            name = cur[1]
+            if name not in students:
+                print(f"NOT_FOUND {name}")
+            else:
+                print(f"SHOW {students[name]}")
+    # [修正缩进] SUMMARY 必须在 while 循环完全结束之后打印一次，原写缩进进了 while 块内部
+    print(f"SUMMARY total_created={Student.count} alive={len(students)}")
 
 
 if __name__ == "__main__":
     main()
+
+# 思考1：因为 count 是所有学生共享的类属性；若写成 self.count += 1（即 self.count = self.count + 1），Python 会只在当前实例对象自己身上新建一个同名实例属性 count，根本不会修改类上的 Student.count，导致累计人数永远停在 0；必须写 Student.count += 1 才能真正递增类属性。
+# 思考2：Python 的私有属性名称改写（Name Mangling）只作用于 class 缩进体内部：类里面的 self.__score 已被改名存为 _Student__score；而在 main()（类外部）执行 stu.__score = 98 不会触发改名，只是给 stu 动态贴了一个名叫 "__score" 的全新普通公有属性，完全没碰到 _Student__score，所以既不报错，stu.get_score() 读出的内部真实成绩也依然保持原值。

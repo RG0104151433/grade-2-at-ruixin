@@ -3,61 +3,82 @@
 # 参考：课程课件 `lec9-os-oop.pdf` / `os-oop.ipynb`（Animal/Dog/Cat 继承、方法重写、isinstance 父子判断与
 # run_animal 多态调用），结合《Python编程三剑客》9.3 节（继承与 super()），自编题。
 #
-# 先学（本节重点：吃透继承语法、方法重写、super() 复用父类、isinstance 包含关系与多态）：
+# 先学（全面优化版：从零打通“继承链 -> super() 逐层传递 -> 混装对象列表 -> isinstance 避坑 -> 对象排序”）：
 #
-# 1. 单继承（`class 子类名(父类名):`）—— 避免重复造轮子：
-#    - 如果“全职员工 FullTime”和“实习生 Intern”都属于“员工 Employee”（都有姓名 name、底薪 base，
-#      也都能输出自我介绍 describe），就不需要把相同代码复制三份，直接让子类继承父类即可：
-#        class Employee:
-#            def __init__(self, name, base):
-#                self.name = name
-#                self.base = float(base)
-#            def calc_pay(self):
-#                return self.base
-#            def describe(self):
-#                return f"{self.name}:{self.calc_pay():.2f}"
+# 1. 单继承与两层继承（`class 子类名(父类名):`）—— 怎么写、能自动得到什么？
+#    - 语法：在类名后的括号里写上直接父类名，例如：
+#        class FullTime(Employee):     # FullTime 继承自 Employee
+#        class Manager(FullTime):      # Manager 继承自 FullTime（形成两层继承：Manager -> FullTime -> Employee）
+#    - 效果：子类【自动拥有】父类及祖父类定义的全部方法（如 describe），无需复制粘贴一遍代码！
+#    - 注意：本题基类属性（self.name、self.base）与子类新增属性均为普通公有属性，不加双下划线 __。
 #
-#        class FullTime(Employee):             # 括号里写父类名：FullTime 自动拥有 Employee 的全部方法！
-#            ...
-#    - 多层继承同样合法：例如 `class Manager(FullTime):` 表示 Manager 继承自 FullTime，
-#      同时也就间接继承了祖父类 Employee（继承链：Manager -> FullTime -> Employee -> object）。
+# 2. `super()` 详解（参数含义、执行轨迹与常见报错）：
+#    - 作用：在子类方法里调用“直接父类”的同名方法，复用父类已经写好的初始化或计算逻辑。
+#    - 两种最常用写法：
+#      1) 在子类 `__init__` 里复用父类初始化（返回 None）：
+#           class FullTime(Employee):
+#               def __init__(self, name, base, bonus):
+#                   super().__init__(name, base)       # ⚠️ 括号里【绝不能写 self】！super() 会自动把 self 传过去！
+#                   self.bonus = float(bonus)
+#      2) 在子类业务方法里复用父类计算结果（返回值等于父类该方法返回值）：
+#           def calc_pay(self):
+#               return super().calc_pay() + self.bonus # 先让父类算出底薪，再叠加奖金
+#    - ⚠️ 常见报错：如果错写成 `super().__init__(self, name, base)`，会因为多传一个位置参数直接报 TypeError！
+#    - 【两层继承轨迹图解】当你执行 `mgr = Manager("Grace", 8000, 2000, 5)` 时，Python 按下面顺序接力：
+#      ① 进入 Manager.__init__ -> 调用 super().__init__("Grace", 8000, 2000) 跳进 FullTime.__init__；
+#      ② 进入 FullTime.__init__ -> 调用 super().__init__("Grace", 8000) 跳进 Employee.__init__；
+#      ③ Employee.__init__ 给 self 挂上 self.name、self.base；
+#      ④ 退回 FullTime.__init__ 给同一个 self 挂上 self.bonus；
+#      ⑤ 退回 Manager.__init__ 给同一个 self 挂上 self.team_size。
+#      同理，Manager.calc_pay() 里调 super().calc_pay() 时，先跳到 FullTime.calc_pay()（算出 base + bonus），
+#      Manager 只需在此结果上再加 team_size * 200.0，一步代码都不重复！
 #
-# 2. `super()` 的作用与调用写法（极其高频！）：
-#    - 当子类需要扩展 `__init__`（增加新属性如 bonus）或扩展父类方法（在父类薪资基础上再加奖金）时，
-#      直接调用 **`super().方法名(...)`** 即可复用父类的逻辑，不用重写一遍父类代码！
-#      示例：
-#        class FullTime(Employee):
-#            def __init__(self, name, base, bonus):
-#                super().__init__(name, base)  # ⚠️ 注意：括号里【不要】写 self！super() 会自动帮你传 self！
-#                self.bonus = float(bonus)
-#            def calc_pay(self):
-#                return super().calc_pay() + self.bonus
-#    - 常见报错：如果错写成 `super().__init__(self, name, base)`，会因为多传了一个实参报 TypeError！
+# 3. 方法重写（Override）与“父类调子类”的动态多态原理：
+#    - 方法重写：子类定义与父类【完全同名】的方法（如 calc_pay、role），调用子类对象该方法时会优先执行子类版本。
+#    - 为什么只在 Employee 里写一份 describe(self)，就能对 4 个类输出各自不同的标签和薪资？
+#      * 查找规则：当对 mgr（Manager 对象）调用 `mgr.describe()` 时，虽然 describe 写在基类 Employee 中，
+#        但传进去的 `self` 依然是【mgr 这个 Manager 实例】；
+#      * 所以 describe 内部执行 `self.role()` 和 `self.calc_pay()` 时，Python 永远【从最底层的 Manager 类开始往上找】，
+#        立刻命中 Manager 自己重写的 role()（"MGR"）和 calc_pay()！因此 3 个子类绝不要重复写 describe()！
 #
-# 3. 方法重写（Override）与多态（Polymorphism）的威力：
-#    - **方法重写**：子类定义了和父类【完全同名】的方法（如 calc_pay、role），调用子类对象该方法时，
-#      Python 会优先执行子类自己的版本，把父类的同名版本“覆盖”掉。
-#    - **父类方法里的 self 也会触发多态！**：
-#      比如只在基类 Employee 里写了一份 `describe(self)`，里面调用了 `self.role()` 和 `self.calc_pay()`。
-#      当你对一个 Manager 对象调用 `mgr.describe()` 时，虽然 describe 写在父类里，但此时的 self 是 Manager，
-#      所以它会自动调到 Manager 自己的 `role()`（返回 "MGR"）和 `calc_pay()`！子类根本不用重复写 describe！
-#    - **多态统一调度**：外部函数 `def run_payroll(staff):` 拿到混装了 Employee / FullTime / Intern / Manager 的列表，
-#      只需要统一循环写 `emp.describe()` 和 `emp.calc_pay()`，【完全不需要】写 `if type(emp) == FullTime: ...`！
-#      这就是“开闭原则”——以后再加 10 种新员工子类，run_payroll 一行都不用改。
+# 4. 实战衔接 1：从 `input()` 动态创建不同子类，如何统一存进列表并多态调度？
+#    - 第 54 题需要按名字查单个学生，所以用字典 students[name]；
+#      本题不需要按名字查人，而是要按顺序批量发薪、算总薪资、找最高薪，所以用【一个普通列表 staff = []】统一装着所有员工对象即可！
+#    - 示范（以车辆类 Vehicle / Car / Truck 为例看懂完整数据流）：
+#        fleet = []
+#        while True:
+#            line = input().strip()
+#            if not line:
+#                break
+#            parts = line.split()
+#            if parts[0] == "CAR":
+#                fleet.append(Car(parts[1], float(parts[2])))      # 不同子类实例直接 append 进同一个列表！
+#            elif parts[0] == "TRUCK":
+#                fleet.append(Truck(parts[1], float(parts[2]), int(parts[3])))
+#        # 传进统一调度函数后，直接多态调用，完全不用写 if type(v) == ...：
+#        for v in fleet:
+#            print(v.describe())                                   # 自动执行 Car 或 Truck 自己的版本！
 #
-# 4. `isinstance(obj, Class)` 继承关系判断（与 `type(obj) == Class` 的本质区别！）：
-#    - 参数与返回值：`isinstance(对象, 类名)` 返回 `bool`。
-#    - **核心规则（is-a 包含关系）**：只要 obj 是该类【或其任意子类】的实例，都返回 `True`！
-#      示例（假设 Manager 继承 FullTime，FullTime 继承 Employee）：
+# 5. 实战衔接 2：`isinstance(obj, Class)` 参数/返回值与 ⚠️ 必避红灯（别写 elif！）：
+#    - 签名与返回：`isinstance(对象, 类名) -> bool`。
+#    - 包含规则：只要对象是该类【或其任意层级子类】的实例，一律返回 True（反过来父类实例不是子类类型）：
 #        m = Manager("Grace", 8000, 2000, 5)
-#        isinstance(m, Manager)   -> True   # m 是 Manager
-#        isinstance(m, FullTime)  -> True   # Manager 是 FullTime 的子类，所以 m 也是 FullTime！
-#        isinstance(m, Employee)  -> True   # FullTime 又是 Employee 的子类，所以 m 也是 Employee！
-#        isinstance(m, Intern)    -> False  # Intern 是旁系分支，无关
-#      而反过来，父类实例不是子类类型：
-#        e = Employee("Alice", 5000)
-#        isinstance(e, FullTime)  -> False  # 员工不一定是全职员工！
-#    - 对比：`type(m) == FullTime` 为 False（`type` 不认继承关系，只看直接类型），所以平时判类型推荐用 `isinstance`。
+#        isinstance(m, Employee)  -> True   # Manager -> FullTime -> Employee，属于 Employee！
+#        isinstance(m, FullTime)  -> True   # Manager 继承自 FullTime，也属于 FullTime！
+#        isinstance(m, Manager)   -> True   # 本身就是 Manager
+#        isinstance(m, Intern)    -> False  # 旁系子类，无关
+#        type(m) == FullTime      -> False  # 对比：type 只认最直接的类，不认继承关系！
+#    - ⚠️ 必避大坑（写统计代码时千万看清！）：
+#      在 run_payroll 中统计 4 个类型的重叠计数时，【必须写 4 个彼此独立的 if】，绝不能写成 if / elif / elif！
+#      原因：每个对象都满足 isinstance(emp, Employee)，一旦写成 elif，全都会被第 1 个 if 截走，后面 3 个永远为 0！
+#
+# 6. 实战衔接 3：列表里装的是“对象”时，怎么求最高薪 TOP？（避开下标报错！）
+#    - 以前列表元素是小列表 `r = [name, dept, score]`，所以排序键写 `lambda r: (-r[2], r[0])`。
+#    - 现在 `staff` 里每个元素 `e` 是【Employee 或其子类对象】（不能写 `e[0]`，否则报 TypeError: not subscriptable！），
+#      要通过点号调方法、读属性来构造排序键：
+#        top_emp = min(staff, key=lambda e: (-e.calc_pay(), e.name))
+#        # 或者先排好序取第 0 个：top_emp = sorted(staff, key=lambda e: (-e.calc_pay(), e.name))[0]
+#      注意：空列表 `staff == []` 时不能直接调 min(staff, ...)（会报 ValueError），先判断 `if staff:` 即可！
 #
 # 输入（多行员工记录，以一个空行终止，勿打印输入提示）：
 # 若干行员工数据（可能直接为空行，表示空团队），每行属于以下 4 种格式之一（姓名不含空格）：

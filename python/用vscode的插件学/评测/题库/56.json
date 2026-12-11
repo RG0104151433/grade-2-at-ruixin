@@ -1,0 +1,68 @@
+{
+  "title": "综合_组合多对象协作与商品库存",
+  "solution": "../../综合题/面向对象基础/56_综合_组合多对象协作与商品库存.py",
+  "comparison": "exact",
+  "timeout_seconds": 2,
+  "cases": [
+    {
+      "name": "01 样例组合仓库继承多态与异常分流",
+      "input": "CampusMart\nADD_STD P01 Pen 5.0 10\nADD_DISC D01 Milk 10.0 6 0.8\nADD_STD P01 DupPen 3.0 5\nSELL D01 4\nSELL D01 5\nRESTOCK P01 5\nINFO D01\nINFO Ghost\n\n",
+      "expected": "ADD P01:Pen[STD]@5.00x10\nADD D01:Milk[DISC]@8.00x6\nERR ADD P01\nSELL D01 amt=32.00 left=2\nERR SELL D01\nRESTOCK P01:Pen[STD]@5.00x15\nINFO DiscountItem('D01', stock=2) | dict=D01/DISC/8.00/2\nNOT_FOUND Ghost\nSTORE CampusMart skus=2 disc=1 stock=17 value=91.00 rev=32.00\nRANK P01:75.00,D01:16.00\n"
+    },
+    {
+      "name": "02 空商店无指令汇总",
+      "input": "EmptyShop\n\n",
+      "expected": "STORE EmptyShop skus=0 disc=0 stock=0 value=0.00 rev=0.00\nRANK NONE\n"
+    },
+    {
+      "name": "03 价格0或负与负库存与折扣率越界拦截",
+      "input": "CheckShop\nADD_STD A1 Bad0 0 5\nADD_STD A2 BadNeg -2.5 5\nADD_STD A3 BadStk 10 -1\nADD_DISC D1 BadR0 10 5 0\nADD_DISC D2 BadR2 10 5 1.2\nADD_DISC D3 OkR1 10 0 1.0\nINFO D3\n\n",
+      "expected": "ERR ADD A1\nERR ADD A2\nERR ADD A3\nERR ADD D1\nERR ADD D2\nADD D3:OkR1[DISC]@10.00x0\nINFO DiscountItem('D3', stock=0) | dict=D3/DISC/10.00/0\nSTORE CheckShop skus=1 disc=1 stock=0 value=0.00 rev=0.00\nRANK D3:0.00\n"
+    },
+    {
+      "name": "04 非法补货与非法售卖数量拦截",
+      "input": "QtyShop\nADD_STD S1 Book 20 3\nRESTOCK S1 0\nRESTOCK S1 -4\nRESTOCK S1 abc\nSELL S1 0\nSELL S1 -2\nSELL S1 3\nSELL S1 1\nINFO S1\n\n",
+      "expected": "ADD S1:Book[STD]@20.00x3\nERR RESTOCK S1\nERR RESTOCK S1\nERR RESTOCK S1\nERR SELL S1\nERR SELL S1\nSELL S1 amt=60.00 left=0\nERR SELL S1\nINFO Item('S1', stock=0) | dict=S1/STD/20.00/0\nSTORE QtyShop skus=1 disc=0 stock=0 value=0.00 rev=60.00\nRANK S1:0.00\n"
+    },
+    {
+      "name": "05 全部操作不存在SKU返回NOT_FOUND",
+      "input": "GhostShop\nRESTOCK X1 5\nSELL X1 1\nINFO X1\n\n",
+      "expected": "NOT_FOUND X1\nNOT_FOUND X1\nNOT_FOUND X1\nSTORE GhostShop skus=0 disc=0 stock=0 value=0.00 rev=0.00\nRANK NONE\n"
+    },
+    {
+      "name": "06 售空再补货再售卖营业额精确累计",
+      "input": "CycleShop\nADD_DISC D1 Cake 30 2 0.5\nSELL D1 2\nRESTOCK D1 3\nSELL D1 1\nINFO D1\n\n",
+      "expected": "ADD D1:Cake[DISC]@15.00x2\nSELL D1 amt=30.00 left=0\nRESTOCK D1:Cake[DISC]@15.00x3\nSELL D1 amt=15.00 left=2\nINFO DiscountItem('D1', stock=2) | dict=D1/DISC/15.00/2\nSTORE CycleShop skus=1 disc=1 stock=2 value=30.00 rev=45.00\nRANK D1:30.00\n"
+    },
+    {
+      "name": "07 同货值按SKU升序排列RANK",
+      "input": "RankShop\nADD_STD B02 Mug 10 4\nADD_DISC A01 Tea 20 4 0.5\nADD_STD C03 Cup 8 5\n\n",
+      "expected": "ADD B02:Mug[STD]@10.00x4\nADD A01:Tea[DISC]@10.00x4\nADD C03:Cup[STD]@8.00x5\nSTORE RankShop skus=3 disc=1 stock=13 value=120.00 rev=0.00\nRANK A01:40.00,B02:40.00,C03:40.00\n"
+    },
+    {
+      "name": "08 全部为普通商品disc_count为0",
+      "input": "StdOnly\nADD_STD S2 Ruler 3.5 10\nADD_STD S1 Eraser 2.0 20\nSELL S2 4\nINFO S1\n\n",
+      "expected": "ADD S2:Ruler[STD]@3.50x10\nADD S1:Eraser[STD]@2.00x20\nSELL S2 amt=14.00 left=6\nINFO Item('S1', stock=20) | dict=S1/STD/2.00/20\nSTORE StdOnly skus=2 disc=0 stock=26 value=61.00 rev=14.00\nRANK S1:40.00,S2:21.00\n"
+    },
+    {
+      "name": "09 全部为折扣商品且折扣率小数精度",
+      "input": "DiscOnly\nADD_DISC D2 Juice 7.5 10 0.75\nADD_DISC D1 Bread 12.4 5 0.5\nSELL D2 2\nINFO D2\nINFO D1\n\n",
+      "expected": "ADD D2:Juice[DISC]@5.62x10\nADD D1:Bread[DISC]@6.20x5\nSELL D2 amt=11.25 left=8\nINFO DiscountItem('D2', stock=8) | dict=D2/DISC/5.62/8\nINFO DiscountItem('D1', stock=5) | dict=D1/DISC/6.20/5\nSTORE DiscOnly skus=2 disc=2 stock=13 value=76.00 rev=11.25\nRANK D2:45.00,D1:31.00\n"
+    },
+    {
+      "name": "10 0库存初始化后先卖失败再补货再卖成功",
+      "input": "ZeroInit\nADD_STD Z1 Note 6.0 0\nSELL Z1 1\nRESTOCK Z1 4\nSELL Z1 3\n\n",
+      "expected": "ADD Z1:Note[STD]@6.00x0\nERR SELL Z1\nRESTOCK Z1:Note[STD]@6.00x4\nSELL Z1 amt=18.00 left=1\nSTORE ZeroInit skus=1 disc=0 stock=1 value=6.00 rev=18.00\nRANK Z1:6.00\n"
+    },
+    {
+      "name": "11 重复SKU哪怕跨类型ADD_DISC也拒绝",
+      "input": "DupCross\nADD_STD K1 Cola 4.0 10\nADD_DISC K1 ColaDisc 4.0 10 0.5\nINFO K1\n\n",
+      "expected": "ADD K1:Cola[STD]@4.00x10\nERR ADD K1\nINFO Item('K1', stock=10) | dict=K1/STD/4.00/10\nSTORE DupCross skus=1 disc=0 stock=10 value=40.00 rev=0.00\nRANK K1:40.00\n"
+    },
+    {
+      "name": "12 中文店名与中文商品名综合流水",
+      "input": "瑞信便利店\nADD_STD C01 笔记本 12.5 8\nADD_DISC C02 酸奶 10.0 10 0.85\nSELL C01 3\nSELL C02 4\nRESTOCK C02 2\nINFO C01\nINFO C02\n\n",
+      "expected": "ADD C01:笔记本[STD]@12.50x8\nADD C02:酸奶[DISC]@8.50x10\nSELL C01 amt=37.50 left=5\nSELL C02 amt=34.00 left=6\nRESTOCK C02:酸奶[DISC]@8.50x8\nINFO Item('C01', stock=5) | dict=C01/STD/12.50/5\nINFO DiscountItem('C02', stock=8) | dict=C02/DISC/8.50/8\nSTORE 瑞信便利店 skus=2 disc=1 stock=13 value=130.50 rev=71.50\nRANK C02:68.00,C01:62.50\n"
+    }
+  ]
+}

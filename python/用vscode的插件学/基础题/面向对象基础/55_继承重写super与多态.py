@@ -151,57 +151,103 @@
 
 class Employee:
     def __init__(self, name: str, base: float):
-        pass
+        self.name = name
+        self.base = base
 
     def calc_pay(self) -> float:
-        pass
+        return self.base
 
     def role(self) -> str:
-        pass
+        return "EMP"
 
     def describe(self) -> str:
-        pass
+        return f"{self.name}[{self.role()}]:{self.calc_pay():.2f}"
 
 
 class FullTime(Employee):
     def __init__(self, name: str, base: float, bonus: float):
-        pass
+        super().__init__(name, base)
+        self.bonus = bonus
 
     def calc_pay(self) -> float:
-        pass
+        return super().calc_pay() + self.bonus
 
     def role(self) -> str:
-        pass
+        return "FULL"
 
 
 class Intern(Employee):
     def __init__(self, name: str, base: float, days: int, daily_rate: float):
-        pass
+        super().__init__(name, base)
+        self.days = days
+        self.daily_rate = daily_rate
 
     def calc_pay(self) -> float:
-        pass
+        return min(super().calc_pay(), self.days * self.daily_rate)
 
     def role(self) -> str:
-        pass
+        return "INTERN"
 
 
 class Manager(FullTime):
     def __init__(self, name: str, base: float, bonus: float, team_size: int):
-        pass
+        super().__init__(name, base, bonus)
+        self.team_size = team_size
 
     def calc_pay(self) -> float:
-        pass
+        return super().calc_pay() + self.team_size * 200.0
 
     def role(self) -> str:
-        pass
+        return "MGR"
 
 
 def run_payroll(staff: list[Employee]) -> tuple[list[str], float, dict[str, int]]:
-    pass
+    count = {"emp" : 0, "full" : 0, "mgr" : 0, "intern" : 0}
+    total_pay = 0.0
+    lines = []
+    for stf in staff :
+        total_pay += stf.calc_pay()
+        if isinstance(stf, Employee) :
+            count['emp'] += 1
+        if isinstance(stf, FullTime) :
+            count['full'] += 1
+        if isinstance(stf, Intern) :
+            count['intern'] += 1
+        if isinstance(stf, Manager) :
+            count['mgr'] += 1
+        lines.append(stf.describe())
+    return lines, total_pay, count
 
 
-def main():
-    pass
+def main(): # 既然你没说，我就先不做数据的异常处理，应该没事吧
+    lines = []
+    while True :
+        line = input().split()
+        if not line :
+            break
+        if line[0] == "EMP" :
+            cur = Employee(line[1], float(line[2]))
+            lines.append(cur)
+        elif line[0] == "FULL" :
+            cur = FullTime(line[1], float(line[2]), float(line[3]))
+            lines.append(cur)
+        elif line[0] == "INTERN" :
+            cur = Intern(line[1], float(line[2]), int(line[3]), float(line[4]))
+            lines.append(cur)
+        elif line[0] == "MGR" :
+            cur = Manager(line[1], float(line[2]), float(line[3]), int(line[4]))
+            lines.append(cur)
+    record, total_pay, count = run_payroll(lines)
+    for staff in record :
+        print(f"PAY {staff}")
+    print(f"TOTAL count={len(lines)} pay={total_pay:.2f}")
+    print(f"ISINSTANCE emp={count['emp']} full={count['full']} mgr={count['mgr']} intern={count['intern']}")
+    sorted_emp = sorted(lines, key = lambda e: (-e.calc_pay(), e.name))
+    if sorted_emp :
+        top_emp = sorted_emp[0]
+        print(f"TOP={top_emp.name}:{top_emp.calc_pay():.2f}")
+    else :
+        print("TOP=NONE")
 
 
 if __name__ == "__main__":

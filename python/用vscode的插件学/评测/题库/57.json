@@ -1,0 +1,68 @@
+{
+  "title": "挑战_账户状态机与OOP高频陷阱",
+  "solution": "../../挑战题/面向对象基础/57_挑战_账户状态机与OOP高频陷阱.py",
+  "comparison": "exact",
+  "timeout_seconds": 2,
+  "cases": [
+    {
+      "name": "01 样例状态机原子转账费率遮蔽与HACK免疫",
+      "input": "RuixinBank\nOPEN_BASIC A1 Alice 100\nOPEN_CREDIT C1 Bob 50 100\nRATE_ONE C1 0.00\nRATE_ALL 0.05\nXFER A1 C1 40\nXFER C1 A1 120\nFREEZE A1\nXFER C1 A1 10\nHACK A1 9999\n\n",
+      "expected": "OPEN A1:Alice[BASIC/ACTIVE]=100.00\nOPEN C1:Bob[CREDIT/ACTIVE]=50.00\nRATE_ONE C1 inst=0.000 cls=0.010\nRATE_ALL 0.050\nXFER A1->C1 amt=40.00 fee=2.00\nXFER C1->A1 amt=120.00 fee=0.00\nSTATE A1:Alice[BASIC/FROZEN]=178.00\nFROZEN XFER\nHACK A1 outer=9999.00 inner=178.00 logs=2\nBANK RuixinBank opened=2 alive=2 credit=1 frozen=1 sum=148.00\nRANK A1:178.00(2),C1:-30.00(2)\n"
+    },
+    {
+      "name": "02 空银行无账户汇总",
+      "input": "EmptyBank\n\n",
+      "expected": "BANK EmptyBank opened=0 alive=0 credit=0 frozen=0 sum=0.00\nRANK NONE\n"
+    },
+    {
+      "name": "03 非法开户不增计数与重复ID增加opened不增alive",
+      "input": "OpenCheck\nOPEN_BASIC A1 Tom -10\nOPEN_CREDIT C1 Jerry 50 -20\nOPEN_BASIC A1 Tom 200\nOPEN_BASIC A1 TomDup 300\n\n",
+      "expected": "ERR OPEN A1\nERR OPEN C1\nOPEN A1:Tom[BASIC/ACTIVE]=200.00\nERR OPEN A1\nBANK OpenCheck opened=2 alive=1 credit=0 frozen=0 sum=200.00\nRANK A1:200.00(0)\n"
+    },
+    {
+      "name": "04 冻结解冻全链路与非法存取金额拦截",
+      "input": "StateBank\nOPEN_BASIC A1 Amy 100\nDEP A1 0\nDEP A1 -5\nWD A1 0\nWD A1 101\nFREEZE A1\nDEP A1 20\nWD A1 10\nUNFREEZE A1\nDEP A1 50\nWD A1 30\n\n",
+      "expected": "OPEN A1:Amy[BASIC/ACTIVE]=100.00\nERR DEP A1\nERR DEP A1\nERR WD A1\nERR WD A1\nSTATE A1:Amy[BASIC/FROZEN]=100.00\nFROZEN A1\nFROZEN A1\nSTATE A1:Amy[BASIC/ACTIVE]=100.00\nDEP A1 bal=150.00\nWD A1 bal=120.00\nBANK StateBank opened=1 alive=1 credit=0 frozen=0 sum=120.00\nRANK A1:120.00(2)\n"
+    },
+    {
+      "name": "05 跨对象原子转账失败不扣款不污染日志",
+      "input": "AtomicBank\nOPEN_BASIC A1 Src 100\nOPEN_BASIC A2 Dst 100\nXFER A1 A1 10\nXFER A1 Missing 10\nXFER Missing A2 10\nXFER A1 A2 -5\nXFER A1 A2 100\nFREEZE A2\nXFER A1 A2 50\n\n",
+      "expected": "OPEN A1:Src[BASIC/ACTIVE]=100.00\nOPEN A2:Dst[BASIC/ACTIVE]=100.00\nERR XFER\nNOT_FOUND XFER\nNOT_FOUND XFER\nERR XFER\nERR XFER\nSTATE A2:Dst[BASIC/FROZEN]=100.00\nFROZEN XFER\nBANK AtomicBank opened=2 alive=2 credit=0 frozen=1 sum=200.00\nRANK A1:100.00(0),A2:100.00(0)\n"
+    },
+    {
+      "name": "06 信用账户刚好透支到信用上限边界",
+      "input": "CreditEdge\nOPEN_CREDIT C1 Leo 20 80\nWD C1 100\nWD C1 0.01\nDEP C1 30\nWD C1 30\n\n",
+      "expected": "OPEN C1:Leo[CREDIT/ACTIVE]=20.00\nWD C1 bal=-80.00\nERR WD C1\nDEP C1 bal=-50.00\nWD C1 bal=-80.00\nBANK CreditEdge opened=1 alive=1 credit=1 frozen=0 sum=-80.00\nRANK C1:-80.00(3)\n"
+    },
+    {
+      "name": "07 实例费率遮蔽后类属性改动仅影响未遮蔽账户",
+      "input": "RateShadow\nOPEN_BASIC A1 U1 200\nOPEN_BASIC A2 U2 200\nOPEN_BASIC A3 U3 0\nRATE_ONE A1 0.02\nRATE_ALL 0.10\nXFER A1 A3 100\nXFER A2 A3 100\n\n",
+      "expected": "OPEN A1:U1[BASIC/ACTIVE]=200.00\nOPEN A2:U2[BASIC/ACTIVE]=200.00\nOPEN A3:U3[BASIC/ACTIVE]=0.00\nRATE_ONE A1 inst=0.020 cls=0.010\nRATE_ALL 0.100\nXFER A1->A3 amt=100.00 fee=2.00\nXFER A2->A3 amt=100.00 fee=10.00\nBANK RateShadow opened=3 alive=3 credit=0 frozen=0 sum=388.00\nRANK A3:200.00(2),A1:98.00(1),A2:90.00(1)\n"
+    },
+    {
+      "name": "08 多账户独立日志验证无可变类属性串线",
+      "input": "LogIso\nOPEN_BASIC A1 U1 50\nOPEN_BASIC A2 U2 50\nDEP A1 10\nDEP A1 20\nHACK A1 888\nHACK A2 777\n\n",
+      "expected": "OPEN A1:U1[BASIC/ACTIVE]=50.00\nOPEN A2:U2[BASIC/ACTIVE]=50.00\nDEP A1 bal=60.00\nDEP A1 bal=80.00\nHACK A1 outer=888.00 inner=80.00 logs=2\nHACK A2 outer=777.00 inner=50.00 logs=0\nBANK LogIso opened=2 alive=2 credit=0 frozen=0 sum=130.00\nRANK A1:80.00(2),A2:50.00(0)\n"
+    },
+    {
+      "name": "09 全部操作不存在账户返回NOT_FOUND",
+      "input": "GhostBank\nDEP X 10\nWD X 10\nFREEZE X\nUNFREEZE X\nRATE_ONE X 0.02\nHACK X 500\n\n",
+      "expected": "NOT_FOUND X\nNOT_FOUND X\nNOT_FOUND X\nNOT_FOUND X\nNOT_FOUND X\nNOT_FOUND X\nBANK GhostBank opened=0 alive=0 credit=0 frozen=0 sum=0.00\nRANK NONE\n"
+    },
+    {
+      "name": "10 同余额含负余额按ID升序排RANK",
+      "input": "RankTie\nOPEN_CREDIT C2 B 0 100\nOPEN_CREDIT C1 A 0 100\nOPEN_BASIC B1 C 0\nWD C2 50\nWD C1 50\n\n",
+      "expected": "OPEN C2:B[CREDIT/ACTIVE]=0.00\nOPEN C1:A[CREDIT/ACTIVE]=0.00\nOPEN B1:C[BASIC/ACTIVE]=0.00\nWD C2 bal=-50.00\nWD C1 bal=-50.00\nBANK RankTie opened=3 alive=3 credit=2 frozen=0 sum=-100.00\nRANK B1:0.00(0),C1:-50.00(1),C2:-50.00(1)\n"
+    },
+    {
+      "name": "11 含手续费的信用透支转账恰好触顶成功再超0.01失败",
+      "input": "CreditXfer\nOPEN_CREDIT C1 Boss 0 101\nOPEN_BASIC A1 Staff 0\nXFER C1 A1 100\nXFER C1 A1 0.01\n\n",
+      "expected": "OPEN C1:Boss[CREDIT/ACTIVE]=0.00\nOPEN A1:Staff[BASIC/ACTIVE]=0.00\nXFER C1->A1 amt=100.00 fee=1.00\nERR XFER\nBANK CreditXfer opened=2 alive=2 credit=1 frozen=0 sum=-1.00\nRANK A1:100.00(1),C1:-101.00(1)\n"
+    },
+    {
+      "name": "12 中文户名综合流水与解冻后恢复转账",
+      "input": "瑞信银行\nOPEN_BASIC A1 张伟 500\nOPEN_CREDIT C1 王芳 100 200\nFREEZE C1\nXFER A1 C1 100\nUNFREEZE C1\nXFER A1 C1 100\nHACK C1 12345\n\n",
+      "expected": "OPEN A1:张伟[BASIC/ACTIVE]=500.00\nOPEN C1:王芳[CREDIT/ACTIVE]=100.00\nSTATE C1:王芳[CREDIT/FROZEN]=100.00\nFROZEN XFER\nSTATE C1:王芳[CREDIT/ACTIVE]=100.00\nXFER A1->C1 amt=100.00 fee=1.00\nHACK C1 outer=12345.00 inner=200.00 logs=1\nBANK 瑞信银行 opened=2 alive=2 credit=1 frozen=0 sum=599.00\nRANK A1:399.00(1),C1:200.00(1)\n"
+    }
+  ]
+}

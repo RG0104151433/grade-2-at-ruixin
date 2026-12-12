@@ -16,10 +16,19 @@
 #    - 对比第 54 题：第 54 题是把 `students = {}` 散放在 `main()` 里；本题升级成真正的 OOP 工程架构——
 #      把“花名册字典”和“增/补货/售卖/汇总逻辑”全部封装进容器类 `Store`，`main()` 只管解析输入和打印！
 #
-# 2. `__str__` vs `__repr__`（两个魔术方法的区别与写法）：
-#    - `__str__(self) -> str`：面向【普通用户】的美观展示；执行 `print(obj)`、`str(obj)`、`f"{obj}"` 时自动调用。
-#    - `__repr__(self) -> str`：面向【开发者调试 / 列表展示】的精确标识；执行 `repr(obj)`、或在列表里
-#      `print([obj1, obj2])` 时自动调用（如果没写 `__str__`，`print(obj)` 也会退而求其次调用 `__repr__`）。
+# 2. 彻底讲透 `__str__` 与 `__repr__`（是什么？干什么？谁在调？和第 55 题 `describe()` 有何区别？）：
+#    - **先破除误解**：`__str__` 和 `__repr__` 都【不是用来执行 print 的】，它们是 Python 官方留好的两个
+#      “对象 -> 字符串翻译官（钩子函数）”：
+#      * 操作对象：当前实例对象 `self`（参数只有 `self`，不收其他参数）；
+#      * 做的事：把 `self` 的属性拼成一段文本；
+#      * 返回值：【必须 return 一个 str 字符串】（绝不能在里面只写 print 不 return！）。
+#    - **为什么需要它们？（和第 55 题普通方法 `describe()` 对比）**：
+#      * 如果你完全不写 `__str__` / `__repr__`，直接 `print(pen)` 只会印出 `<__main__.Item object at 0x0000...>`（内存地址）！
+#      * 第 55 题的 `describe()` 是我们随便起的普通方法名，Python 不认识它，每次必须显式写 `emp.describe()` 才能拿到文字；
+#      * 而 `__str__` 与 `__repr__` 是 Python 官方规定的固定名字——只要在类里定义好，下面这些内置写法就会【自动替你调用】：
+#        1) `print(obj)` / `str(obj)` / `f"ADD {obj}"`  -> 自动调 `obj.__str__()`（面向普通用户：美观易读）
+#        2) `repr(obj)` / `f"{obj!r}"` / `print([obj])` -> 自动调 `obj.__repr__()`（面向开发者调试/列表展示：标清类名与关键参数）
+#      * 保底关系：只写了 `__repr__` 没写 `__str__` 时，`print(obj)` 会退而借用 `__repr__`；反之则不会！
 #    - **巧妙技巧（子类不用重写 `__repr__`！）**：
 #      在基类 `Item` 里写：
 #        def __repr__(self) -> str:
@@ -36,13 +45,41 @@
 #         下面的 `self.__revenue += amount` **根本不会执行**，营业额和库存双双保持原样！
 #      4) `main()` 在最外层分别用 `except KeyError:`（打印 `NOT_FOUND`）和 `except ValueError:`（打印 `ERR SELL`）精准接住！
 #
-# 4. 父类 `sell()` / `inventory_value()` / `to_dict()` 调用 `self.unit_price()` 自动触发多态：
-#    - 只要基类 `Item` 在 `sell`、`inventory_value`、`to_dict`、`__str__` 里都通过 **`self.unit_price()`** 取单价
-#      （而不是写死 `self.price`！），子类 `DiscountItem` 只需要重写 `unit_price()` 和 `kind()`，
-#      其余全部方法自动按折后价生效，一行重复代码都不用写！
+# 4. 什么是“多态”？什么叫“父类 `sell()` 调用 `self.unit_price()` 触发多态”？
+#    - **一句话懂多态**：同一种调用写法（同一个方法名，如 `item.unit_price()`），面对不同类型的对象，自动表现出不同的计算行为，
+#      调用方完全不用写 `if type(item) == DiscountItem: ... else: ...`！
+#      （打比方：遥控器上同一个“播放键” `device.play()`，对着电视按放画面，对着音响按放声音，不用换按钮！）
+#    - **什么叫“父类里调用 `self.unit_price()` 触发多态”？（按执行轨迹看清！）**：
+#      假设折扣牛奶 `milk = DiscountItem("D01", "Milk", 10.0, 6, 0.8)`，当你执行 `milk.sell(4)` 时：
+#      ① `DiscountItem` 没重写 `sell()` -> Python 顺着继承找到父类 `Item.sell`，并把 `milk` 传给 `self`；
+#      ② 父类 `Item.sell` 执行到 `return self.unit_price() * qty` 时，因为此时的 `self` 是 `DiscountItem` 实例，
+#         Python 会【重新从最底层的 DiscountItem 找 unit_price()】-> 命中折后价 8.0，返回 32.0！
+#      ③ 反过来，如果 `Item.sell` 错写死了 `return self.price * qty`（绕过了 `self.unit_price()`），就没有触发多态，
+#         卖折扣商品就会错按原价 10.0 * 4 = 40.0 算！
+#      因此：只要基类 `Item` 在 `sell`/`inventory_value`/`to_dict`/`__str__` 中都调用 `self.unit_price()` 和 `self.kind()`，
+#      子类 `DiscountItem` 只需要重写这 2 个小方法，其余方法全部自动按折后价生效！
 #    - 对象列表排序与统计（在 `Store.summary()` 中）：
 #      `items = list(self.__items.values())` 拿到所有商品对象后，可直接用对象方法/属性统计和排序：
 #        ranked = sorted(items, key=lambda it: (-it.inventory_value(), it.sku))
+#      （⚠️ 注意：对字典直接写 `for x in self.__items:` 拿到的是字符串键 `sku`，不是商品对象！取对象必用 `.values()`。）
+#
+# 5. 本题高频语法与实战细节补充（全部对应你在写题中遇到的疑问）：
+#    - **`self.price` vs `self.unit_price()` 分工**：
+#      `self.price` 是吊牌原价（普通/折扣商品均原样保存）；`self.unit_price()` 是实际售卖单价（折扣子类重写乘以 `rate`）。
+#      凡算成交额、算货值、展示单价，一律调 `self.unit_price()`，不要直接用 `self.price`！
+#    - **抛异常必写 `raise`，绝不写 `return ValueError`**：
+#      `return ValueError` 只是把异常类当普通值返回（在 `__init__` 里甚至会报 `TypeError`），根本不会触发外层 `except`！
+#      且类内部如果打算把 `KeyError`/`ValueError` 交给外层处理，不要画蛇添足写 `try/except` 再重抛，更不能 `except: return` 吞掉报错！
+#    - **变量类型标注（如 `self.__items: dict[str, Item] = {}`）**：
+#      冒号和类型只是写给人和编辑器的提示便利贴，运行时等价于 `self.__items = {}`（完全可以不写冒号部分）。
+#    - **字典键存在判断 `if item.sku in self.__items:`**：
+#      `x in 字典` 专门检查 `x` 是否是字典中的某个键（key），返回 `bool`；这里用来拦截重复商品编号 `sku`。
+#    - **链式调用 `store.get_item(sku).get_stock()`**：
+#      从左往右分两步理解：① `store.get_item(sku)` 返回一个商品对象 `item`；② 紧接着对这个 `item` 调 `.get_stock()`。
+#      觉得一时转不过来时，拆成两行 `item = store.get_item(sku)` 与 `left = item.get_stock()` 完全等价！
+#    - **`except EOFError: break` 与括号内多行相邻 f-string 拼接**：
+#      在 `while True:` 里捕 `EOFError` 可防测试数据末尾无空行直接结束时崩溃；
+#      在 `print(...)` 括号里紧挨着放两个 f-string（中间不加逗号！）Python 会自动把它们无缝拼成一个长字符串，纯粹为了换行美观！
 #
 # 输入（多行指令，以一个空行终止，勿打印输入提示）：
 # 第 1 行：商店名称 `store_title`（非空无空格字符串）。
@@ -136,73 +173,226 @@
 
 class Item:
     def __init__(self, sku: str, name: str, price: float, stock: int):
-        pass
+        sku_cur = sku.strip()
+        name_cur = name.strip()
+        # [修正] 抛异常必须用 raise，不能写 return ValueError
+        if not sku_cur or not name_cur:
+            raise ValueError("EMPTY_FIELD")
+        if isinstance(price, bool) or isinstance(stock, bool) or not isinstance(stock, int):
+            raise ValueError("INVALID_TYPE")
+        price_cur = float(price)
+        if price_cur <= 0 or stock < 0:
+            raise ValueError("INVALID_RANGE")
+        self.sku = sku_cur
+        self.name = name_cur
+        self.price = price_cur
+        self.__stock = stock
 
     def get_stock(self) -> int:
-        pass
+        return self.__stock
 
     def restock(self, qty: int) -> None:
-        pass
+        if isinstance(qty, bool) or not isinstance(qty, int) or qty <= 0:
+            raise ValueError("INVALID_QTY")
+        self.__stock += qty
 
     def sell(self, qty: int) -> float:
-        pass
+        if isinstance(qty, bool) or not isinstance(qty, int) or qty <= 0 or qty > self.__stock:
+            raise ValueError("INVALID_SELL")
+        self.__stock -= qty
+        # [修正] 必须调用多态方法 self.unit_price()（原写 self.price 会导致折扣商品按原价算钱！）
+        return self.unit_price() * qty
 
     def unit_price(self) -> float:
-        pass
+        return self.price
 
     def inventory_value(self) -> float:
-        pass
+        return self.__stock * self.unit_price()
 
     def kind(self) -> str:
-        pass
+        return "STD"
 
     def to_dict(self) -> dict:
-        pass
+        # [修正] unit_price 契约要求是四舍五入的浮点数 round(..., 2)，不是字符串（否则外部 :.2f 会报错）
+        return {
+            "sku": self.sku,
+            "name": self.name,
+            "kind": self.kind(),
+            "unit_price": round(self.unit_price(), 2),
+            "stock": self.__stock,
+        }
 
     def __str__(self) -> str:
-        pass
+        # [修正] self.kind 是方法必须加括号 ()，单价直接调 self.unit_price():.2f 最简洁
+        return f"{self.sku}:{self.name}[{self.kind()}]@{self.unit_price():.2f}x{self.__stock}"
 
     def __repr__(self) -> str:
-        pass
+        return f"{type(self).__name__}({self.sku!r}, stock={self.__stock})"
 
 
 class DiscountItem(Item):
     def __init__(self, sku: str, name: str, price: float, stock: int, rate: float):
-        pass
+        if isinstance(rate, bool):
+            raise ValueError("BOOL_RATE")
+        rate_cur = float(rate)
+        if not (0.0 < rate_cur <= 1.0):
+            raise ValueError("INVALID_RATE")
+        super().__init__(sku, name, price, stock)
+        self.rate = rate_cur
 
     def unit_price(self) -> float:
-        pass
+        # [优化] 用 super().unit_price() 复用父类单价计算
+        return super().unit_price() * self.rate
 
     def kind(self) -> str:
-        pass
+        return "DISC"
 
 
 class Store:
     def __init__(self, title: str):
-        pass
+        self.title = title
+        # [解答] ": dict[str, Item]" 和 ": float" 是变量类型标注（只给人和编辑器看），运行时与 self.__items = {} / 0.0 完全等价
+        self.__items: dict[str, Item] = {}
+        self.__revenue: float = 0.0
 
     def add_item(self, item: Item) -> None:
-        pass
+        # [修正 & 解答] x in 字典 用于检查 x 是否已是字典里的某个键（返回 bool）；这里检查新商品的 sku 是否已在仓库里重复
+        if item.sku in self.__items:
+            raise ValueError("DUP_SKU")
+        self.__items[item.sku] = item
 
+    # [解答你的注释对比]
+    # 1) self.__items[sku] 找不到键时本身就会直接抛出 KeyError，不需要在后面多写 if not item:，
+    #    也不需要先 try/except KeyError 再重抛一遍 KeyError（画蛇添足）。
+    # 2) 最清晰规范的写法：在 get_item 里显式判断 not in 并抛 KeyError，下面 restock 和 sell 直接复用 self.get_item(sku)！
     def get_item(self, sku: str) -> Item:
-        pass
+        if sku not in self.__items:
+            raise KeyError(sku)
+        return self.__items[sku]
 
     def restock(self, sku: str, qty: int) -> Item:
-        pass
+        item = self.get_item(sku)
+        item.restock(qty)
+        # [修正] 契约要求返回商品对象 item（不能访问外部类的私有属性 item.__stock）
+        return item
 
     def sell(self, sku: str, qty: int) -> float:
-        pass
+        # [修正] 千万不要在这里 except ValueError: return 把错误吞掉！
+        #        直接让 item.sell(qty) 的 ValueError 透传给外层 main()，此时 self.__revenue += amount 自动不会执行！
+        item = self.get_item(sku)
+        amount = item.sell(qty)
+        self.__revenue += amount
+        return amount
 
     def get_revenue(self) -> float:
-        pass
+        return self.__revenue
 
     def summary(self) -> dict:
-        pass
+        # [修正] 遍历字典的值必须用 self.__items.values()（直接 for x in self.__items 拿到的是字符串键 sku！）
+        #        且 disc_count 值不要套花括号 {}（套了会变成 set 集合）
+        items = list(self.__items.values())
+        disc_count = sum(1 for it in items if isinstance(it, DiscountItem))
+        total_stock = sum(it.get_stock() for it in items)
+        total_value = sum(it.inventory_value() for it in items)
+        ranked = sorted(items, key=lambda it: (-it.inventory_value(), it.sku))
+        return {
+            "sku_count": len(items),
+            "disc_count": disc_count,
+            "total_stock": total_stock,
+            "total_value": total_value,
+            "ranked": ranked,
+        }
 
 
 def main():
-    pass
+    store_title = input().strip()
+    store = Store(store_title)
+    while True:
+        try:
+            raw = input().strip()
+        except EOFError: # 这个确实是我之前没想到的，得记下
+            break
+        if not raw:
+            break
+        line = raw.split()
+        cmd = line[0]
+
+        if cmd == "ADD_STD":
+            sku = line[1]
+            try:
+                # [修正] store.add_item(cur) 必须放在 try 里面，这样重复 SKU 抛出的 ValueError 才能被接住！
+                cur = Item(sku, line[2], float(line[3]), int(line[4]))
+                store.add_item(cur)
+            except ValueError:
+                print(f"ERR ADD {sku}")
+            else:
+                # [修正] 打印商品对象 {cur} 触发 __str__，不是只打印编号 {line[1]}
+                print(f"ADD {cur}")
+
+        elif cmd == "ADD_DISC":
+            sku = line[1]
+            try:
+                cur = DiscountItem(sku, line[2], float(line[3]), int(line[4]), float(line[5]))
+                store.add_item(cur)
+            except ValueError:
+                print(f"ERR ADD {sku}")
+            else:
+                print(f"ADD {cur}")
+
+        elif cmd == "RESTOCK":
+            # [修正] 指令名是 RESTOCK（原写成了 RESTORE）
+            sku = line[1]
+            try:
+                item = store.restock(sku, int(line[2]))
+            except KeyError:
+                print(f"NOT_FOUND {sku}")
+            except ValueError:
+                print(f"ERR RESTOCK {sku}")
+            else:
+                print(f"RESTOCK {item}")
+
+        elif cmd == "SELL":
+            sku = line[1]
+            try:
+                amount = store.sell(sku, int(line[2]))
+                # [解答] 链式调用等价于两步：item = store.get_item(sku); left = item.get_stock()（先从商店取商品对象，再向商品要库存）
+                left = store.get_item(sku).get_stock()
+            except KeyError:
+                print(f"NOT_FOUND {sku}")
+            except ValueError:
+                print(f"ERR SELL {sku}")
+            else:
+                print(f"SELL {sku} amt={amount:.2f} left={left}")
+
+        elif cmd == "INFO":
+            sku = line[1]
+            try:
+                item = store.get_item(sku)
+            except KeyError:
+                print(f"NOT_FOUND {sku}")
+            else:
+                d = item.to_dict()
+                # [解答] 在括号内把两个字符串/f-string 紧挨着写（中间不加逗号），Python 会自动无缝拼成同一个长字符串，只是为了换行不超宽
+                print(
+                    f"INFO {repr(item)} | "
+                    f"dict={d['sku']}/{d['kind']}/{d['unit_price']:.2f}/{d['stock']}"
+                )
+
+    s = store.summary()
+    print(
+        f"STORE {store.title} skus={s['sku_count']} disc={s['disc_count']} "
+        f"stock={s['total_stock']} value={s['total_value']:.2f} rev={store.get_revenue():.2f}"
+    )
+    rank_str = (
+        ",".join(f"{it.sku}:{it.inventory_value():.2f}" for it in s["ranked"])
+        if s["ranked"]
+        else "NONE"
+    )
+    print(f"RANK {rank_str}")
 
 
 if __name__ == "__main__":
     main()
+
+# 思考1：继承表达的是“is-a（是一种）”关系——DiscountItem 是一种商品，复用并扩展 Item 的全部行为；而组合表达的是“has-a（拥有）”关系——Store 不是一种商品，而是拥有并管理多个商品对象，因此通过私有字典 self.__items 组合持有 Item 实例才符合逻辑，也避免了把商店和商品的职责混为一谈。
+# 思考2：如果 Item.sell() 直接写 self.price * qty 而不调用 self.unit_price()，就绕过了多态分发，售卖 DiscountItem 时会错按原价结算而不是折后价；__str__ 面向普通用户（在 print(obj)/str(obj)/f"{obj}" 时自动调用，强调美观易读），__repr__ 面向开发者调试与容器打印（在 repr(obj) 或 print([obj]) 时自动调用，强调准确标出真实类名与关键状态）。

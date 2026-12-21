@@ -1,5 +1,5 @@
 {
-  "title": "M2-03：链表核心操作 ADT（harness 模式）",
+  "title": "M2-03：链表核心操作 ADT（harness 模式：插/逆置/合并/判环）",
   "mode": "harness",
   "solution": "../../03_核心代码/03_链表核心操作ADT.c",
   "harness": "../驱动/03_driver.c",
@@ -13,13 +13,18 @@
       "expected": "PASS\n"
     },
     {
-      "name": "merge_sorted_lists 原地指针重连校验（禁 malloc）",
+      "name": "reverse_list 空表/单节点/5节点原地指针逆置（禁 malloc）",
       "input": "2\n",
       "expected": "PASS\n"
     },
     {
-      "name": "has_cycle 空表/自环/中段环/不破坏结构",
+      "name": "merge_sorted_lists 原地指针重连校验（禁 malloc）",
       "input": "3\n",
+      "expected": "PASS\n"
+    },
+    {
+      "name": "has_cycle 空表/自环/中段环/不破坏结构",
+      "input": "4\n",
       "expected": "PASS\n"
     }
   ]

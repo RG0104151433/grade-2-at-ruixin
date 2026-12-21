@@ -92,6 +92,41 @@ static int run_merge_sub(const int *a, int na, const int *b, int nb, const int *
     return 1;
 }
 
+static int test_reverse(void) {
+    if (reverse_list(NULL) != NULL) {
+        printf("FAIL [reverse_empty]: expected NULL\n");
+        return 1;
+    }
+    Node *single = make_node(42);
+    Node *rs = reverse_list(single);
+    if (rs != single || rs->next != NULL || rs->data != 42) {
+        printf("FAIL [reverse_single]: pointer or next invalid\n");
+        free(single);
+        return 1;
+    }
+    free(rs);
+
+    int vals[] = {10, 20, 30, 40, 50};
+    int exp[] = {50, 40, 30, 20, 10};
+    Node *pool[5];
+    int used[5] = {0};
+    for (int i = 0; i < 5; ++i) pool[i] = make_node(vals[i]);
+    for (int i = 0; i < 4; ++i) pool[i]->next = pool[i + 1];
+
+    Node *rev = reverse_list(pool[0]);
+    if (!verify_array(rev, exp, 5, "reverse_5")) {
+        return 1;
+    }
+    for (Node *p = rev; p != NULL; p = p->next) {
+        if (!ptr_in_set(p, pool, 5, used)) {
+            printf("FAIL [reverse_5]: must reuse original nodes without malloc\n");
+            return 1;
+        }
+    }
+    free_list(rev);
+    return 0;
+}
+
 static int test_merge(void) {
     int a1[] = {1, 4, 7};
     int b1[] = {2, 3, 4, 9};
@@ -150,7 +185,8 @@ int main(void) {
     if (scanf("%d", &which) != 1) return 1;
     int rc = 0;
     if (which == 1) rc = test_sorted_insert();
-    else if (which == 2) rc = test_merge();
+    else if (which == 2) rc = test_reverse();
+    else if (which == 3) rc = test_merge();
     else rc = test_cycle();
     if (rc == 0) printf("PASS\n");
     return 0;

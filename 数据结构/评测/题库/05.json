@@ -1,0 +1,34 @@
+{
+  "title": "M2-05：中缀转后缀求值与循环数组队列",
+  "mode": "stdio",
+  "solution": "../../03_核心代码/05_中缀转后缀与循环队列.c",
+  "comparison": "tokens",
+  "timeout_seconds": 1.0,
+  "cases": [
+    {
+      "name": "中缀转后缀：带括号与乘除减法",
+      "input": "1\n8 - ( 2 + 3 * 4 ) / 2\n",
+      "expected": "8 2 3 4 * + 2 / -\n1\n"
+    },
+    {
+      "name": "中缀转后缀：多层括号与左结合减除",
+      "input": "1\n( ( 20 - 3 * 5 ) + 6 ) / 2 - 1\n",
+      "expected": "20 3 5 * - 6 + 2 / 1 -\n4\n"
+    },
+    {
+      "name": "中缀转后缀：连续减法与除法验证左结合性",
+      "input": "1\n100 - 20 - 30 + 18 / 3 / 2\n",
+      "expected": "100 20 - 30 - 18 3 / 2 / +\n53\n"
+    },
+    {
+      "name": "循环队列：满队留1空位与绕回测试",
+      "input": "2\n4 12\nSIZE\nDEQ\nENQ 10\nENQ 20\nENQ 30\nENQ 40\nSIZE\nDEQ\nENQ 40\nSIZE\nDEQ\nDEQ\n",
+      "expected": "0\nEMPTY\nFULL\n3\n10\n3\n20\n30\n"
+    },
+    {
+      "name": "循环队列：多次绕回后清空再入队",
+      "input": "2\n3 10\nENQ 1\nENQ 2\nDEQ\nENQ 3\nDEQ\nDEQ\nDEQ\nENQ 9\nSIZE\nDEQ\n",
+      "expected": "1\n2\n3\nEMPTY\n1\n9\n"
+    }
+  ]
+}

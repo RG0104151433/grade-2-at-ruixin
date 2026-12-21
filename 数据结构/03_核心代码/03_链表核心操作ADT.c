@@ -1,5 +1,5 @@
 /*
- * M2 题目 03（harness 模式）：链表核心操作 ADT（无头结点）
+ * M2 题目 03（harness 模式）：链表核心操作 ADT（无头结点 · 按期末重要度全覆盖）
  * 对应课件：03-lists-stacks-queues (1).pptx（第 15–16、35、38 页）
  *
  * 【约定】
@@ -11,17 +11,20 @@
  *    将 val 插入升序单链表 head 中（允许重复值），保持链表仍为升序；
  *    需用 malloc 创建新节点，返回插入后的链表头指针。
  *
- * 2. merge_sorted_lists(l1, l2)：
- *    将两个升序单链表 l1 与 l2 合并为一个升序单链表并返回新头指针。
- *    硬性要求：必须原地复用 l1 和 l2 的原有节点并重连 next 指针，
- *    禁止调用 malloc 分配新节点（外部驱动会校验节点指针集合是否一致）。
+ * 2. reverse_list(head)：
+ *    原地逆置无头结点单链表 head 并返回新表头。
+ *    硬性要求：必须原地翻转原有节点指针（禁止 malloc 新节点，O(1) 额外空间）。
  *
- * 3. has_cycle(head)：
+ * 3. merge_sorted_lists(l1, l2)：
+ *    将两个升序单链表 l1 与 l2 合并为一个升序单链表并返回新头指针。
+ *    硬性要求：必须原地复用 l1 和 l2 的原有节点并重连 next 指针，禁止 malloc 新节点。
+ *
+ * 4. has_cycle(head)：
  *    判断单链表 head 是否存在环（快慢指针，要求 O(1) 额外空间且不修改链表）。
  *    有环返回 1，无环返回 0。
  *
  * 【评测方式】
- * 按 Ctrl+Shift+B 一键运行 ../评测/judge.py 联合驱动检验指针与结构不变量。
+ * 按 Ctrl+Shift+B 一键运行 ../评测/judge.py 联合驱动检验指针复用与结构不变量。
  */
 
 #include "03_list_adt.h"
@@ -29,6 +32,11 @@
 
 Node *sorted_insert(Node *head, int val) {
     /* TODO: 补全无头结点升序链表插入 */
+    return NULL;
+}
+
+Node *reverse_list(Node *head) {
+    /* TODO: 三指针原地逆置无头结点单链表（禁止 malloc 新节点） */
     return NULL;
 }
 

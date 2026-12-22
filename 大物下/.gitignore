@@ -1,0 +1,19 @@
+# 忽略教材、课件与二进制文档（避免触发 GitHub 100MB 单文件限制及仓库体积膨胀）
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.zip
+*.rar
+*.7z
+
+# 如需保留小体积的 Quiz 或期末真题 PDF，可取消下面对应行的注释：
+# !02_平时Quiz与解答/*.pdf
+# !03_期末真题/*.pdf
+
+# 系统与临时文件
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

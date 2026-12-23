@@ -17,6 +17,7 @@
 | `04_ideas_and_writing/` | 全局产出池：`Idea_Backlog.md`、`Glossary.md`、`Writing_&_Figure_Bank.md` | 是 |
 | `05_repro/` | L3 论文复现笔记、实验记录与外部代码仓索引 | 仅追踪文本/脚本 |
 | `99_system/` | 4 套标准模板（`templates/`）、脚本（`scripts/`）与 `library.bib` | 是 |
+| `READER.md` | **论文精读全流程操作手册**（Stage 0–5 速查 Checklist + AI 口令 + 专页地图） | 是 |
 | `AGENTS.md` | AI 协作宪章（防理解幻觉、强制原文锚点、三档触发协议） | 是 |
 
 ---

@@ -76,3 +76,9 @@ python/资料/往年题/救命稻草.pdf
 数据结构/数据结构资料/教材/*.pdf
 数据结构/数据结构资料/别的资料/
 数据结构/数据结构资料/课件和文献/*.pptx
+
+# ---------- Prompt Optimizer（仅提交方法、脚本、结论与优化模板，不提交具体提示词原文） ----------
+prompt-optimizer/archive/
+prompt-optimizer/raw/
+prompt-optimizer/samples/
+prompt-optimizer/**/*.jsonl

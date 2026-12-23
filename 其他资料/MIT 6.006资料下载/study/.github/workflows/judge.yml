@@ -1,0 +1,33 @@
+name: Judge
+
+# 触发时机：
+#   push 到 main                 —— 每次提交都验一遍
+#   pull_request                —— PR 合入前必须通过
+#   手动触发（Actions 页面按钮）—— 想重跑时用
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false      # 一题挂掉不影响其他题，便于一次看全
+      matrix:
+        problem:
+          - ps0/ps0-6
+          # 每完成一题，把 "psN/psN-X-Y-slug" 加进来（见 README 的「如何接入 CI」）
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装编译环境
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++
+          g++ --version
+
+      - name: 运行判题（固定用例 + 400 组随机对拍）
+        run: python judge.py ${{ matrix.problem }}

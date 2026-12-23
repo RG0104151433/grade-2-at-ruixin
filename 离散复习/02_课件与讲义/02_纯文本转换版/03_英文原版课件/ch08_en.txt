@@ -1,0 +1,656 @@
+=== Slide 1 / 57 ===
+Content
+1、Definition and properties of function
+Definition of function
+Properties of function
+2、Operations of function
+The inverse of function
+Composition function
+3、 Bijective functions and cardinality of sets
+Chapter 8 Function
+
+=== Slide 2 / 57 ===
+Definition 8.1 Let F be a binary relation. If ∀x∈domF , there is a unique y∈ranF, such that xFy true, then F is called a function.
+For function F, if xFy, then denote y=F(x), and y is called the value of F at x.
+e.g. F1={<x1, y1>,<x2, y2>,<x3, y2>}
+F2={<x1, y1>,<x1, y2>}
+F1 is a function, F2 is not a function.
+Definition of function
+
+=== Slide 3 / 57 ===
+3
+Definition 8.2 Let F, G be functions, then F=G ⇔ F⊆G∧G⊆F
+If tow functions, F and G , are equal, then the following two conditions must be satisfied：
+(1) domF=domG
+(2) ∀x∈domF=domG, F(x)=G(x)
+Function F(x)=(x2−1)/(x+1), G(x)=x−1 are not equal,
+because domF⊂domG.
+the definition of function
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 3 页]
+
+=== Slide 4 / 57 ===
+Definition 8.4 The set of all functions from A to B is denoted by BA, symbolized as
+BA = { f | f：A→B }.
+If |A|=m, |B|=n, and m, n>0, |BA|=nm.
+If A=∅, then BA=B∅={∅}.
+If A≠∅ and B=∅, then BA=∅A= ∅.
+Definition 8.3 Let A, B be sets. If f is a function, domf=A, ranf⊆B, then f is called a function from A to B, denoted by f：A→B.
+e.g. f：N→N, f(x)=2x is a function from N to N
+g：N→N, g(x)=2 is a function from N to N , too.
+Function from A to B
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 4 页]
+
+=== Slide 5 / 57 ===
+e.g. 1 Let A={1,2,3}, B={a,b}, show BA.
+Solution. BA={ f0, f1, … , f7}, and
+f0 = {<1,a>,<2,a>,<3,a>} f1 = {<1,a>,<2,a>,<3,b>} f2 = {<1,a>,<2,b>,<3,a>} f3 = {<1,a>,<2,b>,<3,b>} f4 = {<1,b>,<2,a>,<3,a>} f5 = {<1,b>,<2,a>,<3,b>} f6 = {<1,b>,<2,b>,<3,a>} f7 = {<1,b>,<2,b>,<3,b>}
+Example
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 5 页]
+
+=== Slide 6 / 57 ===
+Definition 8.5 Let function f：A→B, A1⊆A, B1⊆B
+(1) the image of A1 under f : f(A1) = { f(x) | x∈A1}, when A1=A, f(A) is called the image of function.
+(2) the preimage of B1under f : f −1(B1)={x|x∈A∧f(x)∈B1}
+Note：
+The difference between function values and images： f(x)∈B, f(A1)⊆B;
+In general f −1(f(A1))≠A1, but A1⊆f −1(f(A1)).
+e.g. Let f：N→N, and
+Let A={0,1}, B={2}, then
+f(A) = f( {0,1}) = { f(0), f(1)}={0,2} f −1(B) = f −1({2})={1,4}
+Images and preimages of function
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 6 页]
+
+=== Slide 7 / 57 ===
+e.g. 2 Determine whether the following function is injective, surjective, bijective, and why?
+(1) f:R→R, f(x) = −x2+2x−1
+(2) f:Z+→R, f(x) = lnx, Z+ is the set of positive integers
+(3) f:R→Z, f(x) = ⎣x⎦
+(4) f:R→R, f(x)=2x+1
+(5) f:R+→R+, f(x)=(x2+1)/x, R+ is the set of positive real numbers.
+Definition 8.6 Let f：A→B,
+(1) If ranf=B, then f:A→B is called surjective；
+(2) If for ∀y∈ranf , there is a unique x∈A such that f(x)=y true, then f:A→B is called injective；
+(3) If f:A→B is both surjective and injective, then f:A→B is called bijective.
+Properties of function
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 7 页]
+
+=== Slide 8 / 57 ===
+solution:
+(1) f:R→R, f(x)=−x2+2x−1
+has a maximum of 0 at x=1. It is neither injective nor surjective.
+(2) f:Z+→R, f(x)=lnx
+is monotone increasing. It's injective, but not surjective. ranf={ln1, ln2, …}.
+(3) f:R→Z, f(x)= ⎣x⎦
+surjective, but not injective, for example, f(1.5)=f(1.2)=1.
+(4) f:R→R, f(x)=2x+1
+is injective, surjective, bijective, because it is monotone and ranf=R.
+(5) f:R+→R+, f(x)=(x2+1)/x
+has minimum f(1)=2. The function is neither injective nor surjective.
+Solution of the example
+
+=== Slide 9 / 57 ===
+e.g. 3 Construct bijective functions f:A→B for given sets A and B
+(1) A=P({1,2,3}), B={0,1}{1,2,3}
+(2) A=Z, B=N
+(3) A=[0,1], B=[1/4,1/2]
+(4) , B=[−1,1]
+Example
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 9 页]
+
+=== Slide 10 / 57 ===
+(1) A=P({1,2,3}), B={0,1}{1,2,3}
+solution：
+A={∅,{1},{2},{3},{1,2},{1,3},{2,3},{1,2,3}}.
+B={f0, f1, … , f7}, where f0={<1,0>,<2,0>,<3,0>}, f1={<1,0>,<2,0>,<3,1>}, f2={<1,0>,<2,1>,<3,0>}, f3={<1,0>,<2,1>,<3,1>}, f4={<1,1>,<2,0>,<3,0>}, f5={<1,1>,<2,0>,<3,1>}, f6={<1,1>,<2,1>,<3,0>}, f7={<1,1>,<2,1>,<3,1>}.
+Let f:A→B,
+f(∅)=f0, f({1})=f1, f({2})=f2, f({3})=f3,
+f({1,2})=f4, f({1,3})=f5, f({2,3})=f6, f({1,2,3})=f7
+Solution
+
+=== Slide 11 / 57 ===
+解答
+(2) A=Z, B=N
+Arrange the elements in Z in the following order and correspond to the elements in N ： Z： 0 −1 1 −2 2 −3 3 … ↓ ↓ ↓ ↓ ↓ ↓ ↓ N：0 1 2 3 4 5 6 … The function represented by this correspondence is ：
+Solution
+[OCR补充]
+1z1x0
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 11 页]
+
+=== Slide 12 / 57 ===
+12
+(3) A=[0, 1], B=[1/4, 1/2]
+Let f:[0,1]→[1/4, 1/2],
+f(x)=(x+1)/4
+解答
+Solution
+, B=[−1,1]
+Let f:[π/2, 3π/2]→[−1,1] f(x) = sinx
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 12 页]
+
+=== Slide 13 / 57 ===
+Definition 8.7
+(1)Let f:A→B. If there exists c∈B such that f(x)=c for all x∈A, then f:A→B is called constant function.
+(2) The identity relation IA on A is called the identity function on A, such that IA(x)=x for all x∈A.
+(3) Let <A, ≼>, <B, ≼> be poset，f:A→B，if for every x1, x2∈A, x1≺x2, f(x1)≼ f(x2), then f is called monotonically increasing；
+if for every x1, x2∈A, x1≺x2, f(x1) ≺f(x2), then f is called strictly monotonically increasing.
+Similarly, it is possible to define monotonically decreasing and strictly monotonically decreasing functions
+Some important functions
+
+=== Slide 14 / 57 ===
+(4) Let A be a set, for every A'⊆A,
+the characteristic function of A’, χA’ : A→{0,1}, is defined as
+χA’(a)=1, 当a∈A' χA’(a)=0, 当a∈A−A'
+(5) Let R be an equivalence relation on A, and let g: A→A/R g(a)=[a], ∀a∈A
+then g is called the natural mapping from A to the quotient set A/R.
+某些重要函数
+Some important functions
+
+=== Slide 15 / 57 ===
+(1) Poset <P({a,b}), R⊆>, <{0,1}, ≤>,
+R⊆ is inclusion relation,
+≤ is the general less than or equal relation,
+let
+f: P({a,b})→{0,1},
+f(∅)=f({a})=f({b})=0, f({a,b})=1,
+then f is monotonically increasing, but not strictly monotonically increasing.
+Example
+
+=== Slide 16 / 57 ===
+16
+(2) Every subset A 'of A corresponds to an characteristic function ,
+Different subsets correspond to different characteristic functions.
+For example A={a,b,c}, then
+χ∅={<a,0>,<b,0>,<c,0>}，
+χ{a,b}={<a,1>,<b,1>,<c,0>}.
+Example
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 16 页]
+
+=== Slide 17 / 57 ===
+17
+(3) Different equivalence relations determine different natural mappings, the natural map determined by the identity relation is bijection, other natural maps are only surjective in general.
+e.g.
+A={1,2,3}, R={<1,2>,<2,1>}∪IA
+g: A→A/R,
+g(1)=g(2)={1,2}, g(3)={3}.
+Example
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 17 页]
+
+=== Slide 18 / 57 ===
+content
+Fundamental Theorem of composition functions
+Function composition and function properties
+Existence condition of inverse function
+properties of inverse function
+8.2 Composition and inverse of functions
+
+=== Slide 19 / 57 ===
+Theorem 8.1 Let F, G be functions, then F°G is function too, and
+(1) dom(F°G)={x|x∈domF∧F(x)∈domG}
+(2) ∀x∈dom(F°G)，有F°G(x)=G(F(x))
+Proof： Prove F°G is a function first.
+Because F, G are relations, so F°G is relation too. If for some x∈dom(F°G), xF ° Gy1 and xF°Gy2, then
+<x, y1>∈F°G∧<x, y2>∈F°G
+⇒∃t1(<x,t1>∈F∧<t1,y1>∈G)∧∃t2(<x,t2>∈F∧<t2,y2>∈G)
+⇒∃t1∃t2(t1=t2∧<t1,y1>∈G∧<t2,y2>∈G) （F is a function）
+⇒y1=y2 （G is a function）
+So that F°G is a function.
+Fundamental Theorem of composition functions
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 19 页]
+
+=== Slide 20 / 57 ===
+Take any x, x∈dom(F°G) ⇒ ∃t ∃y(<x,t>∈F∧<t,y>∈G) ⇒ ∃t (x∈domF∧t=F(x)∧t∈domG) ⇒ x∈{ x | x∈domF∧F(x)∈domG } take any x, x∈domF∧F(x)∈domG ⇒ <x,F(x)>∈F∧<F(x),G(F(x))>∈G ⇒ <x,G(F(x))>∈F°G ⇒ x∈dom(F°G)∧F°G(x)＝G(F(x))
+So that (1) and (2) are proved.
+Proof
+
+=== Slide 21 / 57 ===
+Corollary 1 Let F, G, H be functions, then (F°G)°H and F°(G°H) are both functions , and (F°G)°H=F°(G°H)
+Proof：It is proved that the above theorem and operations satisfy the associative law.
+Corollary 2 Let f:A→B, g:B→C, then f°g:A→C, and for ∀x∈A
+f°g(x)=g(f(x)).
+Proof： From the above theorem, f°g is a function, and
+dom(f°g)={x|x∈domf∧f(x)∈domg} ={x|x∈A∧f(x)∈B}=A
+ran(f°g)⊆ rang ⊆ C
+So that f°g:A→C, and for ∀x∈A, f°g(x)=g(f(x)).
+Corollary
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 21 页]
+
+=== Slide 22 / 57 ===
+Theorem 8.2 let f:A→B, g:B→C
+(1) if f:A→B, g:B→C is surjective, then f°g:A→C is surjective
+(2) if f:A→B, g:B→C is injective, then f°g:A→C is injective
+(3) if f:A→B, g:B→C is bijective, then f°g:A→C is bijective
+Proof：
+(1) Take any c∈C, by the surjectivity of g:B→C, ∃b∈B make g(b)=c true.
+For this b, by the surjectivity of f:A→B，∃a∈A make f(a)=b true.
+By the composition theorem we have
+f°g(a) = g(f(a)) = g(b) = c,
+So that f°g:A→C is surjective.
+Function composition and function properties
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 22 页]
+
+=== Slide 23 / 57 ===
+(2) Suppose there are x1, x2∈A such that
+f °g(x1)=f °g(x2)
+By the composition theorem we have
+g(f(x1))=g(f(x2))
+Because g:B→C is injective, so that f(x1)=f(x2). And since f:A→B is injective, so x1=x2. Then we prove f °g:A→C is injective.
+(3) is proved by (1) and (2).
+Note： Theorem inversion is not true, that if f °g:A→C is injective (or surjective, bijective), it is not necessary that f:A→B and g:B→C are both injective (or surjective, bijective).
+Theorem 8.3 let f : A→B, then f = f °IB = IA°f
+Proof
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 23 页]
+
+=== Slide 24 / 57 ===
+Consider these sets A={a1,a2,a3},
+B={b1,b2,b3,b4},
+C={c1,c2,c3}.
+let f={<a1,b1>,<a2,b2>,<a3,b3>} g={<b1,c1>,<b2,c2>,<b3,c3>,<b4,c3>} f °g={<a1,c1>,<a2,c2>,<a3,c3>}
+then f:A→B and f ° g:A→C are injective,
+but g:B→C is not injective.
+Example
+
+=== Slide 25 / 57 ===
+25
+Consider these sets A={a1,a2,a3},
+B={b1,b2,b3},
+C={c1,c2}.
+Let f={<a1,b1>,<a2,b2>,<a3,b2>} g={<b1,c1>,<b2,c2>,<b3,c2>} f °g={<a1,c1>,<a2,c2>,<a3,c2>}
+then g:B→C and f °g:A→C is surjective,
+but f:A→B is not surjective.
+Example
+
+=== Slide 26 / 57 ===
+Conditions for the existence of inverse functions
+(1) For every f, its inverse f −1 doesn’t have to be a function. It’s just a binary relation.
+(2) For every injective function f:A→B, f −1 is function, and is a bijective function from ranf to A, but not have to be a bijective function from B to A
+(3) For bijective function f:A→B, f −1:B→A is a bijective function from B toA.
+Thorem 8.4 let f:A→B be bijective, then f −1:B→A is bijective too.
+Proof idea：
+Firstly prove f −1:B→A，that f −1 is a function，and domf−1=B, ranf −1=A.
+Then prove f −1:B→A is bijective.
+For bijective function f:A→B, f −1:B→A is called the inverse function of it.
+Inverse function
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 26 页]
+
+=== Slide 27 / 57 ===
+Proof：Because f is a function, so that f −1 is a relation, and dom f −1 = ranf = B , ran f −1 = domf = A
+For each x∈B = dom f −1, suppose there are y1, y2∈A making <x, y1>∈f −1∧<x, y2>∈f −1
+true, then by the definition of inverse, we have
+<y1, x>∈f∧<y2, x>∈f
+According to the injectivity of f , y1=y2. so that we proved that f −1 is a function，and is surjective.
+If there is x1, x2∈B making f −1 (x1)= f −1 (x2)=y true, then <x1,y>∈f −1∧<x2,y>∈f −1
+⇒ <y,x1>∈f∧<y,x2>∈f ⇒ x1=x2
+So that it is proved that f −1 is injective.
+Proof
+
+=== Slide 28 / 57 ===
+Theorem 8.5
+(1) Let f:A→B be bijective, then f −1°f = IB, f °f −1 = IA
+(2) For bijective function f:A→A, f −1° f = f ° f −1 = IA
+Proof idea：
+According to the theorem, f −1:B→A is bijective too, and by the fundamental theorem of composition
+f −1°f:B→B, f ° f −1:A→A，and they are both identity functions.
+Properties of inverse functions
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 28 页]
+
+=== Slide 29 / 57 ===
+solution：
+Example
+e.g. 5 Let
+solve f ° g, g ° f. If f and g have inverse functions, solve them.
+[OCR补充]
+fog:Ｒ→R
+x²+2  2  x≥3
+f og(x)=
+0  x<3
+gof:R→R
+(x+ 2)2  x≥1
+go f(x)=
+12  x<1
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 29 页]
+
+=== Slide 30 / 57 ===
+30
+solution：
+f: R→R is not bijective, doesn’t have inverse function.
+g: R→R is bijective, its inverse function is g−1:R→R, g−1(x)=x−2.
+Example
+e.g. 5 Let
+solve f ° g, g ° f. If f and g have inverse functions, solve them.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 30 页]
+
+=== Slide 31 / 57 ===
+content
+Equinumerosity of set and its properties
+Important equinumerous or not equinumerous results
+Dominance of set and its properties
+Cardinality of set
+Enumerable set
+8.3 bijective functions and cardinality of sets
+
+=== Slide 32 / 57 ===
+then f is the bijective function from Z to N. so that we prove that Z≈N.
+Instances of equinumerosity：
+e.g. 6 (1) Z≈N.
+Definition 8.8 Let A, B be sets. If there is a bijective function from A to B, then A and B are called equinumerous, denoted by A≈B. If A and B are not equinumerous, denoted by A≉B.
+Equinumerosity of set
+[OCR补充]
+121
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 32 页]
+
+=== Slide 33 / 57 ===
+N×N≈N. All the elements in N×N are arranged in an ordered pattern.
+Instances of equinumerosity : N×N≈N
+[OCR补充]
+.m+n>0
+<0,1>
+<0,0> <1,0><2,0> <3,0>  <m+n,0>
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 33 页]
+
+=== Slide 34 / 57 ===
+-2/1
+[5]
+-1/1
+[4]
+-3/1
+[18]
+2/1
+[10]
+3/1
+[11]
+0/1
+[0]
+1/1
+[1]
+-2/2
+-1/2
+[3]
+-3/2
+[17]
+2/2
+3/2
+[12]
+0/2
+1/2
+[2]
+-2/3
+[6]
+-1/3
+[7]
+-3/3
+2/3
+[9]
+3/3
+0/3
+1/3
+[8]
+-2/4
+-1/4
+[15]
+-3/4
+[16]
+2/4
+3/4
+[13]
+0/4
+1/4
+[14]
+…
+…
+…
+…
+…
+…
+…
+…
+PLAY
+N≈Q. Bijective function f:N→Q, where f(n) is the rational number below [n].
+Examples of equinumerosity : N≈Q
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 34 页]
+
+=== Slide 35 / 57 ===
+(4) (0,1)≈R. where interval of real numbers (0,1)={x| x∈R∧0<x<1}.
+Let
+Equinumerosity of the set of real numbers
+[OCR补充]
+ta
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 35 页]
+
+=== Slide 36 / 57 ===
+36
+(5) [0,1]≈(0,1).
+where (0,1) and [0,1] are real open and closed intervals, respectively.
+let f : [0,1]→(0,1)
+Equinumerosity of the set of real numbers
+[OCR补充]
+1/2  x=0
+1/2  x=1
+f(x)=
+1/2  n12  x=1/2',n=-12..
+aherx
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 36 页]
+
+=== Slide 37 / 57 ===
+37
+For each a, b∈R, a<b, [0,1]≈[a,b]，
+define bijective function f:[0,1]→[a,b],
+f(x)=(b−a)x+a
+Similarly, it can be proved ：
+for each a, b∈R, a<b, there is (0,1)≈(a,b).
+Equinumerosity of the set of real numbers
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 37 页]
+
+=== Slide 38 / 57 ===
+e.g. 7 let A be any set, then P(A)≈{0,1}A.
+Proof: Construct function from P(A) to {0,1}A as follows
+f:P(A)→{0,1}A, f(A')=χA', ∀A'∈P(A).
+where χA’ is the characteristic function of A’. It can be proved easily that f is injective.
+For each g∈{0,1}A, there is g:A→{0,1}. Let
+B={ x| x∈A∧g(x)=1}
+then B⊆A, and χB=g, that ∃B∈P(A), f(B)=g.
+So it is proved that f is surjective.
+By the definition of equinumerosity, we have P(A)≈{0,1}A.
+Example
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 38 页]
+
+=== Slide 39 / 57 ===
+Theorem 8.6 let A, B,C be any sets，
+(1) A≈A.
+(2) If A≈B，then B≈A.
+(3) If A≈B，B≈C，then A≈C.
+Proof idea:
+(1) IA is the bijective function from A to A.
+(2) If f:A→B is bijective，then f −1:B→A is the bijective function from B to A.
+(3) If f:A→B，g:B→C are bijective，then f°g:A→C is the bijective function from A to C.
+Properties of Equinumerosity
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 39 页]
+
+=== Slide 40 / 57 ===
+Equinumerous results
+N ≈ Z ≈ Q ≈ N×N
+Any interval of real numbers is equinumerous with the set R of real numbers
+Important results about Cardinality
+
+=== Slide 41 / 57 ===
+41
+Not equinumerous results:
+Theorem 8.7 (Cantor theorem)
+(1) N ≉ R；
+(2) For each set A, A≉P(A).
+Proof idea ：
+(1) Just prove that any function f:N→[0,1] is not surjective.
+Take any function f:N→[0,1], list all the function values of f, and then construct a decimal b in the interval [0,1] so that b is not equal to all the function values.
+(2) Take any function f:A→P(A) and construct B∈P(A) such that B is not equal to any function of f.
+Important results about Cardinality
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 41 页]
+
+=== Slide 42 / 57 ===
+Proof： (1) Specifies the representation of numbers in [0,1]. For each x∈[0,1], let x = 0. x1 x2 … , 0 ≤ xi ≤ 9
+Specifies that the representation of x does not allow an infinite number of 9s after a certain number.
+Let f: N→[0,1] be any function, list all values of f ：
+f(0) = 0.a1(1)a2(1)… f(1) = 0.a1(2)a2(2)…
+…
+f(n−1) = 0.a1(n)a2(n)…
+…
+Let the representation of y be 0.b1b2…, and satisfy bi ≠ ai(i), i=1,2,…, so that y∈[0,1], and y is not equal to any of the function values listed above. It leads to y∉ranf, so f is not surjective.
+Proof of Cantor theorem: (1) N ≉ R；
+
+=== Slide 43 / 57 ===
+(2)We will prove any function g:A→P(A) is not surjective.
+Let g:A→P(A) be a function from A to P(A), construct set B as follows： B={x| x∈A∧x∉g(x)}
+then B∈P(A), but for each x∈A,
+x∈B ⇔ x∉g(x)
+So that it is proved that for each x∈A, B≠g(x). So B∉rang.
+Note：According to Cantor theorem, N≉P(N)，N≉{0,1}N.
+Cantor定理的证明
+Proof of Cantor theorem : (2) for each set A, A≉P(A).
+
+=== Slide 44 / 57 ===
+Definition 8.9 (1) let A, B be sets, if there is an injective function from A to B, then it is called that B more dominant than A, denoted by A≼⋅B. If B is not more dominant than A, then it is denoted by A⋠⋅B.
+(2) let A, B be sets, if A≼⋅B and A ≉ B, then it is called B more real dominant than A, denoted by A≺⋅B. If B is not more real dominant than A, then it is denoted by A⊀⋅B.
+e.g. N≼⋅N, N≼⋅R, A≼⋅P(A),
+R⋠⋅N
+N≺⋅R, A≺⋅P(A), but N⊀⋅N
+Theorem 8.8 let A, B, C be any sets, then
+(1) A≼⋅A
+(2) If A≼⋅B and B≼⋅A, then A≈B
+(3) If A≼⋅B and B≼⋅C, then A≼⋅C
+Dominance of sets
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 44 页]
+
+=== Slide 45 / 57 ===
+Proof：suppose x∈[0,1), 0. x1x2… is the binary representation of x. Specifies that an infinite number of consecutive ones are not allowed in a representation. For x，define as follows f:[0,1)→{0,1}N,
+f(x) = tx, and tx:N→{0,1},
+tx(n) = xn+1, n = 0,1,2,…
+For example x = 0.1 0 1 1 0 1 0 0…, then tx ,the function corresponding to x：
+n 0 1 2 3 4 5 6 7…
+tx(n) 1 0 1 1 0 1 0 0…
+tx∈{0,1}N, and for x,y∈[0,1), x≠y, there must be tx≠ty, where f(x)≠f(y). this shows f:[0,1)→{0,1}N is injective.
+e.g. 8 Prove {0,1}N≈[0,1).
+Application：proof of equinumerosity
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 45 页]
+
+=== Slide 46 / 57 ===
+Consider that t∈{0,1}N, where
+t(0)=0, t(n)=1, n=1, 2, ….
+By the definition of f , only x = 0.011… can satisfy f(x)=t. But according to the rules, this number x is written as 0.100…, so there is no x∈[0,1) that satisfies f(x)=t. So that f is not surjective.
+
+=== Slide 47 / 57 ===
+Define a function g:{0,1}N→[0,1). The mapping rule for g is exactly the opposite of that for f ，where ∀t∈{0,1}N,
+t：N→{0,1}, g(t)=0. x1x2…, where xn+1=t(n).
+See 0. x1x2… as the decimal representation of x. It avoids the circumstance like 0.0111… and 0.1000…. which corresponds to the same number in the binary representation，so that it guarantees the injectivity of g.
+According to the theorem, {0,1}N≈[0,1). Then using the transitivity of equipotential obtained, we have {0,1}N≈R.
+construct another injective
+
+=== Slide 48 / 57 ===
+Definition 8.10 let a be a set, a∪{a} is called the successor of a, denoted by a+,
+where a+=a∪{a}.
+define natural numbers as follows：
+0=∅
+1=0+=∅+ = {∅}={0}
+2=1+= {∅}+ = {∅}∪{{∅}}={∅,{∅}}={0,1}
+3=2+={∅,{∅}}+= {∅,{∅},{∅,{∅}}}= {0,1,2} …
+n={0, 1, …, n−1}
+…
+For every n and m,
+m=n ⇔ m≈n ， m<n ⇔ m∈n
+Definition of natural numbers by set
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 48 页]
+
+=== Slide 49 / 57 ===
+Definition 8.11
+(1) A set is finite if and only if it is equinumerous with one natural number.
+(2) If a set is not finite, it is called an infinite set.
+example：
+(1) {a,b,c} is a finite set, because 3={0,1,2}, and {a,b,c}≈{0,1,2}=3
+(2) N and R are infinite sets, because there are no natural numbers equinumerous with them
+It can be proved by using the properties of natural numbers: any finite set is equinumerous with a unique natural number.
+Finite set and infinite set
+
+=== Slide 50 / 57 ===
+Definition 8.12
+(1) For a finite set A, the only natural number that is equinumerous with a is called the cardinality of A, denoted by cardA (or |A|)
+cardA = n ⇔ A ≈ n
+(2) The cardinality of the set of natural numbers N is written as ℵ0, as cardN =ℵ0
+(3) The cardinality of the set of real numbers R is written as ℵ, as cardR =ℵ
+Definition of the cardinality of a set
+
+=== Slide 51 / 57 ===
+Definition 8.13 let A, B be sets, then
+(1) cardA=cardB ⇔ A≈B
+(2) cardA≤cardB ⇔ A≼⋅B
+(3) cardA<cardB ⇔ cardA≤cardB∧cardA≠cardB
+It's not hard to figure out from the discussion of cardinality in the last section ： card Z = card Q = card N×N =ℵ0
+card P(N) = card 2N = card [a,b] = card (c,d) =ℵ where 2N = {0,1}N
+ℵ0<ℵ
+card A<card P(A)
+The equality and size of the cardinality
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 51 页]
+
+=== Slide 52 / 57 ===
+There is no biggest cardinality. Order the known cardinals from smallest to largest, we get：
+0, 1, 2, …, n, …, ℵ0, ℵ, …
+where：
+0, 1, 2…, n, … are all natural numbers, and are of finite cardinality.
+ℵ0, ℵ, … is of infinite cardinality,
+ℵ0 is the smallest infinite cardinality,
+There’s a bigger cardinality after ℵ, like cardP(R) etc.
+The size of the cardinality
+
+=== Slide 53 / 57 ===
+Definition 8.14 let A be a set, if cardA≤ℵ0, then A is called a countable set.
+e.g.
+{a,b,c}, 5, set of integers Z, set of rational numbers Q, N×N etc. are all countable sets,
+Set of real numbers R is not a countable set, and the sets equinumerous with R are not countable sets too.
+For any countable set, its elements can all be arranged into an ordered figure ordered. In other words, you can find the order of counting all the elements in the set.
+Countable sets
+
+=== Slide 54 / 57 ===
+54
+Properties of countable sets ：
+Any subset of a countable set is countable.
+The union of two countable sets is countable.
+The Cartesian product of two countable sets is countable.
+The union of countable number of countable sets is still a countable set.
+An infinite set A’s power set, P(A) , is not a countable set.
+Countable sets
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 54 页]
+
+=== Slide 55 / 57 ===
+solution：
+(1) By T={B, A, S, E, L}, we know cardT=5.
+(2) By B=∅, we know cardB=0.
+(3) By |A|=4, we know cardC=cardP(A)=|P(A)|=24=16.
+e.g. 9 Solve the cardinality of sets below.
+(1) T={x | x is the letter in the word “BASEBALL”}
+(2) B={x | x∈R∧x2=9∧2x=8}
+(3) C=P(A), A={1, 3, 7, 11}
+Example
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 55 页]
+
+=== Slide 56 / 57 ===
+e.g. 10 let A, B be sets, and cardA=ℵ0, cardB=n, n is a natural number, n≠0. solve card A×B.
+实例
+solution： method one，construct a bijective function
+By cardA=ℵ0, cardB=n, we know A, B are all countable sets. Let
+A={a0,a1,a2,…}, B={b0,b1,b2,…,bn−1}
+For any <ai, bj>, <ak, bl>∈A×B, <ai, bj>=<ak, bl> ⇔ i=k∧j=l
+Define a function f :A×B→N f(<ai,bj>)=in+j, i=0,1,…, j=0,1,…,n−1
+It is easy to see that f is a bijective function from A×B to N, so card A×B=card N = ℵ0
+Example
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch08_en.ppt 第 56 页]
+
+=== Slide 57 / 57 ===
+Method two:
+directly use the properties of countable sets to solve
+because card A=ℵ0, card B=n, so A, B are all countable.
+According to property (3), we know A×B is a countable set too, so
+card A×B≤ℵ0
+Obviously when B≠∅,
+card A≤ card A×B,
+It comes out
+ℵ0≤ card A×B
+Synthesize the above, we get
+card A×B=ℵ0.
+实例
+Example

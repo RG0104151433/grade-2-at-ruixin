@@ -1,0 +1,727 @@
+=== Slide 1 / 51 ===
+1
+10.3 Cyclic Group and Permutation Group
+Definition 10.10 Let G be a group, if there is a∈G, such that
+G={ak| k∈Z}
+call G be a Cyclic Group, denoted as G=<a>, call a the generator of G.
+E.g.
+◦
+f 0
+f 1
+f 2
+f 3
+f 0
+f 0
+f 1
+f 2
+f 3
+f 1
+f 1
+f 2
+f 3
+f 0
+f 2
+f 2
+f 3
+f 0
+f 1
+f 3
+f 3
+f 0
+f 1
+f 2
+Generators: f 1, f 3
+∗
+e
+b
+c
+e
+e
+b
+c
+b
+b
+c
+e
+c
+c
+e
+b
+Generators: b,c
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 1 页]
+
+=== Slide 2 / 51 ===
+2
+*
+0
+60
+120
+180
+240
+300
+0
+0
+60
+120
+180
+240
+300
+60
+60
+120
+180
+240
+300
+0
+120
+120
+180
+240
+300
+0
+60
+180
+180
+240
+300
+0
+60
+120
+240
+240
+300
+0
+60
+120
+180
+300
+300
+0
+60
+120
+180
+240
+<180>={0,180}
+<240>={0,120,240}
+<300>={0, 60,120,180,240,300}
+The operation table of a finite group < G , ∗ >:
+<0>={0}
+<60>={0,60,120,180,240,300}
+<120>={0,120,240}
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 2 页]
+
+=== Slide 3 / 51 ===
+G=<Z9, ⊕>
+Generators：1, 2, 4, 5, 7, 8
+3
+[OCR补充]
+1  4  2  3  5  6  7  8
+1  4  5  6  0  0  2  7  8
+3  4  6  1  2  5  8  1  0
+5  6  8  2  4  0  7  1
+4  6  8  5  0  1  7
+4  4  5  8  6  7  1  2
+5  6  7  8  1  3  5  2  4
+1  6  6  8  0  4  5
+7  8  0  1  2  4  3  5  6
+8  0  1  4  5
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 3 页]
+
+=== Slide 4 / 51 ===
+4
+Theorem
+Every cyclic group must be an Abelian group.
+Proof
+Let < G , ∗ > be a cyclic group with generator a, then for every x, y∈G, there must be r, s∈I, such that
+So group < G , ∗ > is an Abelian group.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 4 页]
+
+=== Slide 5 / 51 ===
+5
+Cyclic group must be Abelian group, but the opposition is not necessarily true.
+| ∗ | e a b c |
+| --- | --- |
+| e a b c | e a b c a e c b b c e a c b a e |
+<e>={e}
+<a>={e,a}
+<b>={e,b}
+<c>={e,c}
+E.g.: Klein 4-group G={e, a, b, c} ：
+<G, *> is an Abelian group, but not cyclic group.
+
+=== Slide 6 / 51 ===
+6
+Classification of Cyclic Groups
+Classification of cyclic groups: n-order cyclic groups and infinite cyclic group.
+Let G=<a> be a cyclic group, if a is an n-order element, then G = { a0=e, a1, a2, … , an−1 }
+then, |G| = n, call G n–order cyclic group.
+If a is an infinite order element, then G = { a0=e, a±1, a±2, … }
+call G infinite cyclic group.
+E.g.：<Z, +> = <1> is an infinite cyclic group;
+<Z12, ⊕> = <1> is 12-order cyclic group.
+
+=== Slide 7 / 51 ===
+φ(n) is Euler function
+Theorem 10.13 Let G=<a> be a cyclic group.
+(1) If G is an infinite cyclic group, then G only has two generators: a and a−1.
+(2) If G is an n–order cyclic group, then G has φ(n) generators.
+7
+Generators of Cyclic Group
+E.g., n=12, φ(12)=4.
+i.e., ar is a generator of G if and only if
+r is a natural number less than n and coprime with n.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 7 页]
+
+=== Slide 8 / 51 ===
+Examples
+The generators of <Z, +>:
+1 and -1
+The generators of <Z12, ⊕>:
+1, 5, 7, 11
+
+=== Slide 9 / 51 ===
+9
+(1) Clearly, <a−1>⊆G.
+∀ak∈G，ak=(a−1)−k ∈<a−1>，
+So, G⊆<a−1>，a−1 is a generator of G.
+Continue to prove that G only has two generators: a and a−1.
+Suppose that b is also a generator of G, then G=<b>.
+From a∈G, there is an integer t, such that a = bt.
+From b∈G = <a>, there is an integer m, such that b = am.
+Then, we have a = bt = (am)t = amt
+Using the cancellation law in G, we have amt−1 = e
+Given that G is an infinite group, there must be mt−1 = 0. So
+m = t = 1 or m = t = −1, i.e., b = a or b = a−1.
+Prove：Theorem 10.13 Let G=<a> be a cyclic group.
+(1) If G is an infinite cyclic group, then G only has two generators: a and a−1.
+
+=== Slide 10 / 51 ===
+10
+(2) only needs to prove：for every natural number r ( r<n)，
+ar is a generator of G ⇔ n and r are coprime.
+Sufficiency. Let r and n be coprime, and r<n，
+Then, there are integers u and v, such that ur + vn = 1
+So a = aur+vn = (ar)u(an)v = (ar)u
+Then, ∀ak∈G，ak = (ar)uk∈<ar>，
+That is to say, G⊆<ar>.
+On the other hand, clearly, we have <ar>⊆G. So, G = <ar>.
+Prove：Theorem 10.13 Let G=<a> be a cyclic group.
+(2) If G is n–order cyclic group, then G has φ(n) generators.
+i.e., ar is a generator of G if and only if r is a natural number less than n and coprime with n.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 10 页]
+
+=== Slide 11 / 51 ===
+11
+Necessity.
+Let ar be a generator of G, then |ar| = n.
+Let the greatest common divisor of r and n is d, then there is a positive integer t, such that r = dt. So,
+(ar)n/d = (adt)n/d = (an)t = e
+Thus, |ar| is a divisor of n/d, that is, n divides n/d.
+Then we have d = 1, that is, r and n are coprime.
+Prove：Theorem 10.13 Let G=<a> be a cyclic group.
+(2) If G is an n–order cyclic group, then G has φ(n) generators.
+i.e., ar is a generator of G if and only if
+r is a natural number less than n and coprime with n.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 11 页]
+
+=== Slide 12 / 51 ===
+12
+(1) Let H be a subgroup of G=<a>. If H={e}, clearly, H is a cyclic group; otherwise, we can take the element with the least positive power in H, am. Next, we will prove H=<am>.
+Clearly, <am> ⊆ H.
+We continue to prove H⊆<am>. ∀al∈H, there are integers q and r, such that l = qm+r, where 0≤r≤m−1
+ar = al−qm = al(am)−q
+Because al, am∈H and H is a subgroup of G, we have ar∈H.
+Given that am is the element with the least positive power in H, and r<m, there must be r = 0.
+So al = (am)q∈<am>
+Prove：Theorem 10.14 Let G=<a> be a cyclic group.
+(1) Every subgroup of G is still a cyclic group.
+
+=== Slide 13 / 51 ===
+13
+(2) Let G=<a> be an infinite cyclic group, and H be a subgroup of G.
+If H≠{e}, we have H =<am>, where am is the element with the least positive power in H.
+If |H|=t，then |am|=t.
+So amt = e.
+This is contradictory with the fact that a is an infinite-order element.
+Prove：Theorem 10.14 Let G=<a> be a cyclic group.
+(2) If G=<a> is an infinite cyclic group, then each subgroup of G, except {e}, is an infinite cyclic group.
+
+=== Slide 14 / 51 ===
+14
+(3) Let G=<a> be an n–order cyclic group, then G = { a0=e, a1, … , an−1 }. Next, we will prove that for every positive factor d of n, G has and only has one d-order subgroup.
+Clearly, H＝<an/d> is a d-order subgroup of G.
+Suppose that H1=<am> is also a d-order subgroup of G,
+where am is the element with the least positive power in H1.
+From (am)d = e, n divides md, i.e., m is divisible by n/d.
+Let m = (n/d)·l, where l is an integer, then we have am=(an/d)l .
+Then, we get H1⊆H.
+Also, given that |H1| = |H| = d，we have H1 = H.
+Prove：Theorem 10.14 Let G=<a> be a cyclic group.
+(3) If G=<a> is n-order cyclic group, then for every positive factor d of n, G has and only has one d-order subgroup.
+
+=== Slide 15 / 51 ===
+Finding cyclic subgroups
+1. If G=<a> is an infinite cyclic group, then <am> is a subgroup of G, where m is a natural number, and for different natural numbers m and m’, <am> and <am’> are two distinct subgroups.
+2. If <a> is an n–order cyclic group, then firstly find all positive factors of n. For every positive factor d, <an/d> is the unique d-order subgroup of G.
+15
+
+=== Slide 16 / 51 ===
+16
+Example
+(1) Let G1=<Z, +> be integers addition group, find all subgroups of G1.
+Solution：
+G1=<Z,+> is an infinite cyclic group with two generators: 1 and −1.
+<0> = {0} is a finite subgroup
+∀m∈Z+，the m-th power of 1 is m，
+The subgroup generated by m is mZ，m∈Z+.
+i.e., <m> = {mz | z∈Z, m∈Z+} is an infinite subgroup.
+
+=== Slide 17 / 51 ===
+Example：(2) Let G2=<Z12, ⊕>，find all subgroups of G2.
+17
+[OCR补充]
+④12  0  6  2  3  7  8  10  1  4  9  11
+0  0  1  2  3  4  6  8  9  10  11
+3  4  5  8  10  11  1  1  6  7  0
+5  8  3  11  0  7  10  1
+4  5  6  8  11  1  3  7  10  0  2
+4  5  7  10  4  8  9  11  1  3
+5  5  6  0  8  10  11  1  2  7  4
+6  11  8  0  2  4  6  7  10  1  3
+10  11  1  7  7  8  4  5  0
+8  2  8  11  1  3  4  5  10  0  7
+3  10  11  1  2  4  6  8
+10  10  11  1  4  6  7  8  0
+1  4  11  0  6  8  11  10
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 17 页]
+
+=== Slide 18 / 51 ===
+18
+Solution：G2=<Z12, ⊕> is a 12-order cyclic group.
+12 has six positive factors: 1,2,3,4,6 and 12，the subgroups of G:
+1-order subgroup: <12>={0}
+2-order subgroup: <6>={0,6}
+3-order subgroup: <4>={0,4,8}
+4-order subgroup: <3>={0,3,6,9}
+6-order subgroup: <2>={0,2,4,6,8,10}
+12-order subgroup: <1>=Z12
+Example：(2) Let G2=<Z12, ⊕>, find all subgroups of G2.
+
+=== Slide 19 / 51 ===
+19
+n-ary Permutation
+Definition 10.11 Let S = {1, 2, …, n}, every bijective function on S: σ:S→S is called n-ary permutation on S.
+E.g. S={1, 2, 3, 4, 5}, 5-ary permutation:
+The total number of n-ary permutations is n!.
+The identity permutation: the identity function on S.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 19 页]
+
+=== Slide 20 / 51 ===
+Property of Groups——Permutable
+Theorem: Each row or column in the operation table of group < G , ∗ > is a permutation of the elements in G.
+Proof
+∀a∈G,
+1. Exploring the row corresponding to a∈G, and let b be any element in G. Given that b= a ∗ (a-1 ∗b) , so b must appear in the row corresponding to a.
+2. If in the row corresponding to a∈G are two c, then we have a ∗ b1 = a ∗ b2 = c and b1 ≠ b2, contradictory with the cancellation law.
+So, each row in the operation table of group < G , ∗ > is a permutation of the elements in G.
+Similarly, it is true for columns.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 20 页]
+
+=== Slide 21 / 51 ===
+21
+Product of Permutation
+Definition 10.12 Let σ, τ be n-ary permutations, the composite operation of σ and τ, σ ∘τ is also an n-ary permutation, called the product of σ and τ, written as στ.
+E. g.,
+[OCR补充]
+[图片无法解码，需复核原件]
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 21 页]
+
+=== Slide 22 / 51 ===
+Rotation and Exchange
+Definition 10.13 Let σ be an n-ary permutation on S={1,2, …, n}, if σ(i1) = i2, σ(i2) = i3, …, σ(ik−1) = ik, σ(ik) = i1, and σ maps other elements in S to themselves, then call σ k-order rotation on S, written as (i1 , i2 , …, ik) .
+If k=2, call σ exchange on S.
+
+=== Slide 23 / 51 ===
+23
+Expressing n-ary Permutation by Rotation
+Let S = {1, 2, …, n}, for every n-ary permutation σ on S, there is a finite sequence: i1, i2, …, ik, k≥1, (allowing i1=1) , such that
+σ(i1) = i2, σ(i2) = i3, …, σ(ik−1) = ik, σ(ik) = i1
+Let σ1 = (i1 i2 … ik), be the first rotation of the decomposition of σ. We write σ as σ1σ′, and continue to decompose σ′. Given that S has only n elements, after a number of steps, we can get
+σ = σ 1 σ 2 … σ t
+
+=== Slide 24 / 51 ===
+24
+Example
+σ(1)=5, σ(5)=4, σ(4)=1
+First rotation (1 5 4)
+σ(2)=3, σ(3)=2
+Second rotation (2 3)
+σ=(1 5 4)(2 3)
+τ(1)=4, τ(4)=2, τ(2)=3,τ(3)=1
+First rotation (1 4 2 3)
+τ(5)=5
+Second rotation (5)
+τ =(1 4 2 3)(5)=(1 4 2 3)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 24 页]
+
+=== Slide 25 / 51 ===
+25
+Example
+Let S = {1, 2, … , 8},
+Then, rotation decomposition:
+σ = (1 5 2 3 6) (4) (7 8) = (1 5 2 3 6) (7 8) τ = (1 8 3 4 2) (5 6 7)
+[OCR补充]
+34567  1  2  8
+9Ⅱ
+5  3  64  2  8  1  7
+1234  567  1  8
+8  6  7  2  1  4  3
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 25 页]
+
+=== Slide 26 / 51 ===
+26
+Features of Rotation Decomposition
+Theorem: Each permutation exactly has one way to be written as the product of rotations, the intersection of which is empty.
+No intersection of rotations
+Uniqueness of decomposition
+If σ = σ1σ2 …σt and σ = τ1τ2 …τs
+Then { σ1, σ2, …, σt } = {τ1,τ 2, …,τs }
+Generally, 1-order rotations in rotation decomposition can be omitted, but, if every rotation is 1-order, we need to keep one 1-order rotation.
+E.g., identity permutation: (1)(2)(3)(4)(5) is briefly denoted as (1).
+
+=== Slide 27 / 51 ===
+27
+Exchange Decomposition of Permutation
+Let S = {1,2,…,n}，σ = (i1 i2 … ik) be k-order rotation on S, σ can further be expressed as the product of exchanges, i.e., (i1 i2 … ik) =(i1 i2) (i1 i3) … (i1 ik)
+[OCR补充]
+2)(1  3)
+3  2
+3  2
+2  3
+2  3
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 27 页]
+
+=== Slide 28 / 51 ===
+28
+Example
+E.g., 8–ary permutation
+σ = (1 5 2 3 6) (7 8) = (1 5) (1 2) (1 3) (1 6) (7 8)
+τ = (1 8 3 4 2) (5 6 7)
+= (1 8) (1 3) (1 4) (1 2) (5 6) (5 7)
+
+=== Slide 29 / 51 ===
+29
+Features of Exchange Decomposition
+In exchange decomposition, the same exchange may appear more than once. A permutation can have distinct exchange decompositions.
+If n-ary permutation σ can be expressed as the product of an odd number of exchanges, call σ odd permutation, otherwise even permutation.
+The parity of the number of exchanges in a decomposition expression is invariant.
+We can prove that for n-ary permutations, there are n!/2 odd permutations and n!/2 even permutations.
+σ = (1 2) (1 3)，
+σ = (1 4) (2 4) (3 4) (1 4)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 29 页]
+
+=== Slide 30 / 51 ===
+The set of all n-ary permutations, Sn, regarding permutation multiplication, forms a group, called n-ary symmetric group.
+The subgroup of n-ary symmetric group is called n-ary permutation group.
+E.g., Let S = {1, 2, 3}，3-ary symmetric group:
+S3={ (1), (1 2), (1 3), (2 3), (1 2 3), (1 3 2) }
+30
+n-ary symmetric Group
+1
+2
+3
+1
+2
+3
+1
+2
+3
+1
+2
+3
+120º
+1
+2
+3
+240º
+1
+2
+3
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 30 页]
+[演讲者备注]
+对称变换一般分为：关于X轴或Y轴对称、关于某一点对称、关于某条直线对称
+
+=== Slide 31 / 51 ===
+1
+2
+3
+f1={<1,1>,<2,2>,<3,3>} (1)
+f2={<1,2>,<2,1>,<3,3>} (1 2)
+f3={<1,3>,<2,2>,<3,1>} (1 3)
+f4={<1,1>,<2,3>,<3,2>} (2 3)
+f5={<1,2>,<2,3>,<3,1>} (1 2 3)
+f6={<1,3>,<2,1>,<3,2>}(1 3 2)
+240º
+120º
+2
+1
+3
+3
+2
+1
+1
+3
+2
+2
+3
+1
+3
+1
+2
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 31 页]
+
+=== Slide 32 / 51 ===
+| ◦ | (1) (1 2) (1 3) (2 3) (1 2 3) (1 3 2) |
+| --- | --- |
+| (1) (1 2) (1 3) (2 3) (1 2 3) (1 3 2) | (1) (1 2) (1 3) (2 3) (1 2 3) (1 3 2) (1 2) (1) (1 2 3) (1 3 2) (1 3) (2 3) (1 3) (1 3 2) (1) (1 2 3) (2 3) (1 2) (2 3) (1 2 3) (1 3 2) (1) (1 2) (1 3) (1 2 3) (2 3) (1 2) (1 3) (1 3 2) (1) (1 3 2) (1 3) (2 3) (1 2) (1) (1 2 3) |
+1
+2
+3
+1
+2
+3
+1
+2
+3
+1
+2
+3
+120º
+1
+2
+3
+240º
+1
+2
+3
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 32 页]
+
+=== Slide 33 / 51 ===
+33
+n-ary Alternating Group
+n-ary alternating group An is a subgroup of Sn, where An is the set of all n-ary even permutations.
+Proof. The identity permutation (1) is an even permutation, so An is not empty.
+According to subgroup testing theorem 3, we only need to prove the closure：
+∀σ, τ ∈An, both σ and τ can be expressed as the product of an even number of exchanges. Then, σ τ can also be expressed as the product of an even number of exchanges, so σ τ ∈An.
+
+=== Slide 34 / 51 ===
+Example
+Let S = {1, 2, 3}，3-ary alternating group:
+A3={ (1), (1 2 3), (1 3 2) }
+| ◦ | (1) (1 2 3) (1 3 2) |
+| --- | --- |
+| (1) (1 2 3) (1 3 2) | (1) (1 2 3) (1 3 2) (1 2 3) (1 3 2) (1) (1 3 2) (1) (1 2 3) |
+1
+2
+3
+120º
+1
+2
+3
+240º
+1
+2
+3
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 34 页]
+
+=== Slide 35 / 51 ===
+35
+Example
+The subgroup lattice of S3:
+S3 is 6-order group, by Lagrange Theorem,
+the orders of subgroups of S3 are only 1, 2, 3, or 6.
+1-order：{(1)}
+2-order：{(1), (12)}
+{(1), (13)}
+{(1), (23)}
+3-order：A3 ={(1), (123), (132)}
+6-order：S3
+[OCR补充]
+S3
+3
+Q<(13)>  <(12)>Q  <(23)> <(123)>
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 35 页]
+
+=== Slide 36 / 51 ===
+36
+Polya Theorem
+Theorem 10.15 Let N={1,2,…,n} be the set of the objects to be colored, and G={σ1, σ2, … , σg} be a permutation group on N. If m colors are used to color the elements in N, then the total number of distinct coloring ways under the transformations of G is
+where c(σk) is the number of the rotations (1-order rotations are also considered) in the rotation decomposition of permutation σk.
+Polya Theorem is mainly used to count equivalence classes.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 36 页]
+
+=== Slide 37 / 51 ===
+Solution: All permutations in group G (each rotation by 90° clockwise):
+37
+Polya Theorem’s Application to Combinatorial Counting
+E.g., Use two colors to color the right grid patterns, and allow the figure to rotate around its center. Calculate the number of distinct coloring ways.
+1
+2
+4
+3
+1
+2
+4
+3
+2
+3
+1
+4
+3
+4
+2
+1
+4
+1
+3
+2
+σ1=(1)
+σ2=(1432)
+σ3=(13)(24)
+σ4=(1234)
+Using Polya Theorem:
+[OCR补充]
+图10.3
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 37 页]
+
+=== Slide 38 / 51 ===
+Polya Theorem Application
+From blue, yellow, and white pearls, choosing 5 pearls to form a bracelet (if one bracelet is rotated clockwise to obtain another one, the two are considered as the same, and we say that they are rotation-equivalent). Then, under the condition of rotation equivalence, how many distinct bracelets can be formed？
+Solution: The rotation permutations around the center：
+0 °： (·) (·) (·) (·) (·) 1
+72°、144°、216°、288°：(· · · · · ) 4
+By Polya Theorem, the number of distinct coloring ways is
+[OCR补充]
+1
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 38 页]
+
+=== Slide 39 / 51 ===
+39
+10.4 Rings and Fields
+Definition 10.14 Let <R, +, ·> be an algebraic system, and + and · be binary operators. If the following conditions can be satisfied:
+(1) <R, +> forms an Abelian group
+(2) <R, ·> forms a semigroup (associativity)
+(3) · is distributive for +
+Then call <R, +, ·> a ring.
+
+=== Slide 40 / 51 ===
+40
+Comments
+Usually, call operator + addition in a ring, and operator · multiplication in a ring, where · can usually be omitted.
+The addition identity in a ring is written as 0，multiplication identity (if existing) 1.
+∀x, call the inverse element of x on addition negative element, written as −x, (x-y) denotes x+(-y). If x has its inverse element on multiplication, call it inverse element, written as x−1.
+nx denotes the addition operation of n x, xn denotes the multiplication operation of n x.
+
+=== Slide 41 / 51 ===
+41
+Examples on Rings
+(1) Z, Q, R and C, respectively, on common addition and multiplication, form rings, called integer ring Z, ring of rational numbers Q, real number R and complex C, respectively.
+(2) Let Zn＝{0,1, ... , n－1}，⊕ and ⊗ denote Modula n addition and multiplication, then <Zn, ⊕, ⊗> forms a ring, called Modula n integer ring.
+(3) The set of n-order real matrices (n≥2), Mn(R), on matrices addition and multiplication, forms a ring, called n-order real matrices ring.
+(4) The power set of set B, P(B), on the symmetric difference and intersection of sets, forms a ring.
+
+=== Slide 42 / 51 ===
+42
+Properties of Operations in Ring
+Theorem 10.16 Let <R, +, ·> be a ring, then
+(1) ∀a∈R，a0 = 0a = 0
+(2) ∀a,b∈R，(−a)b = a(−b) = −ab
+(3) ∀a,b,c∈R，a(b−c) = ab−ac，
+(b−c)a = ba−ca (4) ∀a1,a2,...,an,b1,b2,...,bm∈R (n, m≥2)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 42 页]
+
+=== Slide 43 / 51 ===
+43
+Proof
+(1) ∀a∈R，a0 = 0a = 0
+Proof. ∀a∈R, a0 = a(0+0) = a0+a0 By the cancellation law of addition in ring, a0=0. Likewise, 0a=0.
+(2) ∀a, b∈R，(−a)b = a(−b) = −ab
+∀a,b∈R, (−a)b+ab =(−a+a)b = 0b = 0 ab+(−a)b =(a+(−a))b = 0b = 0 So, (−a)b is the negative element of ab.
+Given that the negative element is unique,
+(−a)b= −ab, similarly, a(−b)= −ab
+
+=== Slide 44 / 51 ===
+44
+Proof
+Similarly, we can prove that ∀b1, b2, ..., bm,
+Proof idea: use mathematical induction to prove
+∀a1, a2, ... , an ,
+So,
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 44 页]
+
+=== Slide 45 / 51 ===
+45
+Example
+E.g., In ring, calculate (a+b)3, (a−b)2
+Solution: (a+b)3 = (a+b)(a+b)(a+b)
+= (a2+ba+ab+b2)(a+b) = a3+ba2+aba+b2a+a2b+bab+ab2+b3
+(a−b)2 = (a−b)(a−b) = a2−ba−ab+b2
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 45 页]
+
+=== Slide 46 / 51 ===
+46
+Special Rings
+Definition 10.15 Let <R, +, ·> be a ring.
+(1) If multiplication · in ring is commutative, call R a commutative ring.
+(2) If there is an identity on multiplication ·, call R a ring with identity.
+(3) If ∀a, b∈R, ab=0 ⇒ a=0∨b=0, call R a ring without zero divisor.
+(4) If R is a commutative ring with identity, and without zero divisor, call R integral ring.
+(5) Let R be an integral ring, and R has at least two elements. If ∀a∈R*, where R*=R−{0}, a－1∈R，then call R a field.
+
+=== Slide 47 / 51 ===
+47
+(1) Rings Z, Q, R and C
+Commutative ring, ring with identity, ring without zero divisor, and integral ring. Z is not a field, but each of Q, R and C is a field.
+(2) 2Z={2z | z∈Z}，<2Z, +, ·>
+commutative ring, ring without zero divisor
+(3) Let n∈Z, n≥2, then the set of n-order real matrices, Mn(R), on matrices addition and multiplication.
+a ring with identity
+(4) <Z6, ⊕, ⊗>
+commutative ring, ring with identity
+Examples
+
+=== Slide 48 / 51 ===
+Theorem (Appendix)
+Ring <A, +, ·> has no zero divisor if and only if multiplication · satisfies the cancellation law (i.e., if c≠0 and c·a=c·b, there must bea=b）.
+Proof.
+Necessary: If the ring has no zero divisor and let c≠0 and c·a=c·b, we have c·a-c·b=c·(a-b)＝0 So, there must be a=b, i.e., multiplication · satisfies the cancellation law.
+Sufficiency: If multiplication · satisfies the cancellation law, Let a≠0, a·b=0, then a·b=a·0 Cancel a, we have b=0, i.e., the ring has no zero divisor.
+48
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_3-4_en.pptx 第 48 页]
+
+=== Slide 49 / 51 ===
+49
+Example
+Let p be prime, prove that Zp is a field.
+Proof. p is prime, so |Zp|≥2.
+Clearly, Zp is commutative, with identity 1.
+∀i, j∈Zp, let i ≠ 0, we have i ⊗ j = 0 ⇒ p | ij ⇒ p| j ⇒ j = 0
+So, Zp has no zero divisor, Zp is an integral ring.
+
+=== Slide 50 / 51 ===
+50
+Example (Cont.)
+Continue to prove that every non-zero element has its inverse element.
+Because Zp is a finite semigroup, and Zp on ⊗
+satisfies the cancellation law
+∀ i∈Zp，i ≠ 0, let i ⊗Zp = { i ⊗j | j∈Zp}
+Then, i ⊗Zp = Zp，
+Otherwise, ∃ j, k∈Zp, such that i ⊗ j = i ⊗ k，
+By the cancellation law, we have j = k, contradictory.
+Since 1∈Zp, there is j∈Zp, such that i ⊗ j = 1.
+By commutativity, j is the inverse element of i.
+
+=== Slide 51 / 51 ===
+Solving Equation in Field
+In field Z5, solve the equation: 3x=2
+Solution: x = 3-1 ⋅ 2= 2⋅2=4

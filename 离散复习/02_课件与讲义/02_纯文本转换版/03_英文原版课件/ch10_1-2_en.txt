@@ -1,0 +1,831 @@
+=== Slide 1 / 70 ===
+1
+Chapter 10 Groups and Rings
+CS, BIT
+
+=== Slide 2 / 70 ===
+2
+Chapter 10 Groups and Rings
+Content
+10.1 Definition and Properties of Groups
+10.2 Subgroups and Coset Decomposition of Groups
+10.3 Cyclic Group and Permutation Group
+10.4 Rings and Fields
+
+=== Slide 3 / 70 ===
+3
+Definitions of Semigroups, Monoid and Groups
+Terms on Groups
+Basic Properties of Groups
+10.1 Definition and Properties of Groups
+
+=== Slide 4 / 70 ===
+4
+Definitions of Semigroups, Monoid and Groups
+Definition 10.1
+(1) Let V=<S, ∘ > be an algebraic system, ∘ be a binary operator, if ∘ is associative, call V is a semigroup.
+(2) Let V=<S, ∘> be a semigroup, if e∈S is an identity on ∘, call V a semigroup with identity, or monoid. Sometimes monoid V is denoted as V=<S, ∘, e>.
+(3) Let V=<S, ∘> be a monoid, e∈S is identity on ∘, if ∀a∈S，a−1∈S，call V a group, usually written as G.
+
+=== Slide 5 / 70 ===
+algebraic system
+closure
+5
+semigroup
+associative
+monoid
+identity
+Group
+Inverse element
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 5 页]
+
+=== Slide 6 / 70 ===
+6
+Examples
+Determine whether the following algebraic systems are semigroups, monoids, or groups?
+<Z+,+>, <N,+>, <Z,+>,<Q,+>,<R,+> ，+ is common +.
+All are semigroups.
+are monoids, except <Z+,+>.
+<Z,+>, <Q,+>, <R,+> are groups.
+[演讲者备注]
+<Z+,+>没有单位元
+<N,+>的单位元是0，而只有0有逆元，0+0=0
+
+=== Slide 7 / 70 ===
+7
+Examples
+<Mn(R), +> and <Mn(R), ·>，where Mn(R) is the set of n-order (n≥2) real matrices， + and · denote matrices addition and multiplication, respectively.
+All are semigroups.
+All are monoids.
+<Mn(R), +> is a group.
+[演讲者备注]
+<Mn(R),·>不是群，因为不是每个n阶矩阵都有乘法逆元
+
+=== Slide 8 / 70 ===
+8
+Examples
+<P(B), ⊕>, where ⊕ is the symmetric difference of sets.
+is a semigroup.
+is a monoid, identity is ∅.
+is a group.
+[OCR补充]
+(ab]
+(ab)  (ab)
+(a)
+(] (a])
+(ab]  (ab]  [a对 [0]
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 8 页]
+
+=== Slide 9 / 70 ===
+9
+Examples
+<Zn, ⊕>, where Zn={0,1,…,n−1}，⊕ is the addition modulo n.
+is a semigroup.
+is a monoid with identity 0.
+is a group.
+| ⊕4 | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 1 | 2 | 3 |
+| 1 | 1 | 2 | 3 | 0 |
+| 2 | 2 | 3 | 0 | 1 |
+| 3 | 3 | 0 | 1 | 2 |
+
+=== Slide 10 / 70 ===
+10
+Examples
+<AA,◦>，where ◦ is the composite operator of functions.
+is a semigroup.
+is a monoid with identity function as the identity element.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 10 页]
+
+=== Slide 11 / 70 ===
+11
+Examples
+Set R={0°, 60°, 120°, 180°, 240°, 300°} ， Δ is a binary operator on R，a Δ b represents the total rotation angle after rotating the planar graph a and b degrees continuously. Note that rotating 360°returns to the origin.
+Prove that <R, Δ >
+is a group.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 11 页]
+
+=== Slide 12 / 70 ===
+12
+Solution：the operation table of operator Δ：
+Δ
+0
+60
+120
+180
+240
+300
+0
+0
+60
+120
+180
+240
+300
+60
+60
+120
+180
+240
+300
+0
+120
+120
+180
+240
+300
+0
+60
+180
+180
+240
+300
+0
+60
+120
+240
+240
+300
+0
+60
+120
+180
+300
+300
+0
+60
+120
+180
+240
+Δ is closed, and associative, with identity 0，
+Inverse elements of 60, 120, 180 are 300, 240, 180, respectively.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 12 页]
+
+=== Slide 13 / 70 ===
+13
+Group formed by symmetric transformation
+For each of the left graphs, the set of all transformed graphs of it forms a group.
+The circle has the best symmetry.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 13 页]
+[演讲者备注]
+对称变换一般分为：关于X轴或Y轴对称、关于某一点对称、关于某条直线对称
+
+=== Slide 14 / 70 ===
+14
+Group formed by the roots of equation
+Then <G,·> is a group.
+={1, ε1, ε2} is the solutions of x3=1.
+[OCR补充]
+-1-i3
+(1, =1+iv3
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 14 页]
+[演讲者备注]
+(a+bi)(c+di)=(ac－bd)+(bc+ad)i
+
+=== Slide 15 / 70 ===
+15
+Klein 4-Group
+G={ e, a, b, c }，the operator on G is as in the following table，called Klein 4-group.
+| ∗ | e a b c |
+| --- | --- |
+| e a b c | e a b c a e c b b c e a c b a e |
+Commutativity
+2. The inverse element of each element is itself.
+3. The operation result of every two of a, b, c is equal to another one.
+[演讲者备注]
+这个定义是在1884年被菲利克斯·克莱因命名的
+
+=== Slide 16 / 70 ===
+16
+Terms on Groups
+Definition 10.2
+(1) If the group G is finite，call G finite group，otherwise infinite group. The cardinality of group G is called the order of group G, and the order of finite group G is written as |G|.
+(2) The group only with one element, identity, is called the trivial group.
+(3) If the binary operator in group G is commutative, we call G commutative group or Abelian group.
+
+=== Slide 17 / 70 ===
+17
+Examples
+<Z, +> and <R, +> are infinite groups.
+<Zn, ⊕> is a finite group，as well as n-order group.
+Klein 4-group is 4-order group.
+<{0}, +> is a trivial group.
+All of the groups above are Abelian groups，
+The set of N-order (n≥2) real invertible matrices on matrices multiplication forms a group, but non-commutative group.
+
+=== Slide 18 / 70 ===
+18
+Powers of elements in group
+Definition 10.3 Let G be a group，a∈G，n∈Z，
+Then the n-th power of a is defined as follows:
+Only the elements in group can be defined to have negative integer powers.
+In <Z3, ⊕ >,
+2−3 = (2−1)3
+= 13 = 1⊕1⊕1
+= 0
+In <Z, +>,
+(2)−3 = (2-1)3
+=(-2)3= (-2)+(-2)+(-2)
+= -6
+E. g.
+[OCR补充]
+n-0  e
+n=>0
+1m  (a)  <Qn=m
+n
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 18 页]
+
+=== Slide 19 / 70 ===
+19
+Orders of elements
+Definition 10.4 Let G be a group，a∈G，the minimum positive integer k satisfying ak=e is called the order of a, written as |a|=k, and we call a k –order element. If such positive integer k does not exist, a is called infinite-order element.
+E.g.：in <Z, +>, 0 is 1-order element，other integers are infinite-order elements.
+[演讲者备注]
+这里强调是最小正整数
+
+=== Slide 20 / 70 ===
+20
+Examples
+| ⊕ | 0 | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 | 1 | 2 | 3 | 4 | 5 |
+| 1 | 1 | 2 | 3 | 4 | 5 | 0 |
+| 2 | 2 | 3 | 4 | 5 | 0 | 1 |
+| 3 | 3 | 4 | 5 | 0 | 1 | 2 |
+| 4 | 4 | 5 | 0 | 1 | 2 | 3 |
+| 5 | 5 | 0 | 1 | 2 | 3 | 4 |
+In <Z6,⊕>，
+0 is 1-order element，
+1 and 5 are 6-order elements，
+2 and 4 are 3-order elements,
+3 is 2-order element.
+
+=== Slide 21 / 70 ===
+21
+Properties of Group: Power Operation Rule
+Theorem 10.1 Let G be a group, the power operation in G satisfies:
+(1) ∀a∈G，(a−1)−1=a
+(2) ∀a,b∈G，(ab)−1=b−1a−1
+(3) ∀a∈G，anam = an+m，n, m∈Z
+(4) ∀a∈G，(an)m = anm，n, m∈Z
+(5) If G is an Abelian group, then (ab)n = anbn.
+
+=== Slide 22 / 70 ===
+22
+Proof
+(1) Proof：∀a∈G，(a−1)−1=a
+(a−1)−1 is the inverse element of a−1，and a is the inverse element of a−1 too.
+According to the uniqueness of inverse element，it holds.
+(2)Proof：∀a,b∈G，(ab)−1=b−1a−1
+(b−1a−1)(ab)= b−1(a−1a)b = b−1b = e,
+similarly, (ab)( b−1a−1)=e，
+So b−1a−1 is the inverse element of ab.
+According to the uniqueness of inverse element, it holds.
+
+=== Slide 23 / 70 ===
+23
+Properties of Group：Orders of elements
+Theorem 10.2 Let G be a group, a∈G and |a| = r. Let k be an integer，then
+(1) ak = e if and only if r | k
+(2) |a−1| = |a|
+Proof：(1) Sufficiency.
+Because r|k，there must be an integer m, such that k = mr，hence we have
+ak = amr = (ar)m = em = e.
+
+=== Slide 24 / 70 ===
+24
+Proof
+(1) Necessity.
+According division rule，there are integers m and i, such that k = mr+i, 0≤i≤r−1
+then we have e = ak = amr+i = (ar)mai = eai = ai
+Because |a| = r，we have i = 0. So, r | k.
+
+=== Slide 25 / 70 ===
+25
+Proof
+(2) According to (a−1)r = (ar)−1 = e−1 = e
+the order of a−1 exists.
+Let |a−1| = t，from the proof above, we have t | r.
+a is the inverse element of a−1，similarly, r | t.
+Then, r = t，i.e., |a−1| = |a|
+
+=== Slide 26 / 70 ===
+26
+Example
+Let G be a group，and a, b∈G be finite-order elements. Prove
+|b−1ab| = |a|
+Proof：suppose |a| = r，|b−1ab| = t，then
+Then, we have t | r.
+[OCR补充]
+ba-babab bab
+个
+bdbbebe
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 26 页]
+
+=== Slide 27 / 70 ===
+27
+Example
+On the other side，|a| = r，由于 a = b(b−1ab)b−1
+we have r | t.
+To sum up，we have |b−1ab| = |a|.
+[OCR补充]
+B
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 27 页]
+
+=== Slide 28 / 70 ===
+28
+Properties of Group：Cancellation Law
+Theorem 10.3 Let G be a group，then G satisfies the cancellation law, i.e., for any a, b, c∈G , we have
+(1) If ab = ac，then b = c.
+(2) If ba = ca，then b = c.
+
+=== Slide 29 / 70 ===
+29
+Example
+Let G = {a1, a2, … , an} be an n-order group，let
+aiG = {aiaj | j=1,2,…,n}
+Prove aiG = G.
+Proof: From the closure of the operation in group, we have aiG⊆G.
+Suppose aiG⊂G，i.e., |aiG| < n.
+There must be aj,ak∈G, such that
+aiaj = aiak （j ≠ k）
+According to the cancellation law, aj = ak, contradictory with |G| = n.
+Each row (column) of the operation table of Group G is a permutation of all elements in G.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 29 页]
+
+=== Slide 30 / 70 ===
+30
+Example
+Let G be a finite group，then the number of the elements with their orders greater than 2 in G is even.
+Proof：For any a∈G，by cancellation law
+a2=e⇔a-1a2=a-1e⇔a=a-1, So, for any a in G with the order greater than 2, we have a≠a-1.
+Since |a|=|a-1|，the elements in G with their orders greater than 2 must appear in pairs.
+So, if there are elements in G with the order greater than 2, the total number of them must be even; if G has no element with the order greater than 2, the number is 0 and 0 is also even. So the conclusion is true.
+
+=== Slide 31 / 70 ===
+31
+Example
+Let G be a group, a, b∈G are finite-order elements, prove |ab| = |ba|
+Proof: Let |ab| = r，|ba| = t，then
+From the cancellation law, (ab)t = e, then, r | t.
+Similarly, t | r. Hence, |ab| = |ba|.
+[OCR补充]
+[图片无法解码，需复核原件]
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 31 页]
+
+=== Slide 32 / 70 ===
+32
+Property of Group: the Unique Solution of Equation
+Theorem 10.4 Let G be a group, ∀a, b∈G, equations ax=b or ya=b has a solution but only one in G.
+Proof: Assign a−1b to the left x in the equation, we can get a(a−1b) = (aa−1)b = eb = b
+So that a−1b is a solution to this equation.
+Uniqueness：
+Assume c is also a solution to ax=b, i.e., ac=b，then c = ec = (a−1a)c = a−1(ac) = a−1b
+Similarly, ba−1 is the unique solution to ya=b.
+
+=== Slide 33 / 70 ===
+33
+Example
+Let G=<P({a,b}), ⊕> be a group, where ⊕ is the symmetric difference.
+Solve the following equations in the group G: {a}⊕X=∅，Y⊕{a,b}={b}
+Solution:
+X={a}−1⊕∅
+={a}⊕∅
+={a}
+Y={b}⊕{a,b}−1
+={b}⊕{a,b}
+={a}
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 33 页]
+
+=== Slide 34 / 70 ===
+34
+Property of Group——without Zero Element
+Prove: group < G , ∗ > has no zero element.
+Proof:
+For the group with the order 1, its unique element is viewed as the identity.
+When | G |>1, and Assume that group < G , ∗ > has zero element θ，
+Then for any x ∈ G, we have x ∗θ = θ ∗ x = θ ≠ e. So, θ has no inverse element.
+This is contradictory with the fact that < G , ∗ > is a group.
+
+=== Slide 35 / 70 ===
+35
+10.2 Subgroups and Coset Decomposition of Groups
+Definition 10.5 Let G be a group, and H be a nonempty subset of G,
+(1) If H regarding the operator in G forms a group, call H is the subgroup of G, denoted as H≤G.
+(2) If H is the subgroup of G, and H⊂G, call H is the proper subgroup of G, denoted as H<G.
+E.g. nZ (n is a natural number) is a subgroup of <Z, +>. When n≠1, nZ is a proper subgroup of Z.
+Any G has its subgroup. Both G and {e} are its subgroups of G, called the trivial subgroups of G.
+
+=== Slide 36 / 70 ===
+36
+Subgroup Testing Theorem 1
+Theorem 10.5 (Testing Theorem 1)
+Let G be a group, and H be the nonempty subset of G, then H is a subgroup of G if and only if
+(1) ∀a, b∈H, ab∈H （closure）
+(2) ∀a∈H, a−1∈H （inverse）
+Proof. Necessity is obviously.
+Sufficiency: only need to prove e∈H.
+Because H is nonempty, there is a∈H.
+From condition (2), a−1∈H，
+From condition (1), aa−1∈H，
+i.e., e∈H.
+
+=== Slide 37 / 70 ===
+37
+Subgroup Testing Theorem 3
+Theorem 10.7 (Testing Theorem 3)
+Let G be a group, and H be a nonempty finite subset of G, then, H is a subgroup of G if and only if ∀a, b∈H, ab∈H. （closure）
+Proof. Necessity is clear. We only prove the sufficiency.
+According to subgroup testing theorem 1, we only need to prove that every element of H has its inverse element.
+(1) For every a∈H, because ∀a, b∈H, ab∈H
+we have a2 = aa, a3 = a2a,…, are in H.
+Because H is finite, there must be positive integers i and j, let j>i，such that ai = aj, i.e., ai = ai ∗ aj-i,
+So, aj-i is the identity of G and belongs to H.
+/*By identity, we can find the inverse of any element a.*/
+
+=== Slide 38 / 70 ===
+38
+Subgroup Testing Theorem 3 (cont.)
+(2) /* a j−i = e has been proved*/
+For every a∈H,
+If j-i=1, a is identity, and its inverse element is itself, so that a has inverse element.
+If j-i>1, from a j−i−1a = a j−i = e and aa j−i−1 = a j−i = e,
+aj-i-1 is the inverse element of a, and belongs to H.
+So, every element in H has its inverse element.
+
+=== Slide 39 / 70 ===
+39
+Example
+Let < G , ∗ > be a finite group, a∈G , and let H={ai|i ∈Z}, prove: < H , ∗ > is a subgroup of < G , ∗ >.
+Proof.
+Because < G , ∗ > is a finite group, obviously, H={ai|i ∈Z} is a finite set.
+For any ai, aj ∈H, we have ai ∗ aj = ai+j ∈H, so that the operation * is closed in H.
+Then, < H , ∗ > is a subgroup of < G , ∗ >.
+
+=== Slide 40 / 70 ===
+40
+Subgroup Testing Theorem 2
+Theorem 10.6 (Testing Theorem 2)
+Let G be a group, and H be a nonempty subset of G. H is a subgroup of G if and only if
+∀a, b∈H, ab−1∈H.
+Proof. Necessity is clear. We only prove sufficiency：
+Because H is nonempty, there must be a∈H.
+From the conditions, we have aa−1∈H, i.e., e∈H./*Finding identity*/
+For any a∈H, e, a∈H, so that ea−1∈H，a−1∈H. ./*inverse*/
+For any a, b∈H, we have b−1∈H. From the given conditions, we have a(b−1) −1∈H, so that ab∈H. /*closure*/
+Therefore, H is a subgroup of G.
+
+=== Slide 41 / 70 ===
+41
+Typical subgroup: Generated Subgroup
+Definition 10.6 Let G be a group, a∈G，let H={ak| k∈Z}，then, H is a subgroup of G，called the subgroup generated by a, denoted by <a>.
+Proof. /*Using subgroup testing theorem 2*/
+Firstly, from a∈<a>, we have <a>≠∅.
+For any am, al∈<a>，then am(al)−1 = ama−l = am−l∈<a>
+According to testing theorem 2, we get <a>≤G.
+
+=== Slide 42 / 70 ===
+42
+Example
+Integers addition group, the subgroup generated by 2 is <2>={2k | k∈Z}=2Z
+In <Z6, ⊕ >, the subgroup generated by 2: <2>={0, 2, 4}
+For Klein 4-group G = {e, a, b, c}, its all generated subgroups:
+| ∗ | e a b c |
+| --- | --- |
+| e a b c | e a b c a e c b b c e a c b a e |
+<e>={e}
+<a>={e, a}
+<b>={e, b}
+<c>={e, c}
+
+=== Slide 43 / 70 ===
+43
+Typical subgroup: Center of a Group
+Definition 10.7 Let G be a group, let
+C={a| a∈G∧∀x∈G(ax=xa)}，
+then , C is a subgroup of G, called the center of G.
+Proof.
+ae=ea, so that e∈C, C is a nonempty subset of G.
+For any a, b∈C, we only need to prove that ab−1 is communicative with every element in G.
+∀x∈G，
+(ab−1)x = ab−1x = ab−1(x−1)−1
+= a(x−1b)−1 = a(bx−1)−1 = a(xb−1)
+= (ax)b−1 = (xa)b−1 = x(ab−1)
+From testing theorem 2, we have C≤G.
+
+=== Slide 44 / 70 ===
+44
+Comments
+For Abelian group G，because every two elements in G are communicative with each other, the center of G is G itself.
+However，for some non-communicative groups G, their center is {e}.
+
+=== Slide 45 / 70 ===
+45
+Typical Group: Intersection of Subgroups
+Let G be a group, H and K are two subgroups of G. Prove
+(1) H∩K is also a subgroup of G.
+(2) H∪K is a subgroup of G if and only if H⊆K or K⊆H.
+Proof.
+(1) Because e∈H∩K, H∩K is nonempty.
+For any a, b∈H∩K，
+Then, a∈H, b∈H, a∈K, b∈K.
+Because both H and K are subgroups of G, there must be ab−1∈H and ab−1∈K，thereby, ab−1∈H∩K.
+So H∩K≤G.
+
+=== Slide 46 / 70 ===
+46
+Typical Group: Intersection of Subgroups
+(2) Sufficiency is clear, so we only prove necessity： If H∪K is a subgroup of G, then H⊆K or K⊆H.
+Proof by contradiction.
+Assume that H⊈K and K⊈H, then there are h and k, such that h∈H∧h∉K, k∈K∧k∉H
+From h−1∈H, we have k=h−1(hk), so that hk ∉H.
+Otherwise, k=h−1(hk)∈H is contradictory with the assumption.
+Likewise, hk ∉K. We have hk ∉H∪K.
+Contradictory with the fact that H∪K is a subgroup.
+
+=== Slide 47 / 70 ===
+47
+Subgroup Lattices
+Definition 10.8 Let G be a group, let
+L(G) = {H | H is subgroup of G}
+Then the poset < L(G), ⊆ > is called subgroup lattice of G.
+E.g., all generated subgroups of Klein 4-group G = {e,a,b,c}：
+<e>={e}, <a>={e,a},
+<b>={e,b}, <c>={e,c}.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 47 页]
+
+=== Slide 48 / 70 ===
+48
+Coset
+Definition 10.9 Let H be a subgroup of G, a∈G.
+Let Ha={ha | h∈H}
+we define Ha as the right coset of subgroup H in G.
+We call a the representative element of Ha.
+Let aH = {ah | h∈H}
+we define aH as the left coset of subgroup H in G.
+We call a the representative element of aH.
+
+=== Slide 49 / 70 ===
+49
+Coset
+Let G＝R×R，R is the set of real numbers，the binary operator + is defined as： <x1, y1> + <x2, y2>＝<x1+x2, y1+y2>
+Clearly，<G, +> is an Abelian group with identity <0, 0>.
+Let H＝{<x, y>|y＝2x},
+For <x0, y0>∈G, the geometric meaning of its right coset H<x0,y0>:
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 49 页]
+
+=== Slide 50 / 70 ===
+50
+Example
+(1) Let G={e, a, b, c} be Klein 4-group, H=<a>={e, a} is a subgroup of G.
+All right cosets of H:
+He={e, a}, Ha={a, e},
+Hb={b, c}, Hc={c, b}
+It has only two distinct right cosets:
+He=Ha={a, e}=H
+Hb=Hc={c, b}
+| ∗ | e a b c |
+| --- | --- |
+| e a b c | e a b c a e c b b c e a c b a e |
+
+=== Slide 51 / 70 ===
+51
+Example
+| ⊕ | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 1 | 2 | 3 |
+| 1 | 1 | 2 | 3 | 0 |
+| 2 | 2 | 3 | 0 | 1 |
+| 3 | 3 | 0 | 1 | 2 |
+(2) Given G=<Z4, ⊕>, and subgroup H={0, 2} then all right cosets of H are:
+H0={0, 2}
+H1={1, 3}
+H2={0, 2}
+H3={1, 3}
+Only two distinct right cosets:
+H0= H2={0, 2}=H
+H1= H3={1, 3}
+
+=== Slide 52 / 70 ===
+52
+Example
+(3) Let A={1, 2, 3}, and f1, f2, …, f6 be bijective functions on A, where：
+f1={<1,1>,<2,2>,<3,3>}， f2={<1,2>,<2,1>,<3,3>}
+f3={<1,3>,<2,2>,<3,1>}， f4={<1,1>,<2,3>,<3,2>}
+f5={<1,2>,<2,3>,<3,1>}， f6={<1,3>,<2,1>,<3,2>}
+Let G = {f1, f2, … , f6}, then G and the composite operation of functions on G form a group. For the subgroup H={f1, f2} of G, list all right cosets of H.
+
+=== Slide 53 / 70 ===
+1
+2
+3
+f1={<1,1>,<2,2>,<3,3>}
+f2={<1,2>,<2,1>,<3,3>}
+f3={<1,3>,<2,2>,<3,1>}
+f4={<1,1>,<2,3>,<3,2>}
+f5={<1,2>,<2,3>,<3,1>}
+f6={<1,3>,<2,1>,<3,2>}
+240º
+120º
+2
+1
+3
+3
+2
+1
+1
+3
+2
+2
+3
+1
+3
+1
+2
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 53 页]
+
+=== Slide 54 / 70 ===
+54
+Example (cont.)
+| ◦ | f1 | f2 | f3 | f4 | f5 | f6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| f1 | f1 | f2 | f3 | f4 | f5 | f6 |
+| f2 | f2 | f1 | f5 | f6 | f3 | f4 |
+| f3 | f3 | f6 | f1 | f5 | f4 | f2 |
+| f4 | f4 | f5 | f6 | f1 | f2 | f3 |
+| f5 | f5 | f4 | f2 | f3 | f6 | f1 |
+| f6 | f6 | f3 | f4 | f2 | f1 | f5 |
+H={f1, f2} is a subgroup of G :
+Hf1={f1°f1, f2°f1}=H ,
+Hf2={f1°f2, f2°f2}=H
+Hf3={f1°f3, f2°f3}={f3, f5}
+Hf4={f1°f4, f2°f4}={f4, f6}
+Hf5={f1°f5, f2°f5}={f5, f3}
+Hf6={f1°f6, f2°f6}={f6, f4}
+Conclusions:
+Hf1=Hf2={f1, f2}=H
+Hf3=Hf5={f3, f5}
+Hf4=Hf6 ={f4, f6}
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 54 页]
+
+=== Slide 55 / 70 ===
+55
+Basic Properties of Cosets
+Theorem 10.8 Let H be a subgroup of group G, then
+(1) He = H
+(2) ∀a∈G, a∈Ha
+Proof. (1) He = { he | h∈H } = { h | h∈H } = H
+(2) ∀a∈G，a = ea and ea∈Ha,
+So that a∈Ha.
+
+=== Slide 56 / 70 ===
+56
+Basic Properties of Cosets
+Theorem 10.9 Let H be a subgroup of group G, then ∀a, b∈G, a∈Hb ⇔ ab−1∈H ⇔ Ha=Hb
+Proof. Firstly, we prove a∈Hb ⇔ ab−1∈H
+a∈Hb ⇔ ∃h(h∈H∧a=hb)
+⇔ ∃h(h∈H∧ab−1=h) ⇔ ab−1∈H
+
+=== Slide 57 / 70 ===
+57
+Proof (Cont.)
+Then prove a∈Hb ⇔ Ha=Hb.
+Sufficiency. If Ha=Hb, since a∈Ha, we have a∈Hb.
+Necessity.
+Since a∈Hb, ∃h∈H, such that a =hb. So, b =h−1a
+∀h1a∈Ha, h1a = h1(hb) = (h1h)b∈Hb
+Then, Ha ⊆ Hb.
+Conversely, ∀h1b∈Hb, h1b = h1(h−1a) = (h1h−1)a∈Ha
+Then, Hb ⊆ Ha.
+Therefore, Ha=Hb.
+
+=== Slide 58 / 70 ===
+58
+Basic Properties of Cosets
+Theorem 10.10 Let H be a subgroup of group G, define binary relation R on G:
+∀a, b∈G, <a, b>∈R ⇔ ab−1∈H
+Then, R is an equivalence relation on G, and [a]R = Ha.
+Proof. Firstly prove R is an equivalence relation on G.
+Reflexivity. ∀a∈G, aa−1 = e∈H ⇔ <a, a>∈R
+Symmetry. ∀a, b∈G,
+<a, b>∈R⇒ab−1∈H⇒(ab−1)−1∈H
+⇒ba−1∈H⇒<b, a>∈R
+
+=== Slide 59 / 70 ===
+59
+Proof (Cont.)
+Transivity. ∀a, b, c∈G, <a, b>∈R∧<b, c>∈R ⇒ ab−1∈H∧bc−1∈H
+⇒ ac−1∈H ⇒ <a, c>∈R
+Continue to prove: ∀a∈G，[a]R = Ha.
+∀b∈G，
+b∈[a]R
+⇔ <a, b>∈R
+⇔ ab−1∈H
+Ha=Hb (Theorem 10.9 )
+⇔ b∈Ha
+
+=== Slide 60 / 70 ===
+60
+Corollary
+Corollary Let H be a subgroup of group G, then
+(1) ∀a, b∈G，Ha = Hb or Ha∩Hb = ∅
+(2) ∪{Ha | a∈G} = G
+Proof. According to the properties of equivalence classes.
+Important conclusion: Given a subgroup H of group G, the set composed of all right cosets of H, {Ha|a∈G}, exactly forms a partition of G.
+
+=== Slide 61 / 70 ===
+61
+Corollary
+Theorem 10.11 Let H be a subgroup of group G, then ∀a∈G，H ≈ Ha
+
+=== Slide 62 / 70 ===
+62
+Left Coset and Its Properties
+Left coset has the following properties:
+(1) eH = H
+(2) ∀a∈G，a∈aH
+(3) ∀a, b∈G，a∈bH ⇔ b−1a∈H ⇔ aH=bH
+(4) If we define a binary relation R on G, ∀a, b∈G，<a, b>∈R ⇔ b−1a∈H
+then, R is an equivalence relation on G, and [a]R = aH.
+(5) ∀a∈G，H ≈ aH
+Normal subgroup： ∀a∈G , Ha=aH, then H is called normal subgroup, or invariant subgroup.
+
+=== Slide 63 / 70 ===
+63
+Lagrange Theorem
+Theorem 10.12 (Lagrange) Let G be a finite group, H is a subgroup of G, then
+|G| = |H|·[G:H]
+where [G:H] is the number of distinct right (or left) cosets of H in G, called the index of H in G.
+Lagrange (French)
+1735~1813
+Mathematician, Physicist
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch10_1-2_en.pptx 第 63 页]
+
+=== Slide 64 / 70 ===
+64
+Proof
+Let [G:H] = r, a1,a2,…,ar are the representative elements of r right cosets of H, respectively,
+G = Ha1∪Ha2∪…∪Har
+Because Hai∩Haj = ∅
+|G| = |Ha1| + |Ha2| + … + |Har|
+And |Hai| = |H|，i = 1,2,…,r, so that
+|G| = |H|·r = |H|·[G:H]
+
+=== Slide 65 / 70 ===
+65
+Corollary 1 of Lagrange Theorem
+Corollary 1 Let G be an n-order group, then, ∀a∈G, |a| is a factor of n, and an = e.
+Proof. ∀a∈G，<a> is a subgroup of G, the order of <a> is a factor of n. (Lagrange Theorem)
+<a> is the subgroup generated by a.
+If |a| = r, then <a> = {a0=e,a1,a2,…,ar−1}
+That is, the order of <a> is equal to |a|, so that |a| is a factor of n. Then, an = e.
+
+=== Slide 66 / 70 ===
+66
+Corollary 2 of Lagrange Theorem
+Corollary 2 For the group G whose order is a prime number, there must be a∈G, such that G = <a>.
+Proof. Let |G| = p，p is prime. From p≥2, we know there must be non-identity elements in G.
+∀a∈G，a ≠ e，then <a> is a subgroup of G.
+According to Lagrange Theorem,
+the order of <a> is a factor of p, that is, the order of <a> is p or 1.
+Clearly, the order of <a> is not 1, so that G = <a>.
+
+=== Slide 67 / 70 ===
+67
+Application of Lagrange Theorem
+Proposition: If group G only has 1- and 2- order elements, then G is an Abelian group.
+Proof. Let a is any element of G, we have a−1 = a.
+∀ x, y∈G,
+xy = (xy)−1 = y−1x−1 = yx，
+So that G is an Abelian group.
+
+=== Slide 68 / 70 ===
+68
+Application of Lagrange Theorem
+Prove that 6-order group must have 3-order element.
+Proof. Let G be 6-order group, then the elements in G can only be 1-, 2-, 3- or 6-order.
+If G has a 6-order element, a, then a2 is 3-order.
+If G has no 6-order element, we prove that G must have 3-order element.
+If not, G has only 1- and 2-order elements,
+i.e., ∀a∈G, a2=e. From the proposition above, G is an Abelian group.
+Taking two 2-order elements in G, a and b, a ≠ b，
+let H = {e, a, b, ab}, clearly, H is a subgroup of G,
+but |H| = 4, |G| = 6, contradictory with Lagrange Theorem.
+
+=== Slide 69 / 70 ===
+69
+Application of Lagrange Theorem
+Prove that any group with the order less than 6 is an Abelian group.
+Proof. 1-order group is trivial, and clearly Abelian group.
+2, 3 and 5 are prime, according to Corollary 2, each of their corresponding groups is generated by a single element, and therefore is Abelian group.
+
+=== Slide 70 / 70 ===
+70
+Application of Lagrange Theorem
+Prove that any group with the order less than 6 is an Abelian group.
+Proof (continue). Let G be 4-order.
+If G has 4-order element, a, then G=<a>，
+So, G is an Abelian group.
+If G has no 4-order element, according to Largrange Theorem, G has only 1- and 2-order elements,
+From the above proposition, G is also Abelian group.

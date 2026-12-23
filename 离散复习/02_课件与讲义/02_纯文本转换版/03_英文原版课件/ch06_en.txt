@@ -1,0 +1,362 @@
+=== Slide 1 / 32 ===
+Jianwu Li 李建武
+ljw@bit.edu.cn
+School of Computer Science & Technology, BIT
+Part II Set Theory
+
+=== Slide 2 / 32 ===
+6.1 Basic Concepts of Sets
+1. Definition of sets
+There is no formal definition for a set.
+Intuitive definition: A set is a collection of distinct objects, called elements of the set.
+Important sets of numbers:
+N: natural numbers
+Z: integers
+Q: rational numbers
+R: real numbers
+C: complex numbers
+
+=== Slide 3 / 32 ===
+3
+6.1 Basic Concepts of Sets
+2. How to describe a set
+Roster method: List all the elements of a set
+Set builder notation: Characterize all the elements by stating their properties
+Examples:
+Roster method: Natural numbers N={0,1,2,3,…}
+Set builder: S={ x | x is a real number, x2−1=0}
+
+=== Slide 4 / 32 ===
+1. Properties of elements in a set
+Unordered: The order of the elements doesn’t matter
+Distinct: Each element in a set is unique
+Certain: For any element and set, it is certain whether the element belongs to the set
+Arbitrary: The element in a set can also be a set
+Elements and Sets
+
+=== Slide 5 / 32 ===
+5
+2. Relationship between an element and a set
+Membership: ∈ or ∉
+3. Tree structure of a set
+d ∈A , a ∉A
+Elements and Sets
+[OCR补充]
+A
+{a, b)  d
+b  a  [b]
+b
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 5 页]
+
+=== Slide 6 / 32 ===
+Relationship between two sets: ⊆, =, ⊈, ≠, ⊂, ⊄
+Definition 6.1 A ⊆ B ⇔ ∀x ( x∈A → x∈B )
+Definition 6.2 A = B ⇔ A ⊆ B ∧ B ⊆ A
+Definition 6.3 A ⊂ B ⇔ A ⊆ B ∧ A ≠ B
+A ⊈ B ⇔ ∃x ( x∈A ∧ x∉B )
+Thinking: The definition of ≠ and ⊄
+Be aware that ∈ and ⊆ are at different level
+Sets and Sets
+
+=== Slide 7 / 32 ===
+7
+Sets
+Example:
+[OCR补充]
+(a,b) C (a,b,c)
+[OCR补充]
+(a,b,c}  {a,b,c)
+[OCR补充]
+(a,b)  {a,b,c)
+[OCR补充]
+(a,b,c) E {a,b,c)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 7 页]
+
+=== Slide 8 / 32 ===
+1. Definition 6.4 Empty set ∅: The set with no element
+Example: { x | x∈R ∧ x2+1=0 }
+Theorem 6.1 Empty set is a subset of any set
+Proof: For all set A,
+∅⊆A ⇔ ∀x (x∈∅→x∈A) ⇔T (tautology)
+Corollary ∅ is unique
+Empty Set, Universal Set, Power Set
+
+=== Slide 9 / 32 ===
+9
+Definition 6.6 Universal set E: The set containing all objects under consideration
+The universal set varies depending on specific occasions
+Definition 6.5 Power set: P(A)={ x | x ⊆ A }
+Example: P(∅)={∅}, P({∅})={∅,{∅}}
+Cardinality: if |A|=n, |P(A)|=2n.
+Empty Set, Universal Set, Power Set
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 9 页]
+
+=== Slide 10 / 32 ===
+Basic set operations
+Definition 6.7 Union A∪B = {x | x∈A ∨ x∈B}
+Intersection A∩B = {x | x∈A ∧ x∈B}
+Difference A−B = {x | x∈A ∧ x∉B}
+Definition 6.8 Symmetric difference
+A⊕B = (A−B)∪(B−A)
+Definition 6.9 Complement ∼A = E−A
+6.2 Operations of Sets
+
+=== Slide 11 / 32 ===
+Representation of set operations
+A
+B
+A
+B
+A
+B
+A
+B
+A
+E
+A∪B
+A∩B
+A–B
+A⊕B
+~A
+Venn Diagrams
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 11 页]
+
+=== Slide 12 / 32 ===
+Union and intersection can be applied to finite number of sets
+A1 ∪ A2 ∪ … ∪ An = { x | x∈A1∨ x∈A2 ∨ …∨ x∈An}
+A1 ∩ A2 ∩ … ∩ An = { x | x∈A1 ∧ x∈A2 ∧ … ∧ x∈An}
+A ⊆ B ⇔ A−B = ∅
+A∩B = ∅ ⇔ A−B = A
+Some notes
+
+=== Slide 13 / 32 ===
+1. Generalized union & generalized intersection
+Definition 6.10
+Generalized union ∪A = { x | ∃z ( z∈A ∧ x∈z )}
+Generalized intersection ∩ A= { x | ∀z ( z∈A → x∈z )}
+Example:
+∪{{1}, {1,2}, {1,2,3}}={1,2,3}
+∩{{1}, {1,2}, {1,2,3}}={1}
+∪{{a}}={a}， ∩{{a}}={a}
+∪{a}=a， ∩{a}=a
+Generalized Operations
+
+=== Slide 14 / 32 ===
+2. Properties of generalized operations
+(1) ∪∅=∅, ∩∅ is meaningless
+(2) For a singleton {x}, ∪{x}=∩{x}=x
+(3) Reduce one level of the set (one level of brackets)
+(4) Generalized operations can be converted to basic operations in most cases
+∪{A1, A2, … , An}=A1∪A2∪…∪An
+∩{A1, A2, … , An}=A1∩A2∩…∩An
+Some notes about generalized operations
+
+=== Slide 15 / 32 ===
+15
+3. Why generalized operations?
+A representation for union & intersection of infinite number of sets
+e.g.
+∪{{x} | x∈R}=R
+R for the set of all real numbers.
+Some notes about generalized operations
+
+=== Slide 16 / 32 ===
+Unary: generalized union & intersection, power set, complement. associativity from right to left
+Binary: basic operations ∪, ∩, −, ⊕. associativity decided by parentheses
+Mixed: Unary operations are prior to binary operations
+Example A={{a},{a,b}}, calculate ∩∪A∪(∪∪A−∪∩A)
+Solution: ∩∪A∪(∪∪A−∪∩A)
+= ∩{a,b}∪(∪{a,b}−∪{a})
+= (a∩b)∪((a∪b)−a)
+= (a∩b)∪(b−a) = b
+Precedence of Operations
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 16 页]
+
+=== Slide 17 / 32 ===
+1. Venn diagram
+2. Inclusion-exclusion principle
+Theorem 6.2 There are n properties in set S, subset Ai consists of elements with property i, the number of elements without any property is
+Cardinality of Finite Sets
+[OCR补充]
+HS
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 17 页]
+
+=== Slide 18 / 32 ===
+18
+Euler’s Totient Function φ(n)
+φ(n) is the number of integers coprime with n between 1 and n.
+e.g. φ(3)=2, φ(6)=2. Let the prime factorization of n be
+Let Ai be the set of pi’s multiples between 1 and n, i, j =1,…,k
+|Ai|=n/pi , |Ai ∩Aj|=n/(pi pj ), ……
+φ(n) = |A1c∩A2c∩…∩Akc|
+[OCR补充]
+3  2
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 18 页]
+
+=== Slide 19 / 32 ===
+19
+Corollary The number of elements with at least one property in S is
+Cardinality of Finite Sets
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 19 页]
+
+=== Slide 20 / 32 ===
+Example 2 How many numbers are there between 1 and 1000 (including 1 and 1000), that is not divisible by 5, 6 or 8?
+Solution 1: Venn diagram
+Define sets as follows:
+S={ x | x∈Z ∧ 1≤x≤1000}
+A={ x | x∈S ∧ x is divisible by 5}
+B={ x | x∈S ∧ x is divisible by 6}
+C={ x | x∈S ∧ x is divisible by 8}
+Put corresponding numbers in the Venn diagram, then
+N=1000－(200+100+33+67)
+=600
+Examples
+[OCR补充]
+A  B
+25  150  100
+8
+17  33
+67
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 20 页]
+
+=== Slide 21 / 32 ===
+实例
+Solution 2 (inclusion-exclusion principle)
+|S| = 1000， |A|=⎣1000/5⎦=200
+|B|=⎣1000/6⎦=166, |C|=⎣1000/8⎦=125
+|A∩B| = ⎣1000/lcm(5,6)⎦ = ⎣1000/30⎦ = 33
+|A∩C| = ⎣1000/lcm(5,8)⎦ = ⎣1000/40⎦ = 25
+|B∩C| = ⎣1000/lcm(6,8)⎦ = ⎣1000/24⎦ = 41
+|A∩B∩C| = ⎣1000/lcm(5,6,8)⎦ = ⎣1000/120⎦ = 8
+= 1000−(200+166+125)+(33+25+41)−8 = 600
+Examples
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 21 页]
+
+=== Slide 22 / 32 ===
+Laws of set
+1. Laws with only one operation involved:
+commutative law, associative law, idempotent law
+|  | ∪ | ∩ | ⊕ |
+| --- | --- | --- | --- |
+| commutative | A∪B=B∪A | A∩B=B∩A | A⊕B=B⊕A |
+| associative | (A∪B)∪C =A∪(B∪C) | (A∩B)∩C= A∩(B∩C) | (A⊕B)⊕C =A⊕(B⊕C) |
+| idempotent | A∪A=A | A∩A=A |  |
+6.3 Set Identities
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 22 页]
+
+=== Slide 23 / 32 ===
+2. Laws with two different operations involved:
+distributive law, absorption law
+|  | ∪ & ∩ | ∩ & ⊕ |
+| --- | --- | --- |
+| distributive | A∪(B∩C)=(A∪B)∩(A∪C)  A∩(B∪C)=(A∩B)∪(A∩C) | A∩(B⊕C)= (A∩B)⊕(A∩C) |
+| absorption | A∪(A∩B)=A  A∩(A∪B)=A |  |
+Laws of Set
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 23 页]
+
+=== Slide 24 / 32 ===
+集合算律
+3. Laws with complement involved:
+De Morgan’s law, involution law
+|  | − | ∼ |
+| --- | --- | --- |
+| De Morgan | A−(B∪C)=(A−B)∩(A−C)  A−(B∩C)=(A−B)∪(A−C) | ∼(B∪C)=∼B∩∼C  ∼(B∩C)=∼B∪∼C |
+| involution |  | ∼∼A=A |
+Laws of Set
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 24 页]
+
+=== Slide 25 / 32 ===
+4. Laws with universal set and empty set involved:
+complement law, domination law, identity law, negation law
+|  | ∅ | E |
+| --- | --- | --- |
+| complement | A∩∼A=∅ | A∪∼A=E |
+| domination | A∩∅=∅ | A∪E=E |
+| identity | A∪∅=A | A∩E=A |
+| negation | ∼∅=E | ∼E=∅ |
+Laws of Set
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 25 页]
+
+=== Slide 26 / 32 ===
+Proof methods:
+propositional calculus, equation substitution
+How to prove by propositional calculus properly (X and Y stand for set formula)
+(1) Prove that X⊆Y
+For any x, x∈X ⇒ … ⇒ x∈Y
+(2) Prove that X=Y
+Method 1 Prove that X⊆Y & Y⊆X respectively
+Method 2 For any x, x∈X ⇔ … ⇔ x∈Y
+In method 2, every step must be necessary and sufficient
+Proof for Sets
+
+=== Slide 27 / 32 ===
+Method 1: propositional calculus
+Example 3 Prove that A∪(A∩B) = A (absorption law)
+Proof:
+For any x,
+x∈A∪(A∩B) ⇔ x∈A∨x∈A∩B
+⇔ x∈A∨(x∈A∧x∈B) ⇔ x∈A
+Thus, A∪(A∩B) = A.
+Proof for Sets: Propositional Calculus
+
+=== Slide 28 / 32 ===
+28
+Method 1: propositional calculus
+Example 4 Prove that A−B = A∩∼B
+Proof:
+For any x,
+x∈ A−B ⇔ x∈A∧x∉B
+⇔ x∈A∧x∈∼B ⇔ x∈A∩∼B
+Thus, A−B = A∩∼B
+Proof for Sets: Propositional Calculus
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 28 页]
+
+=== Slide 29 / 32 ===
+Method 2: equation substitution
+Example 5 Given commutative law, distributive law, identity law, domination law, prove absorption law.
+Proof: A∪(A∩B)
+= (A∩E)∪(A∩B) (identity law)
+= A∩(E∪B) (distributive law)
+= A∩(B∪E) (commutative law)
+= A∩E (domination law)
+= A (identity law)
+Proof for Sets: Equation Substitution
+
+=== Slide 30 / 32 ===
+Example 6 Prove A⊆B ⇔ A∪B=B ⇔ A∩B=A ⇔ A−B=∅
+① ② ③ ④
+Proof steps:
+Find the propositions in the problem: There are propositions ①, ②, ③, ④
+Find the relationships among the propositions (some are conditions, some are conclusions to prove): Each proposition in this problem is a condition and a conclusion to prove
+Determine the order of proof: ①⇒②, ②⇒③, ③⇒④, ④⇒①
+Prove the problem in this order (prove the equivalence/inclusion between sets)
+Proofs with Equivalence Condition
+
+=== Slide 31 / 32 ===
+Proofs with Equivalence Condition
+Proof:
+①⇒②
+Apparently B⊆A∪B, we prove that A∪B⊆B.
+For any x,
+x∈A∪B ⇔ x∈A∨x∈B ⇒ x∈B∨x∈B ⇔ x∈B
+Thus A∪B⊆B. Summarizing, ② proved.
+②⇒③
+A=A∩(A∪B) ⇒ A=A∩B (from ② we know that A∪B=B, substitute A∪B with B)
+Prove that A⊆B ⇔ A∪B=B ⇔ A∩B=A ⇔ A−B=∅
+① ② ③ ④
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 31 页]
+
+=== Slide 32 / 32 ===
+③⇒④
+Assume that A−B≠∅, i.e. ∃x∈A−B, x∈A and x∉B. While
+x∉B ⇒ x∉A∩B
+In contradiction with A∩B=A.
+证明
+Proofs with Equivalence Condition
+④⇒①
+Assume that A⊆B is not true, then
+∃x(x∈A∧x∉B) ⇒ x∈A−B ⇒ A−B≠∅
+In contradiction with ④.
+Prove that A⊆B ⇔ A∪B=B ⇔ A∩B=A ⇔ A−B=∅
+① ② ③ ④
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch06_en.ppt 第 32 页]

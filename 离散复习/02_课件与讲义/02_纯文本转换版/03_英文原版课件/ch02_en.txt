@@ -1,0 +1,813 @@
+=== Slide 1 / 69 ===
+Chapter 2 Propositional Logic Equational Reasoning
+
+=== Slide 2 / 69 ===
+2
+Main Content
+Logical equivalence and Common logical equivalences
+Equational calculation and Substitution rule
+Disjunctive Normal Form, Conjunctive Normal Form, Principal Disjunctive Normal Form and Principal Conjunctive Normal Form
+Complete set of logical connectives
+Satisfiability problem and Resolution method
+
+=== Slide 3 / 69 ===
+3
+2.1 Logical equivalence
+Definition 2.1 if equivalence A↔B is tautology，A and B are said to be logically equivalent，written as A⇔B，and the A⇔B is called logical equivalence.
+Notes：
+In definition，A, B, ⇔ are meta symbols.
+⇔ is not a new connective.
+The dummy variable may appear in A or B. e.g. In (p→q) ⇔ ((¬p∨q)∨(¬r∧r)) , r is the dummy variable.
+A truth table can be used to check whether two formulas are equivalent.
+
+=== Slide 4 / 69 ===
+4
+Logical equivalence examples
+e.g. 1 Judge whether the following formulas are equivalent: (1) p→(q→r) and (p∧q) →r
+1
+1
+1
+1
+1
+1
+0
+1
+1
+1
+1
+1
+1
+1
+0
+1
+1
+1
+0
+1
+1
+1
+0
+1
+0 0 0
+0 0 1
+0 1 0
+0 1 1
+1 0 0
+1 0 1
+1 1 0
+1 1 1
+(p∧q)→r
+p→(q→r)
+q→r
+p q r
+p∧q
+0
+0
+0
+0
+0
+0
+1
+1
+Conclusion : p→(q→r) ⇔ (p∧q) →r
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 4 页]
+
+=== Slide 5 / 69 ===
+5
+Logical equivalence examples
+(2) p→(q→r) and (p→q) →r
+0
+1
+0
+1
+1
+1
+0
+1
+1
+1
+1
+1
+1
+1
+0
+1
+1
+1
+0
+1
+1
+1
+0
+1
+0 0 0
+0 0 1
+0 1 0
+0 1 1
+1 0 0
+1 0 1
+1 1 0
+1 1 1
+(p→q)→r
+p→(q→r)
+q→r
+p q r
+p→q
+1
+1
+1
+1
+0
+0
+1
+1
+Conclusion: p→(q→r) and (p→q) →r are not logically equivalent
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 5 页]
+
+=== Slide 6 / 69 ===
+6
+Common logical equivalences
+双重否定律 Double negation law ¬¬A⇔A
+幂等律 Idempotent laws A∨A⇔A, A∧A⇔A
+交换律 Commutative laws A∨B⇔B∨A, A∧B⇔B∧A
+结合律 Associative laws (A∨B)∨C⇔A∨(B∨C) (A∧B)∧C⇔A∧(B∧C)
+分配律 Distributive laws A∨(B∧C)⇔(A∨B)∧(A∨C) A∧(B∨C)⇔(A∧B)∨(A∧C)
+德摩根律 De Morgan’s laws ¬(A∨B)⇔¬A∧¬B ¬(A∧B)⇔¬A∨¬B
+吸收律 Absorption laws A∨(A∧B)⇔A, A∧(A∨B)⇔A
+
+=== Slide 7 / 69 ===
+7
+Common logical equivalences
+零律 Domination laws A∨1⇔1, A∧0⇔0
+同一律 Identity laws A∨0⇔A, A∧1⇔A
+排中律 Excluded middle laws A∨¬A⇔1
+矛盾律 Contradiction laws A∧¬A⇔0
+蕴含等值式 Equivalence of implication and OR
+A→B⇔¬A∨B
+假言易位 Contraposition A→B⇔¬B→¬A
+等价等值式 Expansion of if and only if
+A↔B⇔(A→B)∧(B→A)
+等价否定等值式 Inverse of if and only if
+A↔B⇔¬A↔¬B
+归谬论 reductio ad absurdum (A→B)∧(A→¬B) ⇔¬A
+[演讲者备注]
+特别提示：必须牢记这16组等值式，这是继续学习的基础
+
+=== Slide 8 / 69 ===
+8
+Notes
+Above logical equivalences are using meta symbols，while A，B，C can represent any formula. Such equivalences are called equivalence patterns.
+Every equivalence pattern gives an infinite number of concrete logical equivalences of the same type.
+E.g. if A＝p, B=q, then p→q ⇔ ¬p∨q
+if A=p∨q∨r, B=p∧q，then
+(p∨q∨r)→(p∧q) ⇔ ¬(p∨q∨r) ∨ (p∧q)
+
+=== Slide 9 / 69 ===
+9
+Equational calculation and Substitution rule
+1. Equational calculation
+The process of deducing new equivalents from the known logical equivalents.
+2. Substitution rule
+Assume Φ(A) be the propositional formula with the formula A，Φ(B) be the propositional formula obtained by substituting all A in Φ(A) with the formula B. If B⇔A, then Φ(B)⇔Φ(A).
+3. The basis of the equivalence calculation:
+Common logical equivalences
+Substitution rule
+Properties of the equivalence relation：
+reflexivity, symmetry, transitivity
+
+=== Slide 10 / 69 ===
+10
+Examples of the application of the Equational calculation
+Prove that two formulas are equivalent
+e.g. 2 Prove p→(q→r) ⇔ (p∧q)→r
+Proof：p→(q→r)
+⇔ ¬p∨(q→r) (Equivalence of implication)
+⇔ ¬p∨(¬q∨r) (Equivalence of implication, Substitution rule)
+⇔ (¬p∨¬q)∨r (Associative laws)
+⇔ ¬(p∧q)∨r (De Morgan’s laws, Substitution rule)
+⇔ (p∧q)→r (Equivalence of implication)
+In the future, we will omit the Substitution rule.
+Note: It is not straightforward to prove that two formulas are not equivalent using the equational calculation.
+
+=== Slide 11 / 69 ===
+11
+Prove that two formulas are not equivalent
+e.g. 3 Prove p→(q→r) and (p→q)→r are not equivalent
+Proof：
+Method 1 Truth table. See example 1(2).
+Method 2 Observation. Observe that 000 is a true assignment on the left but a false assignment on the right.
+Method 3 Simplify the formula using the equivalance calculation, and then observe.
+p→(q→r) ⇔¬p∨¬q∨r
+(p→q)→r ⇔¬(¬p∨q)∨r⇔(p∧¬q)∨r
+The same observation as method 2.
+Examples of the application of the Equational calculation
+
+=== Slide 12 / 69 ===
+12
+Judge the type of formula:
+A is contradiction if and only if A ⇔ 0
+A is tautology if and only if A ⇔ 1
+e.g. 4 Judge the type of formula using equational calculation.
+(1) q∧¬(p→q)
+(2) (p→q)↔(¬q→¬p)
+(3) ((p∧q)∨(p∧¬q))∧r
+Examples of the application of the Equational calculation
+
+=== Slide 13 / 69 ===
+13
+Judge the type of formula
+Solution (1) q∧¬(p→q)
+⇔ q∧¬(¬p∨q) （ Equivalence of implication）
+⇔ q∧(p∧¬q) （ De Morgan’s laws）
+⇔ p∧(q∧¬q) （ Commutative laws, Associative laws）
+⇔ p∧0 （ Contradiction laws）
+⇔ 0 （ Domination laws）
+Contradiction 矛盾式
+
+=== Slide 14 / 69 ===
+14
+Judge the type of formula
+(2) (p→q)↔(¬q→¬p)
+⇔ (¬p∨q)↔(q∨¬p) （ Equivalence of implication）
+⇔ (¬p∨q)↔(¬p∨q) （ Commutative laws）
+⇔ 1
+Tautology 重言式
+
+=== Slide 15 / 69 ===
+15
+Judge the type of formula
+(3) ((p∧q)∨(p∧¬q))∧r
+⇔ (p∧(q∨¬q))∧r （Distributive laws）
+⇔ p∧1∧r （Excluded middle laws）
+⇔ p∧r （Identity laws）
+Contingency 可满足式
+
+=== Slide 16 / 69 ===
+16
+2.2 Disjunctive Normal Form and Conjunctive Normal Form
+Definition 2.2
+(1) Literal – a general term for propositional variables and their negations
+(2) Simple disjunctive formula——A disjunctive consisting of a finite number of literals. p, ¬q, p∨¬q, p∨q∨r, …
+(3) Simple conjunctive formula——The conjunctive form of a finite number of literals. p, ¬q, p∧¬q, p∧q∧r, …
+Note： A single literal is both a simple disjunctive and a simple conjunctive formula.
+
+=== Slide 17 / 69 ===
+17
+Properties of the Simple disjunctive (conjunctive) formula
+Theorem 2.1
+(1) A simple disjunctive is a tautology if and only if it contains both a propositional variable and its negation.
+(2) A simple conjunctive is a contradiction if and only if it contains both a propositional variable and its negation.
+
+=== Slide 18 / 69 ===
+18
+Disjunctive normal form (DNF) and Conjunctive normal form (CNF)
+Definition 2.3
+(1) Disjunctive——A disjunctive form consisting of a finite number of simple conjunctive forms. p, ¬p∧q, p∨¬q, (p∧¬q)∨(¬p∧q∧¬r)∨(q∧r)
+(2) Conjunctive——A conjunctive formula consisting of a finite number of simple disjunctions. p, ¬p∧q ,p∨¬q, (p∨q∨¬p)∧(p∨¬q∨¬r)
+(3) Normal Form—— General term for disjunctive normal form and conjunctive normal form.
+Note： Both simple conjunctive and simple disjunctive forms are disjunctive normal forms and conjunctive normal forms.
+
+=== Slide 19 / 69 ===
+19
+Properties of normal form
+Theorem 2.2
+(1) A disjunctive normal form (DNF) is a contradiction if and only if every simple conjunctive of it is a contradiction.
+(2) A conjunctive normal form (CNF) is a tautology if and only if every simple disjunctive of it is a tautology.
+E.g.：
+(p∧¬p) ∨ (¬q∧q∧¬r) ∨ (q∧¬r∧r) contradiction
+(p∨¬p) ∧ (¬q∨q∨¬r) ∧ (q∨¬r∨r) tautology
+
+=== Slide 20 / 69 ===
+20
+Normal Form of propositional formulas
+Theorem 2.3 (Existence theorem of normal form) Every propositional formula has its equivalent disjunctive normal form and conjunctive normal form.
+The disjunctive normal form of A —— All disjunctive normal forms equivalent to A.
+
+=== Slide 21 / 69 ===
+21
+Procedure for solving the normal form of A：
+(1) Eliminate →, ↔ in A.（if existing）
+A→B⇔¬A∨B
+A↔B⇔(¬A∨B)∧(A∨¬B)
+(2) The inward shift or elimination of ¬.
+¬ ¬A⇔ A
+¬(A∨B)⇔¬A∧¬B
+¬(A∧B)⇔¬A∨¬B
+Normal Form of propositional formulas
+
+=== Slide 22 / 69 ===
+22
+(3) Use the distributive law
+A∨(B∧C)⇔(A∨B)∧(A∨C) Solve conjunctive
+A∧(B∨C)⇔ (A∧B)∨(A∧C) Solve disjunctive
+Shortcoming of Normal Form —— not unique
+Normal Form of propositional formulas
+
+=== Slide 23 / 69 ===
+23
+Solve the normal form of the formula
+E.g.5 Solve the disjunctive normal form and conjunctive normal form of the following formula
+(1) (p→¬q)∨¬r
+(2) (p→¬q)→r
+(1) (p→¬q)∨¬r
+⇔ (¬p∨¬q)∨¬r （ eliminate →）
+⇔ ¬p∨¬q∨¬r （associative law ）
+The final result is both a disjunctive normal form (consist of three simple conjunctive expressions) and a conjunctive normal form (consist of one simple disjunctive expression).
+
+=== Slide 24 / 69 ===
+24
+(2) (p→¬q)→r
+⇔ (¬p∨¬q)→r （ eliminate first→）
+⇔ ¬(¬p∨¬q)∨r （ eliminate second→）
+⇔ (p∧q)∨r （ ¬ inward shift——Demergan's law) Disjunctive normal form
+⇔ (p∨r)∧(q∨r) （∨ to ∧ distributive law ）Conjunctive Normal Form
+Solve the normal form of the formula
+
+=== Slide 25 / 69 ===
+25
+Minimum terms and maximum terms
+Definition 2.4 In a simple conjunctive (simple disjunctive) with n propositional variables, such a simple conjunction (simple disjunction) is called a minimum (maximum) term if every propositional variable appears in literal form and only once, and the i-th literal appears in the i-th place from the left (1≤i≤n).
+
+=== Slide 26 / 69 ===
+26
+Examples
+Minimum term and maximum term formed by two propositional variables p and q
+| Minimum |  |  | Maximum |  |  |
+| --- | --- | --- | --- | --- | --- |
+| formula | code | name | formula | code | name |
+| ¬p∧¬q ¬p∧q p∧¬q p∧q | 0 0 0 1 1 0 1 1 | m0 m1 m2 m3 | p∨q p∨¬q ¬p∨q ¬p∨¬q | 0 0 0 1 1 0 1 1 | M0 M1 M2 M3 |
+minimal terms code (in binary): Propositional variable—1， its negation—0
+maximal terms code (in binary): Propositional variable—0， its negation—1
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 26 页]
+
+=== Slide 27 / 69 ===
+27
+Properties of minimum terms
+Each minimum term has a truth value of 1 when its truth assignment is the same as the code, and 0 in the remaining 2n-1 assignments.
+The conjunctive of any two different minimum terms is always false.
+The disjunctive form of all minimum terms is always true.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 27 页]
+
+=== Slide 28 / 69 ===
+28
+Properties of maximum terms
+Each maximum term has a truth value of 0 when its truth assignment is the same as the code, and 1 in the remaining 2n-1 assignments.
+The disjunctive of any two different maximum terms is always true.
+The conjunctive form of all maximum terms is always false.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 28 页]
+
+=== Slide 29 / 69 ===
+29
+Examples
+Minimum term and maximum term formed by p and q
+| Minimum |  |  | Maximum |  |  |
+| --- | --- | --- | --- | --- | --- |
+| formula | name | True value assignment | formula | name | False value assignment |
+| ¬p∧¬q ¬p∧q p∧¬q p∧q | m0 m1 m2 m3 | 0 0 0 1 1 0 1 1 | p∨q p∨¬q ¬p∨q ¬p∨¬q | M0 M1 M2 M3 | 0 0 0 1 1 0 1 1 |
+The minimum term is true only when the assignment is the same as its code, and is false under other assignments.
+The maximum term is false only when the assignment is the same as its code, and true under other assignments.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 29 页]
+
+=== Slide 30 / 69 ===
+30
+Examples
+Minimum term and maximum term formed by p and q
+| Minimum |  |  | Maximum |  |  |
+| --- | --- | --- | --- | --- | --- |
+| formula | name | True value assignment | formula | name | False value assignment |
+| ¬p∧¬q ¬p∧q p∧¬q p∧q | m0 m1 m2 m3 | 0 0 0 1 1 0 1 1 | p∨q p∨¬q ¬p∨q ¬p∨¬q | M0 M1 M2 M3 | 0 0 0 1 1 0 1 1 |
+Theorem 2.4（relation of miand Mi）
+¬mi ⇔ Mi，¬Mi ⇔ mi
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 30 页]
+
+=== Slide 31 / 69 ===
+31
+Examples
+| Minimum |  |  | Maximum |  |  |
+| --- | --- | --- | --- | --- | --- |
+| formula | 编码 | name | formula | 编码 | name |
+| ¬p ∧¬q ∧¬r ¬p ∧¬q ∧ r ¬p ∧q ∧ ¬r ¬p ∧q ∧ r p ∧¬q ∧¬r p ∧¬q ∧ r p ∧q ∧ ¬r p ∧q ∧ r | 0 0 0 0 0 1 0 1 0 0 1 1 1 0 0 1 0 1 1 1 0 1 1 1 | m0 m1 m2 m3 m4 m5 m6 m7 | p ∨ q ∨ r p ∨ q ∨ ¬r p ∨ ¬q ∨ r p ∨ ¬q ∨¬r ¬p ∨ q ∨ r ¬p ∨ q ∨ ¬r ¬p ∨ ¬q ∨ r ¬p ∨ ¬q ∨¬r | 0 0 0 0 0 1 0 1 0 0 1 1 1 0 0 1 0 1 1 1 0 1 1 1 | M0 M1 M2 M3 M4 M5 M6 M7 |
+True
+Assign
+False
+Assign
+
+=== Slide 32 / 69 ===
+32
+A few notes
+n propositional variable terms have 2n minimum and 2n maximum terms.
+2n minimum terms (maximum terms) are not logical equal to each other.
+Denote the i -th minimum term by mi, where i is the decimal representation of the true assignment of the minimum term. Denote the i -th maximum term by Mi, where i is the decimal representation of the false assignment of the maximum term. mi (Mi) is called the name of the minimum term (maximum term).
+Each minimum item is true (false) when its assignment is the same as the encoding, and is false (true) in the remaining 2n-1 assignment cases.
+[演讲者备注]
+板书极小项和极大项
+
+=== Slide 33 / 69 ===
+33
+Principal disjunctive normal form and principal conjunctive normal form
+Definition2.5
+Principal disjunctive normal form (PDNF)——Disjunctive normal form formed by minimum terms
+Principal conjunctive normal form (PCNF)——Conjunctive normal form formed by maximum terms
+Principal disjunctive (conjunctive) normal form of A——Principal disjunctive normal form logical equivalent to A
+E.g. n=3, Propositional variables are p, q, r ，
+(¬p∧¬q∧r)∨(¬p∧q∧r) ⇔ m1∨m3 —PDNF
+(p∨q∨¬r)∧(¬p∨¬q∨¬r) ⇔ M1∨M7 —PCNF
+
+=== Slide 34 / 69 ===
+34
+Theorem2.5 (The unique existence theorem of the principal normal form) every propositional formula has its equivalent principal disjunctive normal form and principal conjunctive normal form and is unique.
+The solution of the principal normal form：
+Truth table
+Equivalence calculation
+The disjunction of the minimum term corresponding to the assignment causing truth value 1 is the principal disjunctive normal form of this formula.
+The conjunction of the maximum terms corresponding to the assignment causing truth value 0 is the principal conjunctive normal form of this formula.
+Principal disjunctive normal form and principal conjunctive normal form
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 34 页]
+
+=== Slide 35 / 69 ===
+35
+A=(p→q) ↔(p→r)
+| p q r | p→q | p→r | (p→q) ↔(p→r) |
+| --- | --- | --- | --- |
+| 0 0 0 0 0 1 0 1 0 0 1 1 1 0 0 1 0 1 1 1 0 1 1 1 | 1 1 1 1 0 0 1 1 | 1 1 1 1 0 1 0 1 | 1 1 1 1 1 0 0 1 |
+True assignments: 000, 001, 010, 011, 100, 111；
+False assignments: 101, 110
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 35 页]
+
+=== Slide 36 / 69 ===
+36
+A=(p→q) ↔(p→r)
+True assignments : 000, 001, 010, 011, 100, 111
+False assignments: 101, 110
+Principal disjunctive normal form ：
+A⇔ m0 ∨ m1 ∨ m2 ∨ m3 ∨ m4 ∨ m7
+⇔(¬p∧¬q∧¬r) ∨ (¬p∧¬q∧r) ∨ (¬p∧q∧¬r) ∨
+(¬p∧q∧r) ∨ (p∧¬q∧¬r) ∨ (p∧q∧r)
+Principal conjunctive normal form ：
+A⇔M5 ∧ M6
+⇔(¬p∨q∨¬r) ∧ (¬p∨¬q∨r)
+
+=== Slide 37 / 69 ===
+37
+Steps to solve the principal disjunctive normal form of a formula
+Assume A contain propositional variables p1,p2,…,pn
+(1) Solve the A′=B1∨ B2∨ … ∨ Bs , the disjunctive normal form of A, where Bj is a simple conjunctive expression, j=1,2, … ,s.
+(2) If a Bj contains neither pi nor ¬pi, then expand Bj to Bj ⇔ Bj∧(pi∨¬pi) ⇔ (Bj∧pi)∨(Bj∧¬pi).
+Repeat the process until all simple conjunctures are minimum terms of length n.
+(3) Eliminate recurring minimum terms, using mi to replace mi∨mi.
+(4) Order the minimum terms by subscripts from small to large.
+
+=== Slide 38 / 69 ===
+38
+Assume A contain propositional variables p1,p2,…,pn
+(1) Solve the A′= B1 ∧ B2 ∧ … ∧ Bs, the normal conjunctive form of A, where Bj is a simple disjunctive expression, j=1,2, … ,s.
+(2) If a Bj contains neither pi nor ¬pi, then expand Bj to Bj ⇔ Bj ⇔ Bj∨(pi∧¬pi) ⇔ (Bj∨pi)∧(Bj∨¬pi).
+Repeat the process until all simple disjunctives are maximal terms of length n.
+(3) Mi ∧ Mi. Eliminate recurring maximum terms, using Mi to replace Mi ∧ Mi.
+(4) Order the maximum terms by subscript from small to large.
+Steps to solve the principal conjunctive normal form of a formula
+
+=== Slide 39 / 69 ===
+39
+A few notes
+(p→¬q)→r ⇔ m1∨m3∨m5∨ m6∨m7 （ principal disjunctive ）
+⇔ M0∧M2∧M4 （ principal conjunctive ）
+The encodings of the minimum terms of the principal disjunctive normal form of a formula correspond to all true assignments of the formula. The encodings of the maximum terms of the principal conjunctive normal form of a formula correspond to all false assignments of the formula.
+According to the main disjunctive normal form, the main conjunctive normal form can be directly solved by listing the minimum term codes that do not appear in the main disjunctive normal form as the codes of the maximum term. In the same way, the main conjunctive normal form can be found directly.
+
+=== Slide 40 / 69 ===
+40
+Examples
+Assume G=(p∧q) ∨ (¬p∧r) ∨ (¬q∧¬r), solve the corresponding principal disjunctive normal form and principal conjunctive normal form.
+G= (p∧q) ∨ (¬p∧r) ∨ (¬q∧¬r)
+⇔(p∧q∧(r∨¬r)) ∨ (¬p∧(q∨¬q)∧r)
+∨ ((p∨¬p)∧¬q∧¬r)
+⇔ (p∧q∧r) ∨ (p∧q∧¬r) ∨ (¬p∧q∧r)
+∨ (¬p∧¬q∧r) ∨ (p∧¬q∧¬r) ∨ (¬p∧¬q∧¬r)
+⇔(¬p∧¬q∧¬r) ∨ (¬p∧¬q∧r) ∨ (¬p∧q∧r)
+∨ (p∧¬q∧¬r) ∨ (p∧q∧¬r) ∨ (p∧q∧r)
+m0 ∨ m1 ∨ m3 ∨ m4 ∨ m6 ∨ m7 principal disjunctive
+
+=== Slide 41 / 69 ===
+41
+Examples（ continue ）
+G ⇔ m0 ∨ m1 ∨ m3 ∨ m4 ∨ m6 ∨ m7 principal disjunctive
+⇔ M2∧M5
+⇔ (p∨¬q∨r)∧(¬p∨q∨¬r) principal conjunctive
+
+=== Slide 42 / 69 ===
+42
+Examples
+E.g. 6 (1) Solve the principal disjunctive and conjunctive normal form of A=(p→¬q)→r.
+(p→¬q)→r
+⇔ ¬(¬p∨¬q)∨r
+⇔ (p∧q)∨r （ disjunctive normal form） ①
+(p∧q) ⇔ (p∧q)∧(¬r∨r)
+⇔ (p∧q∧¬r)∨(p∧q∧r)
+⇔ m6∨m7 ②
+r⇔ (¬p∨p)∧(¬q∨q)∧r
+⇔ (¬p∧¬q∧r)∨(¬p∧q∧r)∨(p∧¬q∧r)∨(p∧q∧r)
+⇔ m1∨m3∨m5∨m7 ③
+②, ③ substitute ① and sort ，
+(p→¬q)→r ⇔ m1∨m3∨m5∨ m6∨m7 （ principal disjunctive ）
+
+=== Slide 43 / 69 ===
+43
+Examples
+(p→¬q)→r
+⇔ (p∧q)∨r
+⇔ (p∨r)∧(q∨r) （ conjunctive normal form ） ④
+p∨r⇔ p∨(q∧¬q)∨r
+⇔ (p∨q∨r)∧(p∨¬q∨r)
+⇔ M0∧M2 ⑤
+q∨r ⇔ (p∧¬p)∨q∨r
+⇔ (p∨q∨r)∧(¬p∨q∨r)
+⇔ M0∧M4 ⑥
+⑤, ⑥ substitute ④ and sort，
+(p→¬q)→r ⇔ M0∧M2∧M4 （ principal conjunctive ）
+
+=== Slide 44 / 69 ===
+44
+Application of principal normal form
+1. Solve true or false assignments of a formula.
+Assume A contain n propositional variables, and the principal disjunctive normal form of A has s minimum terms, then A has s true assignments, which are binary representations of the subscripts of the minimum terms, and the remaining 2n-s assignments are false assignments.
+E.g. (p→¬q)→r ⇔ m1∨m3∨m5∨ m6∨m7
+true assignments: 001, 011, 101, 110, 111，
+false assignments: 000, 010, 100.
+Similarly, false and true assignments can be immediately evaluated from the principal conjunctive normal form.
+
+=== Slide 45 / 69 ===
+45
+Application of principal normal form
+2. Judge the type of formula.
+Assume A contain n propositional variables:
+A is tautology
+⇔ Principal disjunctive normal form of A contains all 2n minimum terms.
+⇔ Principal conjunctive normal form of A does not contain any maximum terms and is denoted as 1.
+A is contradiction
+⇔ Principal conjunctive normal form of A contains all 2n maximum terms.
+⇔ Principal disjunctive normal form of A does not contain any minimum terms and is denoted as 0.
+A is satisfiable form but non-tautological form
+⇔ Principal disjunctive normal form of A contains at least one, but not all, minimum terms.
+⇔ Principal conjunctive normal form of A contains at least one, but not all, maximum terms.
+
+=== Slide 46 / 69 ===
+46
+E.g.7 Use principal disjunctive normal form to judge the type of formula:
+(1) A⇔ ¬(p→q)∧q
+(2) B⇔ p→(p∨q)
+(3) C⇔ (p∨q)→r
+Solution
+(1) A ⇔ ¬(¬ p∨q)∧q ⇔ ( p∧¬q)∧q ⇔ 0 contradiction
+(2) B ⇔ ¬ p∨(p∨q) ⇔ 1 ⇔ m0∨m1∨m2∨m3 tautology
+Application of principal normal form
+
+=== Slide 47 / 69 ===
+47
+(3) C ⇔ ¬(p∨q)∨r ⇔ (¬p∧¬q)∨r
+⇔ (¬p∧¬q∧r)∨(¬p∧¬q∧¬r)∨(¬p∧¬q∧r)
+∨(¬p∧q∧r)∨(p∧¬q∧r)∨(p∧q∧r)
+⇔ m0∨m1∨m3∨ m5∨m7
+Contingency or Satisfiable formula
+Application of principal normal form
+
+=== Slide 48 / 69 ===
+48
+3. Judge whether two formulas are equivalent
+E.g. 8 Use principal disjunctive normal form to judge whether each of the following sets of formulas is equivalent.
+⑴ p→(q→r) and (p∧q)→r
+⑵ p→(q→r) and (p→q)→r
+p→(q→r) = m0∨m1∨m2∨m3∨ m4∨m5∨ m7
+(p∧q)→r = m0∨m1∨m2∨m3∨ m4∨m5∨ m7
+(p→q)→r = m1∨m3∨ m4∨m5∨ m7
+Obviously, the two formulas in ⑴ are equivalent, and the two in (2) are not equivalent.
+Application of principal normal form
+
+=== Slide 49 / 69 ===
+49
+Solve principal conjunctive from principal disjunctive
+E.g.9 Assume A have 3 propositional variables p,q,r,, and given that A= m1∨m3∨m7 , solve the principal conjunctive normal form of A.
+Solution The true assignment of A is the binary 1,3,7, and the false assignment is the binary of the labels 0,2,4,5,6 of the minimum terms that do not appear in the principal disjunctive normal form, which happen to be the labels of the maximum terms in the principal conjunctive normal form of A, so A ⇔ M0∧M2∧M4∧M5∧M6
+⇔(p∨q∨r) ∧ (p∨¬q∨r) ∧ (¬p∨q∨r) ∧ (¬p∨q∨¬r) ∧ (¬p∨¬q∨r)
+
+=== Slide 50 / 69 ===
+50
+Question
+How many non-equivalent propositional formulas can be formed by n propositional variables?
+Answer：n propositional variables can form 2n minimum terms (maximum terms), so it can form 22n non-equivalent propositional formulas. Because 2n minimum terms (maximum terms) can totally form
+？
+different principal disjunctive normal form (principal conjunctive normal form), and each propositional formula has the only principal normal form equivalent to it.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 50 页]
+
+=== Slide 51 / 69 ===
+51
+2.3 Complete set of connectives
+Definition2.6 F:{0,1}n→ {0,1} is called n-element truth function. {0,1}n={00…0, 00…1, …, 11…1}，contains 2n strings of 0,1 symbols of length n.
+There are n-ary truth functions, right?
+1-ary truth value function
+p
+0 0 0 1 1
+1 0 1 0 1
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 51 页]
+
+=== Slide 52 / 69 ===
+52
+2-ary truth value function
+| p q |  |
+| --- | --- |
+| 0 0 0 1 1 0 1 1 | 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 0 0 1 1 0 0 1 1 0 1 0 1 0 1 0 1 |
+| p q |  |
+| 0 0 0 1 1 0 1 1 | 1 1 1 1 1 1 1 1 0 0 0 0 1 1 1 1 0 0 1 1 0 0 1 1 0 1 0 1 0 1 0 1 |
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 52 页]
+
+=== Slide 53 / 69 ===
+53
+Formula and truth function
+Any propositional formula A with n propositional variables corresponds to a unique n-ary function F, which happens to be the truth table of A.
+The logical equivalent formulas correspond to the same truth function.
+E.g. p→q, ¬p∨q both correspond to
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 53 页]
+
+=== Slide 54 / 69 ===
+54
+Other connectives
+Definition2.8 Assume p and q be two propositions, ¬(p∧q) is called nand of p and q, denoted as p↑q, that p↑q ⇔ ¬(p∧q), ↑ is called nand connective.
+Properties of nand：
+P ↑ P ⇔ ¬(P ∧ P) ⇔ ¬P
+(P ↑ Q) ↑ (P ↑ Q) ⇔ ¬ (P ↑ Q) ⇔ P ∧ Q
+(P ↑ P) ↑ (Q ↑ Q) ⇔ ¬P ↑ ¬Q
+⇔ ¬(¬P ∧ ¬Q) ⇔ P ∨ Q
+
+=== Slide 55 / 69 ===
+55
+Other connectives
+Definition2.8 Assume p and q be two propositions, ¬(p∨q) is called nor of p and q, denoted as p↓q, that p↓q ⇔ ¬(p∨q), ↓ is called nor connective.
+Properties of nor ：
+P ↓ P ⇔ ¬(P ∨ P) ⇔ ¬P
+(P ↓ Q) ↓ (P ↓ Q) ⇔ ¬ (P ↓ Q) ⇔ P ∨ Q
+(P ↓ P) ↓ (Q ↓ Q) ⇔ ¬P ↓ ¬Q
+⇔ ¬(¬P ∨ ¬Q) ⇔ P ∧ Q
+
+=== Slide 56 / 69 ===
+56
+Other connectives
+Definition： Given two propositions p and q, the composite proposition p q is called the exclusive or of p and q. The truth value of p q is 1 if and only if the truth values of p and q are not the same, otherwise the truth value of p q is 0.
+| p | q |
+| --- | --- |
+| 0 | 0 |
+| 0 | 1 |
+| 1 | 0 |
+| 1 | 1 |
+| p q |
+| --- |
+| 0 |
+| 1 |
+| 1 |
+| 0 |
+P Q ⇔ ¬(P↔Q)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 56 页]
+
+=== Slide 57 / 69 ===
+57
+Complete set of connectives
+Definition2.7 Assume S be a set of connectives, then S is said to be a complete set of connectives if any n-ary (n≥1) truth function can be represented by a formula consisting only of connectives in S.
+If S is a complete set of connectives, then any propositional formula can be represented by the connectives in S.
+Theorem 2.6 S = {¬, ∧, ∨} is a complete set of connectives.
+Proof : It can be proved by the existence theorem of the normal form.
+
+=== Slide 58 / 69 ===
+58
+Complete set of connectives
+Corollary: the following are all complete sets of connectives
+(1) S1 = {¬, ∧, ∨, →} (2) S2 = {¬, ∧, ∨, →, ↔}
+(3) S3 = {¬, ∧} (4) S4 = {¬, ∨}
+(5) S5 = {¬, →}
+Proof：(1),(2) is still a complete set when a new connective is added to it.
+(3) A∨B ⇔ ¬(¬A∧¬B)
+(4) A∧B ⇔ ¬(¬A∨¬B)
+(5) A→B⇔¬A∨B
+
+=== Slide 59 / 69 ===
+59
+Minimum complete set of connectives
+S is complete set of connectives. After removing any connective from S, we get a set of connectives S1. If there is at least one formula B that is not equivalent to any formula containing only the connectives in S1, S is called minimum complete set of connectives .
+Try to prove that {¬, ∧}、{¬, ∨} and {¬, →} are minimum complete set of connectives .
+
+=== Slide 60 / 69 ===
+60
+Minimum complete set of connectives
+Given that {¬, ∧} is a complete set of connectives by corollary, it is shown below that the unary connective ¬ cannot be represented by the binary connective ∧.
+If there are any ¬p ⇔（… ( p ∧ q) ∧… ∧ …） assign truth value 1 to all the variables appearing on the right-hand side of this equivalence formula, then its truth value must be 1, while the truth value on the left-hand side of the equivalence formula is 0, resulting in a contradiction, indicating that "¬" cannot be replaced by the composition of "∧".
+Similarly, it can be shown that “¬” cannot be replaced by the compound of “∨”and “→”. So it is not possible to drop ¬, {¬, ∧}、{¬, ∨} and {¬, →} are minimal complete set of connectives.
+{∧,∨,→,↔} is not the minimal complete set of connectives, ¬ can not be represented by it. Its subsets {∧}, {∨}, {→}, {↔}, {∧,∨}, {∧,∨,→} etc. are not either.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 60 页]
+
+=== Slide 61 / 69 ===
+61
+Minimum complete set of connectives
+Theorem 2.7 {↑} and {↓} are minimum complete sets of connectives.
+Proof {¬, ∧, ∨} is complete set.
+¬p ⇔ ¬p∧¬p ⇔ ¬(p∨p) ⇔ p↓p
+p∧q ⇔ ¬(¬p∨¬q) ⇔ ¬p↓¬q ⇔ (p↓p)↓(q↓q)
+p∨q ⇔ ¬¬(p∨q) ⇔ ¬(p↓q) ⇔ (p↓q)↓(p↓q)
+So, {↓} is complete set of connectives, and the minimum complete set.
+Similar proof for {↑}.
+
+=== Slide 62 / 69 ===
+62
+2.4 Satisfiability problem and resolution method
+Assumption: A simple disjunctive does not contain both a propositional variable and its negation, otherwise it is tautology and can be eliminated from the conjunctive normal form.
+A simple disjunction without any literal is called an empty simple disjunction, denoted by λ.Set λ is unsatisfiable.
+The complement of the literal l: lc: if l=p, then lc=¬p; if l=¬p, then lc=p.
+S: conjunction normal form, C: Simple disjunction,
+l: literal, α: assignment
+S ≈ S’: Assume S and S’ are two conjunction normal forms, S is satisfiable if and only if S’ is satisfiable.
+
+=== Slide 63 / 69 ===
+63
+Resolution
+Definition 2.9 Assume C1=l∨C1′, C2=lc∨C2′, C1′ and C2′ don’t contain l and lc, C1′∨C2′ is called the resolution or resolution result of C1 and C2 (l and lc are the resolution literals), denoted by Res(C1,C2)。
+E.g. Res(¬p∨q, p)= q
+Res(¬p∨q∨r, p∨q∨¬s)= q∨r∨¬s
+Theorem2.8 C1∧C2 ≈ Res(C1,C2)
+C1∧C2 and Res(C1,C2) have the same satisfiability, but not necessarily logical equivalent.
+Note
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 63 页]
+
+=== Slide 64 / 69 ===
+64
+Falsification of resolution sequence and conjunctive normal form
+Definition 2.10 Assume S is a conjunctive normal form, C1,C2,…,Cn is a simple disjunctive sequence. If for each i(1≤i≤n), Ci is a simple disjunctive of S or the Res(Cj,Ck)(1≤j<k<i), then the sequence is called the resolution sequence of Cn derived from S. When Cn=λ, the sequence is called a refutation of S.
+Theorem 2.9 A conjunctive normal form is unsatisfiable if and only if it has refutation.
+
+=== Slide 65 / 69 ===
+65
+Refutation of resolution sequence and conjunctive normal form
+E.g.11 Prove by resolution rule S=(¬p∨q)∧(p∨q∨¬s)∧(q∨s)∧¬q is unsatisfiable.
+Proof C1=¬p∨q, C2= p∨q∨¬s, C3=Res(C1,C2)=q∨¬s, C4=q∨s,
+C5=Res(C3,C4)=q, C6=¬q, C7=Res(C5,C6)=λ, this is the refutation of S.
+
+=== Slide 66 / 69 ===
+66
+Refutation of resolution sequence and conjunctive normal form
+E.g. 11 Prove by resolution rule S=(¬p∨q)∧(p∨q∨¬s)∧(q∨s)∧¬q is unsatisfiable.
+resolution sequence
+1) ¬p∨q Simple disjunction of S
+2) p∨q∨¬s Simple disjunction of S
+3) q∨¬s 1)2) resolution
+4) q∨s Simple disjunction of S
+5) q 3)4) resolution
+6) ¬q Simple disjunction of S
+7) λ 5)6) resolution
+This is a refutation of S, so S is a contradiction.
+p∨q∨¬s
+q∨¬s
+q∨s
+q
+λ
+¬q
+¬p∨q
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch02_en.pptx 第 66 页]
+
+=== Slide 67 / 69 ===
+67
+Practice
+Construct the refutation of A=(p∨q)∧( ¬q∨r)∧ (¬p∨q)∧¬r to prove that it is a contradictory.
+Solution resolution sequence:
+① p∨q Simple disjunction of A
+② ¬p∨q Simple disjunction of A
+③ q ①,② resolution
+④ ¬q∨r Simple disjunction of A
+⑤ ¬r Simple disjunction of A
+⑥ ¬q ④,⑤ resolution
+⑦ λ ③,⑥ resolution
+This is a refutation of A, so A is a contradiction.
+
+=== Slide 68 / 69 ===
+68
+Resolution algorithm
+Input: well-formed formula A
+Output: When A is satisfiable, answer“Yes”; else answer“No”.
+1. Solve the conjunction normal form of A--S
+2. Assume S0←∅, S2←∅, S1←all simple disjunctives of S
+3. For C1∈S0和C2∈S1
+4. If C1, C2 can resolution then
+5. compute C←Res(C1,C2)
+6. If C=λ then
+7. output“No”, end
+8. If C∉S0 and C∉ S1 then
+9. S2←S2∪{C}
+
+=== Slide 69 / 69 ===
+69
+Resolution algorithm
+10. For C1∈S1, C2∈S1且C1≠C2
+11. If C1, C2 can be resolved then
+12. Compute C←Res(C1,C2)
+13. If C=λ then
+14. output“No”, end.
+15. If C∉S0 and C∉ S1 then
+16. S2←S2∪{C}
+17. If S2=∅ then
+18. output“Yes”, end.
+19. Else S0←S0∪S1, S1←S2, S2←∅, go to 3

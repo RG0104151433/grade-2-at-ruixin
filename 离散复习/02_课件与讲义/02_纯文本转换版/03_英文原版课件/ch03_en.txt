@@ -1,0 +1,394 @@
+=== Slide 1 / 29 ===
+1
+Chapter 3 Reasoning in Propositional Logic
+
+=== Slide 2 / 29 ===
+2
+3.1 Formal Structure of Inference
+Formal structure of inference：
+{A1, A2, …, An} B
+inference is correct, denoted
+otherwise, denoted by
+[OCR补充]
+ Definition 3.1  Let Ai, A2, ..., Ak, B be propositional
+formulas. If for every assignment of truth values to the
+propositional variables, A1^A2^...^ A, is false or
+whenever Ai^A2^...^A,is true, B is also true, then the
+inference from premises A1, A2, .., A, to conclusion B is
+valid or correct and B is a valid conclusion.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch03_en.pptx 第 2 页]
+
+=== Slide 3 / 29 ===
+3
+Example
+valid or not：
+{¬q, p → q } ¬p
+{¬q, p → q } ¬p
+Method 1：Assume ¬q ∧ (p → q) is 1,
+then ¬q is 1, and (p → q) is 1.
+Since q is 0, and (p → q) is 1, p must be 0,
+so ¬p is 1.
+Method 2： Assume ¬p is 0, then p is 1.
+If q is 0, then p→q is 0, ¬q ∧ (p → q) is 0.
+If q is 1, then ¬q is 0, ¬q∧ (p → q) is 0.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch03_en.pptx 第 3 页]
+
+=== Slide 4 / 29 ===
+4
+Example
+valid or not：
+{p → q, ¬q } ¬p
+p
+q
+p→q
+¬q
+¬p
+0
+0
+1
+1
+1
+0
+1
+1
+0
+1
+1
+0
+0
+1
+0
+1
+1
+1
+0
+0
+{¬q, p → q } ¬p
+p
+q
+(p→q)∧¬q
+¬p
+0
+0
+1
+1
+0
+1
+0
+1
+1
+0
+0
+0
+1
+1
+0
+0
+p
+q
+(p→q)∧¬q → ¬p
+0
+0
+1
+0
+1
+1
+1
+0
+1
+1
+1
+1
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch03_en.pptx 第 4 页]
+
+=== Slide 5 / 29 ===
+5
+Formal Structure of Inference
+Theorem 3.1 The inference from propositional formulas A1, A2, …, Ak to B is correct if and only if A1∧A2∧…∧Ak→B is a tautology.
+Formal structure of inference：
+A1∧A2∧…∧Ak→B
+If inference is correct, denoted by A1 ∧ A2 ∧ … ∧ Ak ⇒ B
+Alternatively, the following format can be used
+Premises： A1, A2, … , Ak
+Conclusion： B
+PS：Correct inference does not guarantee that the conclusion is always correct.
+
+=== Slide 6 / 29 ===
+6
+Methods for Determining Whether Inference is Correct
+Truth table
+Equivalence reasoning
+Principal disjunctive
+
+=== Slide 7 / 29 ===
+7
+Truth Table Method
+Find the rows in the truth table where A1, A2, …, Ak are all true. For each such row, if the truth value of B is also 1, then A1 ∧ A2 ∧ … ∧ Ak ⇒ B holds.
+Alternatively, look at the rows where B is 0. In each such row, at least one of A1, A2, …, Ak is false. Then A1 ∧ A2 ∧ … ∧ Ak ⇒ B holds.
+
+=== Slide 8 / 29 ===
+8
+Inference Example
+Is B a valid conclusion from premises A1, A2？
+A1: p → q A2 : p B: q
+A1: p → q A2 : ¬p B: q
+A1: p → q A2 : q B: p
+yes
+no
+no
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch03_en.pptx 第 8 页]
+
+=== Slide 9 / 29 ===
+9
+Inference Example
+Example 1 correct or not?
+(1) If today is the 1st, then tomorrow is the 5th. Today is the 1st. Therefore, tomorrow is the 5th.
+(2) If today is the 1st, then tomorrow is the 5th. Tomorrow is the 5th. Therefore, today is the 1st.
+
+=== Slide 10 / 29 ===
+10
+Inference Example
+(1) If today is the 1st, then tomorrow is the 5th. Today is the 1st. Therefore, tomorrow is the 5th.
+Solution：Let p： today is the 1st ，q： tomorrow is the 5th.
+(1) Formal structure of inference: (p→q)∧p→q
+Use equivalence reasoning
+(p→q)∧p→q
+⇔ ¬((¬p∨q)∧p)∨q ⇔ ((p∧¬q)∨¬p)∨q
+⇔ ¬p∨¬q∨q ⇔ 1
+The inference is correct according to Theorem 3.1
+
+=== Slide 11 / 29 ===
+11
+Inference Example
+(2) If today is the 1st, then tomorrow is the 5th. Tomorrow is the 5th. Therefore, today is the 1st.
+Formal structure of inference: (p→q)∧q→p
+Use Principal disjunctive form
+(p→q)∧q→p
+⇔ (¬p∨q)∧q→p
+⇔ ¬((¬p∨q)∧q)∨p
+⇔ ¬q∨p
+⇔ (¬p∧¬q)∨(p∧¬q)∨ (p∧¬q)∨(p∧q)
+⇔ m0∨m2∨m3
+Since the result does not contain m1, 01 is a false assignment, so the inference is incorrect.
+
+=== Slide 12 / 29 ===
+12
+Deduction Laws——Tautological Implication
+1. A ⇒ (A∨B) Additional law
+2. (A∧B) ⇒ A reduced law
+3. (A→B)∧A ⇒ B hypothetical reasoning
+4. (A→B)∧¬B ⇒ ¬A modus tollendo ponens
+5. (A∨B)∧¬B ⇒ A disjunctive syllogism
+6. (A→B)∧(B→C) ⇒ (A→C) hypothetical syllogism
+7. (A↔B)∧(B↔C) ⇒ (A↔C) Equivalent syllogism
+
+=== Slide 13 / 29 ===
+13
+Deduction Laws——Tautological Implication
+8. (A→B)∧(C→D)∧(A∨C) ⇒ (B∨D)
+Structural dilemma
+(A→B)∧(¬A→B) ⇒ B
+Structural dilemma (Special form)
+(A→B)∧(C→D)∧( ¬B∨¬D) ⇒ (¬A∨¬C)
+Destructive dilemma
+10. Every equivalence relation can generate two deduction laws.
+
+=== Slide 14 / 29 ===
+14
+Example
+Correct or not?
+It’s below zero now. So it’s below zero now or it’s raining.
+It’s below zero now and it is raining. Therefore, it’s below zero now.
+It’s below zero or it is raining now. It’s not below zero now. Therefore, it is raining now.
+A ⇒ (A∨B) additional law
+(A∧B) ⇒ A reduced law
+(A∨B)∧¬B ⇒ A disjunctive syllogism
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch03_en.pptx 第 14 页]
+
+=== Slide 15 / 29 ===
+15
+Example
+It’s below zero or it is raining now. Therefore, it is raining now.
+If it rains today, we won’t have a picnic today. If we don’t have a picnic today, we will have a picnic tomorrow. Therefore, if it rains today, we will have a picnic tomorrow.
+(A→B)∧(B→C) ⇒ (A→C) hypothetical syllogism
+inference error
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch03_en.pptx 第 15 页]
+
+=== Slide 16 / 29 ===
+16
+3.2 Natural Reasoning System P
+Definition 3.2 A formal system I consists of the following four parts:
+(1) A non-empty alphabet, denoted by A(I).
+(2) A set of well-formed formulas constructed from symbols in A(I), denoted by E(I).
+(3) A set of axioms in E(I), denoted by AX(I).
+(4) A set of inference rules, denoted by R(I).
+Let I=<A(I),E(I),AX(I),R(I)>, where <A(I),E(I),AX(I),R(I)> is the formal language system of I.
+
+=== Slide 17 / 29 ===
+17
+Natural Reasoning System P
+Natural reasoning system:
+Non-Axiomatic, i.e. AX(I)=∅.
+Axiomatic reasoning system:
+The conclusion derived is a tautology in the system, called a theorem.
+
+=== Slide 18 / 29 ===
+18
+Natural Reasoning System P
+Definition 3.3 Natural reasoning system P is defined as follows:
+1. Alphabet
+(1) Propositional variables: p, q, r, …, pi, qi, ri, …
+(2) Connectives：¬, ∧, ∨, →, ↔
+(3) Parentheses and commas：(, ), ，
+2. well-formed formulas (same as definition 1.6)
+3. Inference rules
+(1) premise introduction
+(2) conclusion introduction
+(3) substitution
+
+=== Slide 19 / 29 ===
+19
+Inference Rules
+(4) hypothetical reasoning
+(6) simplification
+(8) hypothetical syllogism
+A→B
+A
+∴B
+A
+∴A∨B
+A∧B
+∴ A
+(5) additional rule
+(7) modus tollendo ponens
+(9) disjunctive syllogism
+A→B
+¬B
+∴¬A
+A→B
+B→C
+∴A→C
+A∨B
+¬B
+∴A
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch03_en.pptx 第 19 页]
+
+=== Slide 20 / 29 ===
+20
+Inference Rules
+(10) Structural dilemma (11) Destructive dilemma
+(12) Conjunctive introduction
+A→B
+C→D
+A∨C
+∴B∨D
+A→B
+C→D
+¬B∨¬D
+∴¬A∨¬C
+A
+B
+∴A∧B
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch03_en.pptx 第 20 页]
+
+=== Slide 21 / 29 ===
+21
+Constructing a Proof in the Natural Deduction System P
+Given premises A1, A2,…, Ak, conclusion B and a sequence of formulas C1, C2,…, Cl. If each Ci(1≤i≤l) is some Aj, or can be obtained by applying inference rules to the formulas earlier in the sequence and Cl =B, then this sequence of formulas is called a proof of B from A1, A2,…, Ak.
+It can be proven that the existence of a proof of B from A1, A2,…, Ak is equivalent to B being a valid consequence of A1, A2,…, Ak，i.e. A1∧ A2 ∧ … ∧ Ak ⇒ B.
+
+=== Slide 22 / 29 ===
+22
+Example
+Example 2 Construct a proof for the following inference：
+If tomorrow is Monday or Wednesday, I will have class. If I have class tomorrow, I must prepare for it today. I didn’t prepare for it today. Therefore, tomorrow is neither Monday nor Wednesday.
+Solution (1) set propositions and symbolize
+Let p：Tomorrow is Monday, q：Tomorrow is Wednesday, r：I have class tomorrow, s：I prepared for class today
+
+=== Slide 23 / 29 ===
+23
+Direct Proof
+(2) The Formal Structure of Proof
+Premises：(p∨q)→r, r→s, ¬s
+Conclusion：¬p∧¬q
+(3) proof
+① r→s premise introduction
+② ¬s premise introduction
+③ ¬r ①②modus tollendo ponens
+④ (p∨q)→r premise introduction
+⑤ ¬(p∨q) ③④modus tollendo ponens
+⑥ ¬p∧¬q ⑤ substitution
+
+=== Slide 24 / 29 ===
+24
+Conditional Proof (CP)
+Conditional Proof is used to prove a conclusion in the form of an implication
+To prove:
+premises：A1, A2, …, Ak
+conclusion：C→B
+Equivalent proof:
+premises：A1, A2, …, Ak, C
+conclusion：B
+reasoning ：(A1∧A2∧…∧Ak)→(C→B)
+⇔ ¬( A1∧A2∧…∧Ak)∨(¬C∨B)
+⇔ ¬( A1∧A2∧…∧Ak∧C)∨B
+⇔ (A1∧A2∧…∧Ak∧C)→B
+
+=== Slide 25 / 29 ===
+25
+Conditional Proof Example
+Example 3 Construct a proof for the following inference：
+2 is a prime number or a composite number. If 2 is a prime number, then π is irrational. If π is irrational, then 4 is not a prime number. Therefore, if 4 is a prime number, then 2 is a composite number.
+Solution: Use Conditional Proof
+(1) Let p：2 is a prime number, q：2 is a composite number, r： π is irrational, s：4 is a prime number
+(2) The Formal Structure of Proof
+premises：p∨q, p→r, r→¬s
+conclusion：s→q
+
+=== Slide 26 / 29 ===
+26
+Conditional Proof Example
+(3) Proof
+① s additional premise introduction
+② p→r premise introduction
+③ r→¬s premise introduction
+④ p→¬s ②③hypothetical syllogism
+⑤ ¬p ①④modus tollendo ponens
+⑥ p∨q premise introduction
+⑦ q ⑤⑥disjunctive syllogism
+
+=== Slide 27 / 29 ===
+27
+Reductio Ad Absurdum (Proof by Contradiction)
+Reductio ad absurdum (proof by contradiction)
+To prove:
+premises：A1, A2, … , Ak
+conclusion：B
+How
+Add ¬B to primises, and then derive a contradiction.
+reasoning: A1∧A2∧…∧Ak→B
+⇔ ¬(A1∧A2∧…∧Ak)∨B
+⇔ ¬(A1∧A2∧…∧Ak∧¬B)
+⇔ ¬(A1∧A2∧…∧Ak∧¬B)∨0
+⇔ A1∧A2∧…∧Ak∧¬B→0
+
+=== Slide 28 / 29 ===
+28
+Reductio Ad Absurdum Example
+Example 4 premises：¬(p∧q)∨r, r→s, ¬s, p
+conclusion：¬q
+proof Use Reductio ad absurdum
+① q conclusion negation introduction
+② r→s premise introduction
+③ ¬s premise introduction
+④ ¬r ②③modus tollendo ponens
+⑤ ¬(p∧q)∨r premise introduction
+⑥ ¬(p∧q) ④⑤ disjunctive syllogism
+
+=== Slide 29 / 29 ===
+29
+Reductio Ad Absurdum Example
+⑦ ¬p∨¬q ⑥ substitution
+⑧ ¬p ①⑦ disjunctive syllogism
+⑨ p premise introduction
+⑩¬p∧p ⑧⑨ Conjunctive introduction

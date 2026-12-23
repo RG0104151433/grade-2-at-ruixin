@@ -1,0 +1,866 @@
+=== Slide 1 / 50 ===
+1
+Chapter 4 Basic Concepts of First-Order Logic
+[演讲者备注]
+第四章 一阶逻辑的基本概念
+
+=== Slide 2 / 50 ===
+2
+Main Content
+First-order logical proposition symbolization
+Individual term, Predicates, Quantifiers
+First-order logical proposition symbolization
+First-order logic formulas and their interpretation
+First-order language
+Well-formed formulas
+Interpretation of well-formed formulas
+Tautology, Contradiction, Contingency
+[演讲者备注]
+一阶逻辑命题符号化
+个体词、谓词、量词
+一阶逻辑命题符号化
+一阶逻辑公式及其解释
+一阶语言
+合式公式
+合式公式的解释
+永真式、矛盾式、可满足式
+
+=== Slide 3 / 50 ===
+3
+4.1 First-order Logical Proposition Symbolization
+In propositional logic, the basic unit of propositional calculus is the proposition, and atomic propositions are no longer decomposed, so the grammatical structure, components and inherent logical characteristics of propositions cannot be studied.
+e.g.
+p：People always die
+q：Socrates is a person
+r：Socrates is going to die
+p ∧ q → r is not a tautology
+The logic based on predicate analysis is called first-order logic, which is the expansion and development of propositional logic.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 3 页]
+[演讲者备注]
+在命题逻辑中, 命题演算的基本单位是命题, 不再对原子命题进行分解, 故无法研究命题的语法结构、成分和内在的逻辑特性。
+p：人总是要死的
+q：苏格拉底是人
+r：苏格拉底是要死的
+基于谓词分析的逻辑称为一阶逻辑，它是命题逻辑的扩充和发展。
+
+=== Slide 4 / 50 ===
+4
+4.1 First-order Logical Proposition Symbolization
+Atomic proposition
+Object
+Predicate
+Objective entity that exists independently of subjective human perspectives, which can be concrete object or abstract concept, typically represented in lowercase letters.
+Predicate describes the properties, characteristics, or relationships of objects, usually represented in uppercase letters.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 4 页]
+[演讲者备注]
+原子命题
+客体 不依人们主观而存在的客观实体,可以是具体事物或抽象概念,通常用小写字母表示.
+谓词 描述客体的性质、特征,或客体间的关系的词,通常用大写字母表示
+
+=== Slide 5 / 50 ===
+5
+Example
+In propositional logic，
+p： “Zhang San is a college student”，
+q： “Li Si is a college student”.
+In predicate logic，
+A： “is a college student”，
+c： “Zhang San”，
+e： “Li Si”，then
+A(c)： “Zhang San is a college student”，
+A(e)： “Li Si is a college student”.
+[演讲者备注]
+在命题逻辑中，
+p： “张三是个大学生”，
+q： “李四是个大学生”.
+在谓词逻辑中，
+A： “是个大学生”，
+c： “张三”，
+e： “李四”，则
+A(c)： “张三是个大学生”，
+A(e)： “李四是个大学生”.
+
+=== Slide 6 / 50 ===
+6
+Individual Term
+Individual Term——concrete or abstract objects that can exist independently in the object of study.
+Individual constant：specific things, represented by a, b, c
+Individual variable：abstract things，represented by x, y, z
+Individual domain (domain of discourse)——the range of values for individual variables.
+Finite individual domain，such as {a, b, c}, {1, 2}
+Infinite individual domain，such as N, Z, R, …
+Universal individual domain——Comprising everything in the universe.
+[演讲者备注]
+个体词——所研究对象中可以独立存在的具体或抽象的客体.
+    个体常项：具体的事务，用a, b, c表示
+    个体变项：抽象的事物，用x, y, z表示
+    个体域(论域)——个体变项的取值范围
+         有限个体域，如 {a, b, c}, {1, 2}
+         无限个体域，如 N, Z, R, …
+         全总个体域——由宇宙间一切事物组成
+
+=== Slide 7 / 50 ===
+7
+Individual Term
+Let R(x) ：“ x is a college student”，
+If the individual domain of x is：
+“Students in a certain college”，then R(x) is a tautology.
+“Employees in a certain organization”，then R(x) is true for some individuals and false for others.
+[演讲者备注]
+设 R(x) ：“ x 是大学生”，
+如果 x 的个体域为：
+  “某大学里的学生”，则 R(x) 是永真式.
+  “某单位里的职工”，则 R(x) 对一些人为真，对另一些人为假.
+
+=== Slide 8 / 50 ===
+8
+Predicate
+Predicate——A word that expresses the properties of individual term or their relationship to each other.
+Predicate constant：A predicate that represents a specific property or relationship, such as F(a): a is a person.
+Predicate variable：A predicate that represents abstract, general property or relationship，such as F(x)：x has property F.
+Generally, a predicate P containing n propositional variables x1, x2, …, xn is called an n -ary predicate，denoted as P(x1,x2,…,xn).
+Note： n -ary predicate P(x1,x2,…,xn) is not a proposition, it must be replaced by predicate constants, and individual constants a1,a2,…,an should replace x1,x2,…,xn to form P(a1,a2,…,an) , which is a proposition.
+[演讲者备注]
+Predicate——表示个体词性质或相互之间关系的词。
+    谓词常项：表示具体性质或关系的谓词，如 F(a)：a是人.
+    谓词变项：表示抽象的、泛指的性质或关系的谓词，如 F(x)：x具有性质F.
+一般地，含n个命题变项x1, x2, …, xn的谓词P称作n元谓词，记作P(x1,x2,…,xn).
+注意： n元谓词P(x1,x2,…,xn) 不是命题，必须用谓词常项取代P，用个体常项a1,a2,…,an取代x1,x2,…,xn，得P(a1,a2,…,an)是命题.
+
+=== Slide 9 / 50 ===
+9
+Notes
+Predicate without individual variables is called a 0-ary predicate.
+For example：F(a)，G(a,b)， P(a1,a2,…,an), etc., are all 0-ary predicates.
+When F，G，P are predicate constants, 0-ary predicates are propositions.
+Any proposition can be expressed as a 0-ary predicate, so the proposition can be regarded as a special predicate.
+[演讲者备注]
+将不带个体变项的谓词称为0元谓词。
+例如：F(a)，G(a,b)， P(a1,a2,…,an)等都是0元谓词.
+当F，G，P为谓词常项时，0元谓词为命题.
+任何命题均可以表示成0元谓词，所以可以将命题看作特殊的谓词.
+
+=== Slide 10 / 50 ===
+10
+Unary Predicate
+Usually unary predicates express the properties of the object.
+For example, A(a) can represent:
+Zhang San is a college student.
+Li Si is smart.
+Wang Wu studies very well.
+7 is a prime number. ……
+[演讲者备注]
+通常一元谓词表达了客体的性质.
+如 A(a) 可以表示：
+张三是大学生.
+李四聪明.
+王五学习很好.
+7是素数. ……
+
+=== Slide 11 / 50 ===
+11
+Multivariable Predicate
+Usually multivariable predicates express the relationship
+between objects.
+For example:
+B(a, b) can represent：
+a is less than b.
+The Earth goes around the sun.
+Zhang Ming and Zhang Hua are brothers. ……
+L(a, b, c) can represent:
+a is between b and c.
+a + b = c. ……
+In a multivariate predicate expression, the order in which the letters of the object name appear is related to prior agreement.
+[演讲者备注]
+通常多元谓词表达了客体之间的关系. 如:
+B(a, b) 可以表示：a 小于 b.
+地球绕着太阳转.
+张明和张华是兄弟. ……
+L(a, b, c) 可以表示:
+a 在 b 和 c 之间.
+a + b = c. ……
+在多元谓词表示式中,客体名称字母出现的次序与事先约定有关.
+
+=== Slide 12 / 50 ===
+12
+Example
+Example1 Use 0-ary predicates to symbolize propositions
+(1) Mexico is located in South America
+(2) π is an irrational number only if 7 is an irrational number
+(3) if 2>3, then 3<4
+Solution：In propositional logic:
+(1) p, p is Mexico located in South America.
+(true proposition)
+(2) p→q, where, p：π is an irrational number，q：7 is an irrational number. (false proposition)
+(3) p→q, where，p：2>3，q：3<4. (true proposition)
+[演讲者备注]
+例1  用0元谓词将命题符号化
+  (1) 墨西哥位于南美洲
+  (2) π是无理数仅当7是无理数
+  (3) 如果2>3，则3<4
+解：在命题逻辑中：
+   (1)  p,   p为墨西哥位于南美洲.         （真命题）
+   (2)  p→q,  其中, p：π是无理数，q：7是无理数.
+                                                           （假命题）
+   (3)  p→q,  其中，p：2>3，q：3<4.  （真命题）
+
+=== Slide 13 / 50 ===
+13
+Example
+In first-order logic：
+(1) F(a)，
+where，a：Mexico，F(x)：x is located in South America.
+(2) F(π)→F( 7 )
+where，F(x)：x is an irrational number
+(3) F(2, 3)→G(3, 4)，
+where，F(x, y)：x>y，G(x, y)：x<y
+[演讲者备注]
+在一阶逻辑中：
+   (1) F(a)，
+其中，a：墨西哥，F(x)：x位于南美洲.
+   (2)  F(π)→F( 7 )
+ 其中，F(x)：x是无理数
+   (3) F(2, 3)→G(3, 4)，
+其中，F(x, y)：x>y，G(x, y)：x<y
+
+=== Slide 14 / 50 ===
+14
+Quantifier
+Example：R(x) denotes x is a college student，where the individual domain of x is “employees in a certain organization”
+R(x)：Are all employees of a certain organization college students?
+R(x)：Are there some employees of a certain organization college students?
+In order to avoid ambiguities in understanding, it is also necessary to introduce words used to describe different quantities such as "all" and "some", that is, quantifiers.
+[演讲者备注]
+Example：R(x) denotes x is a college student，x的个体域为“某单位里的职工”
+R(x)：某单位所有的职工都是大学生？
+R(x)：某单位有一些职工是大学生？
+为了避免理解上的歧义，还需要引入用以刻划“所有的”、“有一些”等表示不同数量的词，即量词.
+
+=== Slide 15 / 50 ===
+15
+Universal Quantifier
+universal quantifier∀: express “for all”，“everyone”,“for any one”, “any”,“every”,“all”, etc.
+∀x : for all x in the domain
+For example, ∀xF(x)means that all x in the domain have the property F
+All people have to breathe, and the domain is human.
+Every student has to take the exam, and the domain is the student.
+All people have to breathe, and every student has to take the exam.
+e.g.
+[演讲者备注]
+universal quantifier∀: 表达“对所有的”，“每一个”，“对任一个”，“任意的”，“凡”，“都”等.
+ ∀x : 对个体域中所有的x
+      如, ∀xF(x)表示个体域中所有的x具有性质F
+所有的人都是要呼吸的，个体域为人.
+每个学生都要参加考试，个体域为学生.
+所有的人都要呼吸，并且每个学生都要考试.
+
+=== Slide 16 / 50 ===
+16
+Example
+1）All people have to breathe, and the individual domain is human.
+Let H(x): x has to breathe
+∀xH(x)
+2）Every student has to take the exam, and the individual domain is the student.
+Let Q(y):y has to take the exam
+∀yQ(y)
+3）All people have to breathe, and every student has to take the exam.
+∀xM(x)∧∀yQ(y)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 16 页]
+[演讲者备注]
+1）所有的人都是要呼吸的，个体域为人.
+设H(x):x要呼吸
+∀xH(x)
+2）每个学生都要参加考试，个体域为学生.
+设Q(y):y要考试
+∀yQ(y)
+3）所有的人都要呼吸，并且每个学生都要考试.
+∀xM(x)∧∀yQ(y)
+
+=== Slide 17 / 50 ===
+17
+Property Predicate
+For convenience, we typically use a universal domain, and limit the range of variation of each object variable with predicates. Unless otherwise specified, the universal domain will be employed.
+For ∀ ，the predicates defining the range of variation for object variables are usually used as antecedents in implications.
+[演讲者备注]
+特性谓词
+为了方便我们通常使用全总个体域，对于每一个客体变元的变化范围，通常用特性谓词加以限制。除非特别说明，否则将采用全总个体域。
+对于 ∀ ，表示客体变化范围的特性谓词通常作为蕴含的前件。
+
+=== Slide 18 / 50 ===
+18
+Example
+Symbolize the following proposition:
+1）All people have to breathe.
+2）Every student must take the exam.
+3）All people have to breathe, and every student has to take the exam.
+(1)
+M(x):x is a person,
+H(x):x has to breathe,
+(∀x) (M(x) → H(x)).
+sol.
+(2)
+P(x): x is a student,
+Q(x): x has to take the exam,
+(∀x) (P(x) → Q(x)).
+(3)
+∀x(M(x)→H(x))∧
+∀x(P(x)→Q(x))
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 18 页]
+[演讲者备注]
+符号化下列命题：
+1）所有的人都是要呼吸的。
+2）每个学生都要参加考试。
+3）所有的人都要呼吸，并且每个学生都要考试。
+
+=== Slide 19 / 50 ===
+19
+Existential Quantifier
+Existential quantifier ∃: express“exists”，“some”，“there is”，“at least one”，“there are some”, etc.
+∃x : There exists an x in the individual domain
+For example, ∃xF(x) means there exists an x in the individual domain such that x has the property F.
+Some people are smart, and the individual domain is people.
+Some students have bread for breakfast, and the individual domain is students.
+e.g.
+1) R(x): x is smart.
+∃xR(x)
+2) E(y): y has bread for breakfast.
+∃yE(y)
+Sol.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 19 页]
+[演讲者备注]
+Existential quantifier ∃: 表达“存在”，“有的”，“ 有一个”，“至少有一个”，“有 一些”等。
+       ∃x : 个体域中有一个x     (existential quantifier)
+      如, ∃xF(x)表示个体域中有一个x具有性质F。
+有些人是聪明的，个体域为人。
+有些学生早饭吃面包，个体域为学生。
+
+=== Slide 20 / 50 ===
+20
+Universal Individual Domain
+For ∃ ，property predicates denoting the range of variation for the object are usually conjunction terms.
+Symbolize the following proposition:
+Some people are smart.
+Some students have bread for breakfast
+e.g.
+1) M(x): x is a person.
+R(x): x is smart.
+∃x(M(x) ∧ R(x))
+2) S(x): x is a student.
+E(x): x have bread for breakfast.
+∃x(S(x) ∧ E(x))
+Sol.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 20 页]
+[演讲者备注]
+全总个体域
+对于∃ ，表示客体变化范围的特性谓词通常作为合取项。
+
+=== Slide 21 / 50 ===
+21
+Example
+Example 2 Symbolize the following proposition in first-order logic
+(1) Everyone loves beauty
+(2) Some people write with his left hand
+The individual domains are:
+(a) D is the set of humans
+(b) D is the universal individual domain
+Solution：(a) D is the set of humans
+(1) ∀xG(x), G(x)：x loves beauty
+(2) ∃xG(x), G(x)：x writes with his left hand
+[演讲者备注]
+Example 2  在一阶逻辑中将下面命题符号化
+ (1)  人都爱美
+ (2)  有人用左手写字
+个体域分别为
+  (a)  D为人类集合
+  (b)  D为全总个体域
+解：(a) D为人类集合
+(1) ∀xG(x),  G(x)：x爱美
+(2) ∃xG(x),  G(x)：x用左手写字
+
+=== Slide 22 / 50 ===
+22
+Example
+(b) D is the universal individual domain
+F(x)：x is a person，G(x)：x loves beauty
+(1) ∀x(F(x)→G(x))
+(2) ∃x(F(x)∧G(x))
+1. Introduce the property predicate F(x)
+2. (1),(2) are two “basic” formulas in first-order logic
+[演讲者备注]
+(b)  D为全总个体域
+    F(x)：x为人，G(x)：x爱美
+(1) ∀x(F(x)→G(x))
+(2) ∃x(F(x)∧G(x))
+1. 引入特性谓词F(x)
+     2. (1),(2)是一阶逻辑中两个“基本”公式
+
+=== Slide 23 / 50 ===
+23
+Property Predicate
+Think : why are the principles for adding property predicates stipulated in this way? What problems will occur if you don't follow it?
+For example, to symbolize the proposition “All tigers will eat peopele”
+If P(x)：x will eat people U(x)：x is a tiger
+Then the correct form of symbolization should be
+(∀x)(U(x)→P(x))
+Its meaning is:“For any x, if x is a tiger, then x will eat people”, which is consistent with the logical meaning of the original proposition.
+If symbolized as (∀x)(U(x)∧P(x))
+Its meaning is:“For any x, x is a tiger, and x will eat people”, which is inconsistent with the logical meaning of the original proposition "all tigers will eat people".
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 23 页]
+[演讲者备注]
+想想，为什么要这样规定特性谓词加入的原则呢？若不遵循会出现什么样的问题？
+ 例如，符号化“所有的老虎都要吃人”这个命题
+     若P(x)：x会吃人 U(x)：x是老虎
+     则符号化的正确形式应该是
+		(∀x)(U(x)→P(x))
+     它的含义是：“对于任意的x, 如果x是老虎, 则x会吃人”，符合原命题的逻辑含义。
+ 若符号化为 (∀x)(U(x)∧P(x))
+     它的含义是：“对于任意的x, x是老虎, 并且x会吃人”，与原命题“所有的老虎都要吃人”的逻辑含义不符。
+
+=== Slide 24 / 50 ===
+24
+Property Predicate
+Think about it, why are the principles for adding property predicates stipulated in this way? What problems will occur if you don't follow it?
+For example，symbolize the proposition“Some students in Class 19 like palying games.”
+If P(x)：x likes playing games U(x)：x is the student in Class 19
+Then the correct form of symbolization should be
+∃x(U(x)∧P(x))
+Its meaning is ：“There is a x, x is the student in Class 19, and x likes playing games”, which is consistent with the logical meaning of the original proposition.
+If symbolized as ∃x(U(x)→P(x))
+Its meaning is:“ there is an x, If x is the student in Class 19, then x likes playing games”, Assuming that there are no students in Class 19, then the original proposition is false, but the formula becomes true because the antecedent is false.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 24 页]
+[演讲者备注]
+例如，符号化“19班有人喜欢打游戏”这个命题
+     若P(x)：x喜欢打游戏    U(x)：x是19班的学生
+     则符号化的正确形式应该是
+		∃x(U(x)∧P(x))
+     它的含义是：“存在一个x, x是19班的学生, 并且x喜欢打游戏”，符合原命题的逻辑含义.
+ 若符号化为 ∃x(U(x)→P(x))
+     它的含义是：“存在某一个x, 如果x是19班的学生, 则x喜欢打游戏”，假设19班没有学生，则原命题为假，但该公式因为前件为假反为真.
+
+=== Slide 25 / 50 ===
+25
+Example
+Example 3 Symbolize the following proposition in first-order logic
+(1) Positive numbers are greater than negative numbers
+(2) Some irrational numbers are greater than some rational numbers
+Solution：
+Note：The individual domain is not given in the question, and the universal individual domain is used.
+(1) Let F(x)：x is a positive number，G(y)：y is a negative number, L(x,y)：x>y
+∀x(F(x)→∀y(G(y)→L(x,y)))
+or ∀x∀y(F(x)∧G(y)→L(x,y))
+[演讲者备注]
+Example 3  在一阶逻辑中将下面命题符号化
+  (1) 正数都大于负数
+  (2) 有的无理数大于有的有理数
+解：
+注意：题目中没给个体域，一律用全总个体域
+(1) 令F(x)：x为正数，G(y)：y为负数,
+L(x,y)：x>y
+                    ∀x(F(x)→∀y(G(y)→L(x,y)))
+         或者   ∀x∀y(F(x)∧G(y)→L(x,y))
+
+=== Slide 26 / 50 ===
+26
+Example
+(2) Some irrational numbers are greater than some rational numbers
+Let F(x): x is an irrational number, G(y): y is a rational number L(x,y): x>y
+∃x(F(x)∧∃y(G(y)∧L(x,y)))
+or ∃x∃y(F(x)∧G(y)∧L(x,y))
+[演讲者备注]
+(2) 有的无理数大于有的有理数
+     令F(x): x是无理数, G(y): y是有理数
+ L(x,y): x>y
+                 ∃x(F(x)∧∃y(G(y)∧L(x,y)))
+     或者    ∃x∃y(F(x)∧G(y)∧L(x,y))
+
+=== Slide 27 / 50 ===
+27
+Example
+Example 4 Symbolize the following proposition in first-order logic
+(1) There is no one who does not breathe
+(2) Not everyone likes to eat candy
+Sol. (1) F(x): x is a person, G(x): x breathes
+¬∃x(F(x)∧¬G(x))
+∀x(F(x)→G(x))
+(2) F(x): x is a person, G(x): x likes to eat candy
+¬∀x(F(x)→G(x))
+∃x(F(x)∧¬G(x))
+[演讲者备注]
+例4 在一阶逻辑中将下面命题符号化
+  (1) 没有不呼吸的人
+  (2) 不是所有的人都喜欢吃糖
+解 (1)  F(x): x是人,   G(x): x呼吸
+               ¬∃x(F(x)∧¬G(x))
+         ∀x(F(x)→G(x))
+           (2)  F(x): x是人,   G(x): x喜欢吃糖
+               ¬∀x(F(x)→G(x))
+                ∃x(F(x)∧¬G(x))
+
+=== Slide 28 / 50 ===
+28
+Example
+Example 5 Symbolize the following proposition
+(1) For every number x, there exists a number y such that x<y
+(2) There exists a number y such that for every number x, x<y
+The individual domains are
+(a) D is the set of real numbers (b) D is the universal individual domain
+Sol. (a) Let L(x,y):x<y
+(1) ∀x∃yL(x,y)
+(2) ∃y∀xL(x,y)
+Note: ∀ and ∃ can’t be interchanged freely
+Obviously (1) is a true proposition, (2) is a false proposition
+[演讲者备注]
+例5 将下面命题符号化
+ (1)  对每一个数x都存在一个数y使得x<y
+ (2)  存在一个数y使得对每一个数x都有x<y
+个体域分别为
+  (a)  D为实数集合    (b)  D为全总个体域
+解 (a) 设 L(x,y):x<y
+(1)    ∀x∃yL(x,y)
+(2)    ∃y∀xL(x,y)
+注意: ∀与∃不能随意交换
+显然(1)是真命题, (2)是假命题
+
+=== Slide 29 / 50 ===
+29
+Example(Continued)
+Example 5 Suppose the individual domain is the universal individual domain, and symbolize the following proposition
+(1) For every number x, there exists a number y such that x<y
+(2) There exists a number y such that for every number x, x<y
+Sol. (b) Let R(x):x is a number L(x,y):x<y
+(1) ∀x∃y(R(x)→(R(y)∧L(x,y)))
+(2) ∃y∀x(R(y)∧(R(x)→L(x,y)))
+[演讲者备注]
+例5 设个体域为全总个体域, 将下面命题符号化
+ (1)  对每一个数x都存在一个数y使得x<y
+ (2)  存在一个数y使得对每一个数x都有x<y
+解 (b) 设R(x):x是数  L(x,y):x<y
+(1)    ∀x∃y(R(x)→(R(y)∧L(x,y)))
+(2)    ∃y∀x(R(y)∧(R(x)→L(x,y)))
+
+=== Slide 30 / 50 ===
+30
+The Use of Multiple Quantifiers
+When multiple quantifiers appear, the constraints imposed by the quantifier on the variables are usually related to the order of the quantifiers, and the order of the quantifiers cannot be reversed freely.
+For multiple quantifiers in a proposition, it is agreed to read them in order from left to right.
+For example: Suppose G(x, y): x and y can be paired, and the individual domain is shoes.
+∀x∀yG(x, y)：All x and all y can be paired.
+∃x∃yG(x, y)：There is an x that can match a certain y.
+False Proposition
+True Proposition
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 30 页]
+[演讲者备注]
+多个量词出现时，量词对变元的约束通常与量词的次序有关，量词的次序不能随意颠倒。
+对于命题中的多个量词，约定从左到右的次序读出。
+例如：设G(x,y): x与y能配成一对，个体域为鞋子。
+∀x∀yG(x,y)：所有的x和所有的y都能配成一对。
+∃x∃yG(x,y)：存在一个x与某个y能配成一对。
+
+=== Slide 31 / 50 ===
+31
+The Use of Multiple Quantifiers
+∀x∃yG(x,y)：For every x, there is a y, and x and y can be paired.
+∃y∀xG(x,y)：There is a y, and for every x, x and y can be paired.
+False Proposition
+True Proposition
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 31 页]
+[演讲者备注]
+∀x∃yG(x,y)：对于每一个x，都存在一个y，x与y能配成一对。
+∃y∀xG(x,y)：存在一个y，对于每一个x，x与y能配成一对。
+
+=== Slide 32 / 50 ===
+32
+4.2 First-order logic formulas and their interpretation
+Definition 4.1 Suppose L is a set of non-logical symbols. The alphabet of the first-order language L generated by L includes the following symbols:
+Non-logical symbols
+(1) Individual constant symbols：a, b, c, …, ai, bi, ci, …, i ≥1
+(2) Function symbols：f, g, h, …, fi, gi, hi, …, i ≥1
+(3) Predicate symbols：F, G, H, …, Fi, Gi, Hi, …, i ≥1
+Logical symbols:
+(4) Individual variable symbols：x, y, z, …, xi, yi, zi, …, i ≥1
+(5) Quantifier symbols：∀, ∃
+(6) Connective symbols：¬, ∧, ∨, →, ↔
+(7) Parentheses and commas：(, ), ，
+[演讲者备注]
+定义4.1  设L是一个非逻辑符集合, 由L生成的一阶语言L 的字母表包括下述符号：
+非逻辑符号
+   (1) 个体常项符号：a, b, c, …, ai, bi, ci, …, i ≥1
+   (2) 函数符号：f, g, h, …, fi, gi, hi, …, i ≥1
+   (3) 谓词符号：F, G, H, …, Fi, Gi, Hi, …, i ≥1
+逻辑符号
+   (4) 个体变项符号：x, y, z, …, xi, yi, zi, …, i ≥1
+   (5) 量词符号：∀, ∃
+   (6) 联结词符号：¬, ∧, ∨, →, ↔
+   (7) 括号与逗号：(, ), ，
+
+=== Slide 33 / 50 ===
+33
+Terms and Atomic Formulas of First-order Language L
+Definition 4.2 The terms of L are defined as follows:
+(1) Individual constants and individual variables are terms.
+(2) If ϕ(x1, x2, …, xn) is any n-ary function, and t1, t2, …, tn are any n terms，then ϕ(t1, t2, …, tn) is a term.
+(3) All terms are obtained by using (1),(2) a limited number of times
+Definition 4.3 Suppose R(x1, x2, …, xn) is any n-ary predicate of L ，t1, t2, …, tn are any n terms of L , then R(t1, t2, …, tn) is called the atomic formula of L .
+For example，F(x, y), F(f(x1, x2), g(x3, x4)), etc. are all atomic formulas.
+[演讲者备注]
+Definition 4.2  L  的项的定义如下：
+(1) 个体常项和个体变项是项.
+(2) 若ϕ(x1, x2, …, xn)是任意的n元函数，t1, t2, …, tn是任意的n个项，则ϕ(t1, t2, …, tn) 是项.
+(3) 所有的项都是有限次使用(1),(2)得到的
+定义4.3  设R(x1, x2, …, xn)是L 的任意n元谓词，t1, t2, …, tn  是L 的任意n个项，则称R(t1, t2, …, tn)是L 的原子公式.
+如，F(x, y), F(f(x1, x2), g(x3, x4))等均为原子公式
+
+=== Slide 34 / 50 ===
+34
+The Formula of First-order Language L
+Definition 4.4 The well-formed formula of L is defined as follows：
+(1) The atomic formula is a well-formed formula.
+(2) If A is a well-formed formula, then (¬A) is also a well-formed formula.
+(3) If A and B are well-formed formulas, then (A∧B), (A∨B), (A→B), (A↔B) are also well-formed formulas.
+(4) If A is a well-formed formula, then ∀xA, ∃xA are also well-formed formulas.
+(5) Only the symbol string formed by applying (1)-(4) a limited number of times is a well-formed formula.
+Well-formed formula abbreviated as formula
+[演讲者备注]
+定义4.4  L 的合式公式定义如下：
+ (1) 原子公式是合式公式.
+ (2) 若A是合式公式，则 (¬A)也是合式公式
+ (3) 若A, B是合式公式，则(A∧B), (A∨B), (A→B), (A↔B)也是合式公式
+ (4) 若A是合式公式，则∀xA, ∃xA也是合式公式
+ (5) 只有有限次地应用(1)—(4)形成的符号串才是合式公式.
+合式公式简称公式
+
+=== Slide 35 / 50 ===
+35
+Bound of Variable
+Definition 4.5 In the formulas ∀xA and ∃xA, x is called the guiding variable，and A is the restricted domain of the corresponding quantifier. In the restricted domain of ∀x and ∃x, all occurrences of x are called bound occurrences, while variables in A that do not have bound occurrences are called free occurrences.
+[演讲者备注]
+定义4.5  在公式 ∀xA 和 ∃xA 中，称x为指导变元，A为相应量词的辖域(restricted domain). 在∀x和 ∃x的辖域中，x的所有出现都称为约束出现(bound)，A中不是约束出现的其他变元均称为是自由出现(free)的.
+
+=== Slide 36 / 50 ===
+36
+Example
+bound variable
+restricted domain
+guiding variable
+[OCR补充]
+1) Vx(P(x) > Q(x))
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 36 页]
+
+=== Slide 37 / 50 ===
+37
+Example
+guiding variable
+restricted domain
+guiding variable
+restricted domain
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 37 页]
+
+=== Slide 38 / 50 ===
+38
+Example
+guiding variable
+restricted domain
+restricted domain
+guiding variable
+free variable
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 38 页]
+
+=== Slide 39 / 50 ===
+39
+Example
+restricted domain
+restricted domain
+restricted domain
+guiding variable
+guiding variable
+Free variable
+guiding variable
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 39 页]
+
+=== Slide 40 / 50 ===
+40
+Example
+Point out the guiding variables in the following formulas, the restricted domain of each quantifier, free and bound individual variables.
+1）∀x(F(x,y)→G(x,z))
+2）∃x(F(x,y,z)→∀y(G(x,y)∧H(x,y,z)))
+Solution：1）∀x(F(x,y)→G(x,z))
+x is the guiding variable, (F(x,y)→G(x,z)) is the restricted domain of ∀x, two occurrences of x are both bound occurrences
+The occurrences of y and z are both free occurrences.
+[演讲者备注]
+指出下列各公式中的指导变元，各量词的辖域，自由出现以及约束出现的个体变元
+1）∀x(F(x,y)→G(x,z))
+2）∃x(F(x,y,z)→∀y(G(x,y)∧H(x,y,z)))
+解：1）∀x(F(x,y)→G(x,z))
+x为指导变元，(F(x,y)→G(x,z))为∀x 的辖域，x的两次出现均为约束出现
+y与 z 均为自由出现
+
+=== Slide 41 / 50 ===
+41
+Example
+2）∃x(F(x,y,z)→∀y(G(x,y)∧H(x,y,z)))
+x is the guiding variable of ∃x, and the restricted domain is (F(x,y,z)→∀y(G(x,y)∧H(x,y,z))).
+y is the guiding variable of ∀y, and the restricted domain is (G(x,y)∧H(x,y,z)).
+The three occurrences of x are all bound occurrences, the first occurrence of y is a free occurrence, the last two occurrences are bound occurrences, and the two occurrences of z are both free occurrences.
+[演讲者备注]
+2）∃x(F(x,y,z)→∀y(G(x,y)∧H(x,y,z)))
+∃x中的x是指导变元, 辖域为(F(x,y,z)→∀y(G(x,y)∧H(x,y,z))).
+∀y中的y是指导变元, 辖域为(G(x,y)∧H(x,y,z)).
+x的3次出现都是约束出现, y的第一次出现是自由出现, 后2次是约束出现, z的2次出现都是自由出现
+
+=== Slide 42 / 50 ===
+42
+Interpretation of Formula
+Definition 4.7 Suppose L is a first-order language generated by L. The interpretation I of L consists of four parts:
+(a) Non-empty individual domain DI .
+(b) For each individual constant symbol a∈L, there is an a∈DI, a is called the interpretation of a in I.
+(c) For each n-ary function symbol f∈L, there is an n-ary function f : on DI, and f is called the interpretation of f in I.
+(d) For each n-ary predicate symbol F∈L, there is an n-ary predicate constant F on DI, and F is called the interpretation of F in I.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 42 页]
+[演讲者备注]
+定义4.7 设L 是L生成的一阶语言, L的解释I由4部分组成：
+   (a) 非空个体域 DI .
+   (b) 对每一个个体常项符号a∈L, 有一个a∈DI, 称a为a在I 中的解释.
+   (c) 对每一个n元函数符号f∈L, 有一个DI上的n元函数f:                , 称 f 为f在I中的解释.
+   (d) 对每一个n元谓词符号F∈L, 有一个DI上的n元谓词常项F , 称F为F在I中的解释.
+
+=== Slide 43 / 50 ===
+43
+Interpretation of Formula
+Suppose formula A, take the individual domain DI , replace the individual constant symbol a, function symbol f, and predicate symbol F in A with their interpretations a, f, and F in I, and call the obtained formula A′ is the interpretation of A in I, or A is interpreted as A′ in I.
+Specifying the value of a freely occurring individual variable is called an assignment.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 43 页]
+[演讲者备注]
+设公式A, 取个体域DI , 把A中的个体常项符号a、函数符号f、谓词符号F分别替换成它们在I中的解释a、f 、F , 称所得到的公式A′为A在I下的解释, 或A在I下被解释成A′.
+
+指定自由出现的个体变项的值称作赋值.
+
+=== Slide 44 / 50 ===
+44
+Example
+Example 6 Given interpretation I is as follows:
+(a) Individual domain D=R
+(b)
+(c)
+(d)
+Write the interpretation of the following formulas in I and indicate its truth value.
+(1) ∃xF(f(x,a),g(x,a))
+(2) ∀x∀y(F(f(x,y),g(x,y))→F(x,y))
+(3) ∀xF(g(x,y),a)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 44 页]
+[演讲者备注]
+例6 给定解释 I 如下：
+   (a) 个体域 D=R
+   (b)
+   (c)
+   (d)
+写出下列公式在I下的解释, 并指出它的真值.
+(1) ∃xF(f(x,a),g(x,a))
+(2) ∀x∀y(F(f(x,y),g(x,y))→F(x,y))
+(3) ∀xF(g(x,y),a)
+
+=== Slide 45 / 50 ===
+45
+Example
+(1) ∃xF(f(x,a),g(x,a))
+∃x(x+0=x⋅0)
+Example 6 Given interpretation I is as follows:
+(a) Individual domain D=R
+(b)
+(c)
+(d)
+(2) ∀x∀y(F(f(x,y),g(x,y))→F(x,y))
+∀x∀y(x+y=x⋅y→x=y)
+(3) ∀xF(g(x,y),a)
+∀x(x⋅y=0)
+Sol.
+True
+False
+The truth value is uncertain,
+it is not a proposition
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch04_en.ppt 第 45 页]
+
+=== Slide 46 / 50 ===
+46
+Closed Formula
+Definition 4.6 If formula A does not contain freely occurring individual variables, then A is called a closed formula.
+For example, ∀x∀y(F(x)∧G(y)→H(x,y)) is a closed formula，
+and ∃x(F(x)∧G(x,y)) is not a closed formula.
+Theorem 4.1 A closed formula is a proposition in any interpretation
+Note: A formula that is not a closed may or may not be a proposition in interpretation.
+For example： ∀x(x⋅y=0) is not a proposition
+∀x((x⋅0=1)→(x=y)) is a true proposition
+[演讲者备注]
+定义4.6  若公式A中不含自由出现的个体变项，则称A为封闭的公式，简称闭式.
+例如，∀x∀y(F(x)∧G(y)→H(x,y)) 为闭式，
+而        ∃x(F(x)∧G(x,y)) 不是闭式
+定理4.1  闭式在任何解释下都是命题
+     注意: 不是闭式的公式在解释下可能是命题, 也可能不是命题.
+ 例如： ∀x(x⋅y=0)不是命题
+ ∀x((x⋅0=1)→(x=y))是真命题
+
+=== Slide 47 / 50 ===
+47
+Formula Type
+Definition 4.8 If formula A is true in any interpretation, then A is called a tautology. If A is false in any interpretation, then A is called a contradiction. If there is at least one interpretation that makes A true, then A is called contingency.
+Some notes：
+A tautology is a contingency, but the reverse is not true.
+In first-order logic, the problem of determining the type of any given formula is undecidable.
+[演讲者备注]
+定义4.8 若公式A在任何解释下均为真, 则称A为永真式(逻辑有效式). 若A在任何解释下均为假, 则称A为矛盾式(永假式). 若至少有一个解释使A为真, 则称A为可满足式.
+几点说明：
+永真式为可满足式，但反之不真 。
+在一阶逻辑中，判断任意给定公式类型的问题是不可判定的。
+Tautology, Contradiction, Contingency
+
+=== Slide 48 / 50 ===
+48
+Substitution Instance
+Definition 4.9 Suppose A0 is a propositional formula with propositional variables p1, p2, …, pn, A1, A2, …, An are n predicate formulas. Use Ai (1≤i≤n) to replace pi in A0 everywhere，and we get formula A that is called a substitution instance of A0.
+For example， F(x)→G(x), ∀xF(x)→∃yG(y) are all substitution instances of p→q.
+Theorem4.2 The substitution instances of tautology is always tautology, and the substitution instance of contradictions is always contradictions.
+[演讲者备注]
+定义4.9  设A0是含命题变项 p1, p2, …, pn的命题公式，A1, A2, …, An是n个谓词公式，用Ai (1≤i≤n) 处处代替A0中的pi，所得公式A称为A0的代换实例.
+例如， F(x)→G(x), ∀xF(x)→∃yG(y)等都是p→q的代换实例.
+定理4.2 重言式的代换实例都是永真式，矛盾式的代换实例都是矛盾式.
+
+=== Slide 49 / 50 ===
+49
+Example
+Example 7 Determine which of the following formulas are tautologies and which are contradictions?
+(1) ∀xF(x)→(∃x∃yG(x,y)→∀xF(x))
+(2)¬(∀xF(x)→∃yG(y))∧∃yG(y)
+(3)∀x(F(x)→G(x))
+(4)∃x(F(x)∧G(x))
+Solution：
+(1) The substitution instance of tautology p→(q→p) , so it is a tautology.
+(2) The substitution instance of contradiction ¬(p→q)∧q, so it is a contradiction.
+[演讲者备注]
+例7  判断下列公式中，哪些是永真式，哪些是矛盾式？
+     (1) ∀xF(x)→(∃x∃yG(x,y)→∀xF(x))
+(2)¬(∀xF(x)→∃yG(y))∧∃yG(y)
+(3)∀x(F(x)→G(x))
+(4)∃x(F(x)∧G(x))
+解：
+(1)重言式 p→(q→p) 的代换实例，故为永真式.
+(2)矛盾式¬(p→q)∧q 的代换实例，故为永假式.
+
+=== Slide 50 / 50 ===
+50
+Example
+(3) ∀x(F(x)→G(x))
+Interpretation I1: Individual domain N, F(x):x>7, G(x): x>4, True
+InterpretationI2: Individual domain N, F(x):x<7, G(x):x<4, False
+Conclusion: a contingency that is not a tautology
+(4)∃x(F(x)∧G(x))
+Interpretation I1: D1=N, F(x):x is an even number, G(x): x is a prime number, True.
+Interpretation I2:D2=N, F(x):x is an even number, G(x): x is an odd number, False.
+Conclusion: a contingency that is not a tautology
+[演讲者备注]
+(3) ∀x(F(x)→G(x))
+解释I1: 个体域N, F(x):x>7,  G(x): x>4, 真
+解释I2:  个体域N, F(x):x<7, G(x):x<4,  假
+结论: 非永真式的可满足式
+(4)∃x(F(x)∧G(x))
+解释I1: D1=N,  F(x):x是偶数,  G(x): x是素数,  真。
+解释I2:D2=N,  F(x):x是偶数,  G(x): x是奇数,  假。
+结论: 非永真式的可满足式

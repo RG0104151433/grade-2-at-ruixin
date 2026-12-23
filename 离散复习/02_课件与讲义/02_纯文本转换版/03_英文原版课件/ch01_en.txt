@@ -1,0 +1,919 @@
+=== Slide 1 / 56 ===
+1
+Discrete Mathematics
+School of Computer Science and Technology
+Beijing Institute of Technology
+Li Jianwu
+ljw@bit.edu.cn
+
+=== Slide 2 / 56 ===
+2
+Introduction
+Discrete mathematics is a discipline that studies the structures and relationships of discrete objects, typically involving finite or countable number of elements. It provides a comprehensive description of the discrete nature of computer science and finds wide applications in various areas of computer theory and software and hardware development.
+Discrete mathematics was formed in the early 1970s and is an important branch of modern mathematics.
+[演讲者备注]
+离散数学是研究离散量的结构及相互关系的学科，其研究对象一般是有限个或可数个元素。它充分描述了计算机科学离散性的特点，在计算机理论研究及软、硬件开发的各个领域有着广泛的应用。
+离散数学形成于二十世纪七十年代初期，是现代数学的重要分支。
+
+=== Slide 3 / 56 ===
+3
+Introduction
+Discrete mathematics plays an instrumental role in computer science.
+Discrete mathematics is closely related to various courses in computer science such as data structures, algorithm analysis and design, database principles and design, artificial intelligence, operating systems, compiler theory, and computer networks.
+The prerequisite courses include advanced calculus, linear algebra, and computer introduction.
+[演讲者备注]
+离散数学在计算机科学中起着工具性的作用。
+离散数学与计算机科学中的数据结构、算法分析与设计、数据库原理与设计、人工智能、操作系统、编译原理、计算机网络等课程联系紧密。
+先修课为高等数学、线性代数和计算机导论。
+
+=== Slide 4 / 56 ===
+4
+Teaching Objectives
+To provide essential knowledge preparation for theoretical teaching in computer science;
+To cultivate abstract thinking and reasoning abilities;
+To foster the ability to solve practical problems.
+[演讲者备注]
+为计算机专业理论讲授作好必要的知识准备;
+培养抽象思维和推理能力;
+培养解决实际问题的能力.
+
+=== Slide 5 / 56 ===
+5
+Textbooks and References
+《离散数学》
+屈婉玲等编著 高等教育出版社出版
+《 Discrete Mathematics 》Qu Wanling, Higher Education Press
+《离散数学》
+左孝凌 上海科学技术文献出版社
+《 Discrete Mathematics 》Zuo Xiaoling, Shanghai Science and Technology Literature Press
+《离散数学及其应用》（中、英文版）
+Kenneth H.Rosen 机械工业出版社 Machinery Industry Press
+http://www.mhhe.com/rosen
+《Discrete Mathematics And Its Applications》
+(Chinese and English editions)
+
+=== Slide 6 / 56 ===
+6
+Main Contents of the Book
+Mathematical logic
+Set theory
+Algebraic structures
+Graph theory
+[演讲者备注]
+数理逻辑
+集合论
+代数结构
+图论
+
+=== Slide 7 / 56 ===
+7
+Part One: Mathematical Logic
+[演讲者备注]
+第一部分 数理逻辑
+
+=== Slide 8 / 56 ===
+Part One Mathematical Logic
+8
+Mathematical Logic
+Logic is a science that studies the forms and laws of thinking.
+Mathematical logic is a science that uses mathematical methods to study the laws of inference. It is a method that introduces a set of symbolic systems, so it is also called symbolic logic.
+Mathematical logic is the foundation of modern computer technology.
+[演讲者备注]
+逻辑学是一门研究思维形式及思维规律的科学。(Logic)
+数理逻辑是用数学方法来研究推理的规律科学，就是引进一套符号体系的方法，所以又称为符号逻辑。
+数理逻辑是现代计算机技术的基础 。
+
+=== Slide 9 / 56 ===
+One person said: "I'm lying."
+If his words are true, then based on his words it can be inferred he is indeed lying, his statement is false. Contradiction.
+If his statement is false, that is, " I am not lying," then it means his words are true. Contradiction.
+Liar Paradox
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 9 页]
+[演讲者备注]
+说谎者悖论
+ 一个人说:“我正在说谎。”
+如果这个人说的是真话，那么根据他的话可以推知他说的是假话，矛盾。
+如果这个人说的是假话，即“我没有说谎”，即他说的是真话，矛盾。
+
+=== Slide 10 / 56 ===
+10
+Part One: Mathematical Logic
+Main Contents
+Propositional Logic: Basic Concepts
+Propositional Logic: Equivalence Calculus
+Propositional Logic: Inference Theory
+First-Order Logic: Basic Concepts
+First-Order Logic: Equivalence Calculus and Inference
+[演讲者备注]
+第一部分 数理逻辑
+主要内容 命题逻辑基本概念 命题逻辑等值演算 命题逻辑推理理论 一阶逻辑基本概念 一阶逻辑等值演算与推理
+
+=== Slide 11 / 56 ===
+11
+Chapter 1 Basic Concepts of Propositional Logic
+1.1 Propositions and Connectives
+Propositions and Their Classification
+Connectives and Compound Propositions
+1.2 Propositional Formulas and Their Assignments
+[演讲者备注]
+第一章 命题逻辑(Propositional Logic)的基本概念
+1.1 命题(Propositions)与联结词(Connectives)
+命题及其分类 联结词与复合命题(Compound Propositions)
+1.2 命题公式及其赋值
+
+=== Slide 12 / 56 ===
+12
+1.1 Propositions and Connectives
+Propositions and Truth Values
+Proposition: A declarative sentence with the only judgment result.
+Truth Value of a Proposition: the result of a judgment
+Possible Truth Values: True or False.
+True Propositions and False Propositions
+Note:
+Exclamatory sentences, imperative sentences, and interrogative sentences are not propositions.
+Paradoxes in declarative sentences are not propositions.
+[演讲者备注]
+1.1 命题与联结词
+命题与真值
+  命题：判断结果惟一的陈述句(Declarative Sentence)
+  命题的真值：判断的结果
+  真值的取值：真或假(True or False)
+  真命题与假命题
+注意：
+感叹句、祈使句、疑问句都不是命题
+陈述句中的悖论不是命题
+
+=== Slide 13 / 56 ===
+13
+Example 1 Which of the following sentences are propositions?
+(1) π is a rational number
+(2) 2 + 5 = 7.
+(3) x + 5 > 3.
+(4) Do you go to the classroom?
+(5) This apple is so big!
+(6) Please don’t talk!
+(7) It will snow heavily on
+New Year's Day in 2050.
+(8) This proposition is false.
+False
+Concept of Propositions
+True
+Not a Proposition
+Not a Proposition
+Not a Proposition
+Not a Proposition
+Proposition (unknown truth value currently)
+Not a Proposition (Paradox)
+[演讲者备注]
+命题概念
+例1 下列句子中那些是命题？
+ (1) π 是有理数. 假
+ (2) 2 + 5 = 7. 真
+ (3)  x + 5 > 3.不
+ (4) 你去教室吗？不
+ (5) 这个苹果真大呀！不
+ (6) 请不要讲话！不
+ (7) 2050年元旦下大雪.命题真值未知
+  (8) 本命题是假的。不，悖论
+
+=== Slide 14 / 56 ===
+14
+Classification of Propositions
+Classification of Propositions: Simple Propositions (also called Atomic Propositions) and Compound Propositions.
+Symbolization of Simple Propositions
+Simple propositions are represented using lowercase English letters p, q, r, …, pi, qi, ri (i≥1).
+"1" is used to denote true, and "0" is used to denote false. For example, let:
+p：π is a rational number, then the truth value of p is 0,
+q：2 + 5 = 7，then the truth value of q is 1.
+[演讲者备注]
+命题分类
+命题分类：简单命题（也称原子命题）与复合命题。
+简单命题符号化
+用小写英文字母 p, q, r, …, pi, qi, ri (i≥1)表示简单命题。
+用“1”表示真，用“0”表示假。例如，令
+     p：π是有理数，则 p 的真值为0，
+     q：2 + 5 = 7，则 q 的真值为1。
+
+=== Slide 15 / 56 ===
+15
+Examples
+Symbolize the atomic propositions that appear in each of the following propositions.
+It is incorrect that π
+is a rational number
+2 is an even prime number.
+2 or 4 is a prime number.
+If 2 is prime, then 3 is prime.
+2 is prime if and only if 3 is prime.
+p: π is a rational number
+p: 2 is even, q : 2 is prime
+p: 2 is prime, q: 4 is prime
+q: 3 is prime
+p: 2 is prime
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 15 页]
+[演讲者备注]
+实例
+将下面各命题中的出现原子命题符号化.
+π是有理数是不对的。p: π是有理数
+2是偶素数。p: 2是偶数， q: 2是素数
+2或4是素数。p: 2是素数， q: 4是素数
+如果2是素数，则3是素数。p: 2是素数
+2是素数当且仅当3是素数。q: 3是素数
+
+=== Slide 16 / 56 ===
+16
+Negation Connective
+Definition 1.1 Let p be a proposition. The compound proposition "not p" (or "the negation of p") is called the negation of p, denoted as ¬p, where the symbol ¬ is called the negation connective. It is stipulated that ¬p is true if and only if p is false.
+| p |
+| --- |
+| 0 |
+| 1 |
+| ¬p |
+| --- |
+| 1 |
+| 0 |
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 16 页]
+[演讲者备注]
+否定联结词
+定义1.1 设 p为命题，复合命题“非p”(或“p的否定”)称为p的否定式(Negation)，记作¬p，符号¬称作否定联结词. 规定¬p 为真当且仅当p为假.
+
+=== Slide 17 / 56 ===
+17
+Conjunction Connective
+Definition 1.2 Let p,q be two propositions. The compound proposition " p and q " is called the conjunction of p and q, denoted as p ∧ q, where ∧ is called the conjunction connective. It is stipulated that p ∧ q is true if and only if both p and q are true.
+| p | q |
+| --- | --- |
+| 0 | 0 |
+| 0 | 1 |
+| 1 | 0 |
+| 1 | 1 |
+| p ∧ q |
+| --- |
+| 0 |
+| 0 |
+| 0 |
+| 1 |
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 17 页]
+[演讲者备注]
+合取联结词
+定义1.2 设p,q为两个命题，复合命题“p并且q”(或“p与 q”)称为p与q的合取式(Conjunction)，记作p ∧ q, ∧ 称作合取联结词. 规定p ∧ q为真当且仅当p与q同时为真.
+
+=== Slide 18 / 56 ===
+18
+Example 2 Symbolize the following propositions.
+(1) Wu Ying is both hardworking and smart.
+(2) Wu Ying is not only hardworking but also smart.
+(3) Although Wu Ying is smart, she is not hardworking.
+(4) Zhang Hui and Wang Li are both excellent students.
+Examples of Conjunction Connective
+[演讲者备注]
+合取联结词的实例
+例2   将下列命题符号化.
+  (1) 吴颖既用功又聪明.
+  (2) 吴颖不仅用功而且聪明.
+  (3) 吴颖虽然聪明，但是不用功.
+  (4) 张辉与王丽都是三好生.
+
+=== Slide 19 / 56 ===
+19
+Solution. Let p : Wu Ying is hardworking, q : Wu Ying is smart.
+(1) Wu Ying is both hardworking and smart.
+(2) Wu Ying is not only hardworking but also smart.
+(3) Although Wu Ying is smart, she is not
+hardworking.
+(4) Zhang Hui and Wang Li are both
+excellent students.
+Examples of Conjunction Connective
+p∧q
+p∧q
+¬p∧q
+p∧q
+Let p:Zhang Hui is an excellent student, q: Wang Li is an excellent student.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 19 页]
+[演讲者备注]
+(1)—(3) 说明描述合取式的灵活性与多样性
+(4)—(5) 要求分清 “与” 所联结的成分
+解 令p:吴颖用功, q:吴颖聪明
+ (1)吴颖既用功又聪明. p∧q
+ (2)吴颖不仅用功而且聪明. p∧q
+ (3)吴颖虽然聪明，但不用功. ¬p∧q
+ (4)张辉与王丽都是三好生. p∧q
+
+=== Slide 20 / 56 ===
+20
+Examples of Conjunction Connective
+p ：It will rain today q：It will rain tomorrow
+p ∧ q：It will rain today and it will rain tomorrow
+It will rain today and tomorrow
+It will rain both today and tomorrow
+p ：we are singing q：we are dancing
+p ∧ q：We are singing and dancing at the same time.
+[演讲者备注]
+p ：今天下雨  q：明天下雨
+     p ∧ q：今天下雨并且明天下雨
+			        今天与明天都下雨
+                       这两天都下雨
+p ：我们唱歌  q：我们跳舞
+     p ∧ q：我们一边唱歌一边跳舞
+
+=== Slide 21 / 56 ===
+21
+Examples of Conjunction Connective
+p ：He is smart q：He is hardworking
+He is both smart and hardworking.
+p ∧ q
+He is smart, but he is not hardworking.
+p ∧¬q
+He is not only smart, but also hardworking.
+p ∧ q
+It's not that he's not smart, it's that he is not hardworking.
+¬(¬ p) ∧¬q
+[演讲者备注]
+p ：他聪明q：他用功
+他既聪明又用功.
+           p ∧ q
+他虽然聪明，但不用功。
+           p ∧¬q
+他不仅聪明，而且用功。
+           p ∧ q
+他不是不聪明，而是不用功。
+   ¬(¬ p) ∧¬q
+
+=== Slide 22 / 56 ===
+22
+Examples of Conjunction Connective
+Note：Can you use ∧ as soon as you see conjunction connectives like “and” ?
+Zhang Hui and Wang Li are classmates.
+p: Zhang Hui and Wang Li are classmates. (Simple Proposition)
+Note：In mathematical logic, two propositions without inherent connection can be connected using connectives.
+p：I'm going to see a movie.
+q：There are ten tables in the room.
+p ∧ q is allowed in logic.
+[演讲者备注]
+注意：不要一看到与、和等联结词就用∧。
+张辉与王丽是同学。
+p:张辉与王丽是同学（简单命题）
+注意：在数理逻辑中可以把两个没有内在联系的命题用联结词连接起来。
+p：我去看电影
+q：房间里有十张桌子
+p ∧ q 在逻辑学中允许
+
+=== Slide 23 / 56 ===
+23
+Disjunction Connective
+Definition 1.3 Let p, q be two propositions. The compound proposition “p or q” is called the disjunction of p and q，denoted as p ∨ q， where ∨ is called disjunction connective. It is stipulated that p ∨ q is false if and only if both p and q are false(inclusive or).
+| p | q |
+| --- | --- |
+| 0 | 0 |
+| 0 | 1 |
+| 1 | 0 |
+| 1 | 1 |
+| p ∨ q |
+| --- |
+| 0 |
+| 1 |
+| 1 |
+| 1 |
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 23 页]
+[演讲者备注]
+析取联结词
+定义1.3 设p, q为两个命题，复合命题“p或q”称作p与q的析取式(Disjunction)，记作p ∨ q， ∨称作析取联结词. 规定p ∨ q为假当且仅当p与q同时为假（相容或）.
+inclusive or相容或
+异或、独占或、排他或exclusive or
+
+=== Slide 24 / 56 ===
+24
+Examples of Disjunction Connective
+He might be a 100m or 400m champion.
+p ∨ q
+Free soup or fruit plate when you spend RMB 100 or more in dining.
+(Exclusive OR)
+( p ∧ ¬q) ∨ (¬p ∧ q)
+[演讲者备注]
+他可能是100米或400米赛跑的冠军.
+用餐满100元可以赠送免费汤或果盘.
+
+=== Slide 25 / 56 ===
+25
+Examples of Disjunction Connective
+Example 3 Symbolize the following propositions
+(1) 2 or 4 are prime numbers.
+(2) 2 or 3 are prime numbers.
+(3) 4 or 6 are prime numbers.
+(4) Yuanyuan can only take an apple or a pear.
+(5) Xiao Li was born in 1995 or 1996.
+[演讲者备注]
+Example 3  将下列命题符号化
+(1) 2 或 4 是素数.
+(2) 2 或 3 是素数.
+(3) 4 或 6 是素数.
+(4) 小元元只能拿一个苹果或一个梨.
+(5) 小李生于 1995 年或 1996 年.
+
+=== Slide 26 / 56 ===
+26
+Example 3 Symbolize the following propositions
+2 or 4 are prime numbers.
+(2) 2 or 3 are prime numbers.
+(3) 4 or 6 are prime numbers.
+Examples of Disjunction Connective
+Let p: 2 is a prime number and q:4 is a
+prime number, p∨q
+Let p: 2 is a prime number and q: 3 is a
+prime number, p∨q
+Let p: 4 is a prime number and q: 6 is a
+prime number, p∨q
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 26 页]
+[演讲者备注]
+例3  将下列命题符号化
+2 或 4 是素数.
+(2) 2 或 3 是素数.
+(3) 4 或 6 是素数.
+
+=== Slide 27 / 56 ===
+27
+Examples of Disjunction Connective
+(4) Yuanyuan can only take an apple or a pear.
+(5) Xiao Li was born in 1995 or 1996.
+Let p: Yuanyuan take an apple, q: Yuanyuan take a pear
+(p∧¬q)∨(¬p∧q)
+Let p: Xiao Li was born in 1995, q: Xiao Li was born in 1996
+(p∧¬q)∨(¬p∧q) or p∨q
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 27 页]
+[演讲者备注]
+(4) 小元元只能拿一个苹果或一个梨.
+
+(5) 小李生于 1995 年或 1996 年.
+
+=== Slide 28 / 56 ===
+28
+Implication Connective
+Definition 1.4 Let p, q be two propositions. The compound proposition “If p, then q” is called the implication (or conditional) of p and q, denoted as p→q，and p is the hypothesis (or antecedent or premise) of the implication, q is the conclusion (or consequence) of the implication，and → is called the implication connective. It is stipulated that p→q is false if and only if p is true and q is false.
+| p | q |
+| --- | --- |
+| 0 | 0 |
+| 0 | 1 |
+| 1 | 0 |
+| 1 | 1 |
+| p → q |
+| --- |
+| 1 |
+| 1 |
+| 0 |
+| 1 |
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 28 页]
+[演讲者备注]
+蕴涵联结词
+定义1.4 设p, q为两个命题，复合命题“如果p, 则q”称作p与q的蕴涵式(Conditional, implication) ，记作p→q，并称p是蕴涵式的前件(Hypothesis or  Antecedent  or  Premise)，q为蕴涵式的后件(Conclusion or  Consequence)，→称作蕴涵联结词. 规定：p→q为假当且仅当p为真q为假.
+
+=== Slide 29 / 56 ===
+29
+Implication Connective
+The logical relationship of p→q：
+p is a sufficient condition for q ， or：q is a necessary condition for p。
+Note：When p is false, p→q is always true.
+If the weather is nice, I will go for a walk.
+p → q
+If I get this novel I will read it to the end.
+p → q
+If the snow is black, the sun rises in the west.
+p → q
+[演讲者备注]
+p→q 的逻辑关系：p为 q 的充分条件，
+                     或者：q为 p 的必要条件。
+注意：当 p 为假时，p→q恒为真。
+如果天气好，我就去游玩。
+                        p     →        q
+如果我得到这本小说，我将读完它。
+                             p                      →        q
+如果雪是黑的，那么太阳从西方升起。
+                         p          →               q
+
+=== Slide 30 / 56 ===
+30
+Examples of Implication Connective
+I will travel only if I have time.
+p: I will travel q: I have time
+p → q
+p: not rain q: I ride a bicycle to work
+If it doesn’t rain, I will ride a bicycle to work
+p → q
+I will ride a bicycle to work only if it doesn't rain. q → p
+[演讲者备注]
+我将去旅游，仅当我有时间。
+p: 我去旅游  q: 我有时间
+p → q
+p: 不下雨   q: 我骑自行车上班
+只要不下雨，我就骑自行车上班
+                   p → q
+只有不下雨，我才骑自行车上班。
+                   q → p
+
+=== Slide 31 / 56 ===
+31
+Examples of Implication Connective
+Unless you work hard, you can’t succeed.
+you can not succeed, unless you work hard.
+p: you work hard q: you succeed
+¬p → ¬q or q → p
+| p | q | ¬p | ¬q | q→p | ¬p→¬q |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 0 | 1 | 1 | 1 | 1 |
+| 0 | 1 | 1 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 1 |
+| 1 | 1 | 0 | 0 | 1 | 1 |
+[演讲者备注]
+除非你努力，否则你不能成功。
+除非你努力，你才能成功。
+你不能成功，除非你努力。
+p: 你努力  q: 你成功
+¬p → ¬q  或 q → p
+
+=== Slide 32 / 56 ===
+32
+Example 4 Let p be：it’s cold, q be：Xiao Wang wears jacket，symbolize the following propositions
+(1) As long as it’s cold，Xiao Wang will wear jacket.
+(2) Because it’s cold, Xiao Wang wears jacket.
+(3) If Xiao Wang doesn’t wear jacket, then it’s not cold.
+(4) Only when it’s cold，Xiao Wang wears jacket.
+(5) Unless it’s cold，Xiao Wang will not wear jacket.
+(6) Unless Xiao Wang wears jacket, it’s not cold.
+(7) If it’s not cold，then Xiao Wang will not wear jacket.
+(8) Xiao Wang wears jacket only if it’s cold.
+Examples of Implication Connective
+p→q
+p→q
+¬q→¬p or p→q
+q→p
+¬p→¬q or q→p
+¬q→¬p or p→q
+¬p→¬q or q→p
+q→p
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 32 页]
+[演讲者备注]
+注意： p→q 与 ¬q→¬p 等值（真值相同）
+
+=== Slide 33 / 56 ===
+33
+Examples of Implication Connective
+If today is Sunday, then 2+3=5.
+(always be true)
+If today is Sunday, then 2+3=6.
+(Every day except Sunday is true)
+[演讲者备注]
+如果今天是星期天，那么2+3=5.
+                                         (永为真)
+如果今天是星期天，那么2+3=6.
+                      (除星期天外，天天真）
+
+=== Slide 34 / 56 ===
+34
+Biconditional Connective
+Definition 1.5 Let p, q be two propositions. The compound proposition “p if and only if” is called the biconditional of and p and q, denoted as p↔q, and ↔ is called the biconditional connective. It is stipulated that p↔q is true if and only if p and q are both true or false at the same time.
+| p | q |
+| --- | --- |
+| 0 | 0 |
+| 0 | 1 |
+| 1 | 0 |
+| 1 | 1 |
+| p ↔ q |
+| --- |
+| 1 |
+| 0 |
+| 0 |
+| 1 |
+The logical relationship of p↔q : p and q are necessary and sufficient conditions for each other.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 34 页]
+[演讲者备注]
+等价联结词
+定义1.5 设 p, q为两个命题，复合命题“p当且仅当q”称作p与q的等价式(Biconditionals)，记作p↔q，↔称作等价联结词.  规定p↔q为真当且仅当p与q同时为真或同时为假.
+p↔q 的逻辑关系：p与q互为充分必要条件
+
+=== Slide 35 / 56 ===
+35
+Biconditional Connective
+Example 5 Find the truth value of the following compound propositions
+(1) 2 + 2 ＝ 4 if and only if 3 + 3 ＝ 6.
+(2) 2 + 2 ＝ 4 if and only if 3 is even.
+(3) 2 + 2 ＝ 4 if and only if the sun rises from the east.
+(4) 2 + 2 ＝ 4 if and only if The United States is located in Africa.
+(5) The necessary and sufficient condition for function f (x) to be differentiable at x0 is that it is continuous at x0 .
+1
+0
+0
+1
+0
+[演讲者备注]
+Example 5 求下列复合命题的真值
+(1) 2 + 2 ＝ 4 当且仅当 3 + 3 ＝ 6.
+(2) 2 + 2 ＝ 4 当且仅当 3 是偶数.
+(3) 2 + 2 ＝ 4 当且仅当太阳从东方升起.
+(4) 2 + 2 ＝ 4 当且仅当美国位于非洲.
+(5) 函数 f (x) 在 x0 可导的充要条件是它在 x0 连续.
+
+=== Slide 36 / 56 ===
+36
+Examples of Biconditional Connective
+If two triangles are congruent, then their three sets of corresponding sides are equal; and vice versa.
+When Wang Xiaohong is in a happy mood, she sings; conversely, when she sings, she must be in a happy mood.
+Common words for p ↔ q：
+p if and only if q.
+p is a necessary and sufficient condition for q.
+If p then q; vice versa.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 36 页]
+[演讲者备注]
+如果两个三角形全等,则它们的三组对应边相等；反之亦然.
+当王晓红心情愉快时，她就唱歌；反之，当她唱歌时，一定心情愉快.
+表示 p ↔ q 的常用词：
+p当且仅当q.
+p是q的充要条件.
+如果p则q;反之亦然.
+
+=== Slide 37 / 56 ===
+37
+Chapter 1 Propositional Logic
+Summary of Connectives
+[OCR补充]
+X
+0  1  0  0
+1  1  1  0  0
+1  1  0  0  0
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 37 页]
+[演讲者备注]
+联结词小结
+第一章 命题逻辑
+
+=== Slide 38 / 56 ===
+38
+1.2 Propositional Formulas and Their Assignment
+Propositional Variable and Formula
+Propositional Variable
+Formula
+Hierarchy of Formula
+Formula Assignment (or Valuation)
+Formula Assignment
+Formula Type
+Truth Table
+[演讲者备注]
+命题变项与合式公式
+命题变项
+合式公式
+合式公式的层次
+公式的赋值
+公式赋值
+公式类型
+真值表
+
+=== Slide 39 / 56 ===
+39
+Propositional Variable
+Propositional Constant：A proposition identifier represents a certain proposition, and the identifier is called a propositional constant.
+Propositional Variable：If a propositional identifier is only a position mark representing any proposition, it is called a propositional variable.
+Propositional constant and propositional variable are represented by p, q, r, …, pi, qi, ri, …, etc.
+[演讲者备注]
+命题变项
+命题常项：一个命题标识符表示确定的命题，该标识符称为命题常项。
+命题变项（命题变元）：命题标识符如仅是表示任意命题的位置标志，就称为命题变项。
+常项与变项均用 p, q, r, …, pi, qi, ri, …, 等表示.
+
+=== Slide 40 / 56 ===
+40
+Well-formed Formula
+Definition 1.6 Recursive definition of well-formed formula (referred to as formula) ：
+(1) A single proposition variable and proposition constant are well-formed formula, which are called atomic proposition formulas；
+(2) If A is a well-formed formula, then so is (¬A) ；
+(3) If A, B are well-formed formulas, then (A∧B), (A∨B), (A→B), (A↔B) are also；
+(4) Only the symbol string formed by applying (1)—(3) a limited number of times is a well-formed formula.
+The precedence of operations of connectives：
+¬, ∧, ∨, →, ↔ Outer parentheses can be omitted
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 40 页]
+[演讲者备注]
+合式公式
+定义1.6 合式公式（简称公式）的递归定义：
+(1) 单个命题变项和命题常项是合式公式, 称作原子命题公式；
+(2) 若A是合式公式，则 (¬A)也是；
+(3) 若A, B是合式公式，则(A∧B), (A∨B),
+  (A→B), (A↔B)也是；
+(4) 只有有限次地应用(1)—(3) 形成的符号串才是合式公式。
+联结词的运算顺序：¬, ∧, ∨, →, ↔
+外层括号可以省去
+
+=== Slide 41 / 56 ===
+41
+Hierarchy of Well-formed Formula
+Definition 1.7
+(1) If formula A is a single proposition variable, then A is called a 0-level formula.
+(2) To say that A is an n+1 (n≥0) level formula is to refer to one of the following cases:
+(a) A=¬B, B is a formula with level n；
+(b) A=B∧C, where B,C are formulas with level i and j, respectively, and n=max(i,j) ;
+(c) A=B∨C, where the levels of B,C and n are the same as (b);
+(d) A=B→C, where the levels of B,C and n are the same as (b); (e) A=B↔C, where the levels of B,C and n are the same as (b);
+(3) If the level of formula A is k, , then A is called a k-level (layer) formula.
+[演讲者备注]
+合式公式的层次
+Definition 1.7
+(1)  若公式A是单个命题变项，则称A为0层公式.
+(2)  称 A 是 n+1(n≥0) 层公式是指下面情况之一：
+       (a) A=¬B, B 是 n 层公式；
+       (b) A=B∧C, 其中B,C 分别为 i 层和 j 层公式，
+            且 n=max(i,j)；
+
+       (c) A=B∨C, 其中 B,C 的层次及 n 同(b)；
+       (d) A=B→C, 其中B,C 的层次及 n 同(b)；
+       (e) A=B↔C, 其中B,C 的层次及 n 同(b).
+(3)  若公式A的层次为k, 则称A为k层公式.
+
+=== Slide 42 / 56 ===
+42
+Hierarchy of Well-formed Formula
+Formula (p ∧(q ∨ r))→(q ∧(¬ s ∨ r)) ：4-level formula
+(p ∧(q ∨ r))→(q ∧(¬ s ∨ r))
+p ∧(q ∨ r) q ∧(¬ s ∨ r)
+p q ∨ r q ¬ s ∨ r
+q r ¬s r
+s
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 42 页]
+[演讲者备注]
+合式公式的层次
+
+=== Slide 43 / 56 ===
+43
+Hierarchy of Well-formed Formula
+For example: formula
+A=p
+B=¬p
+C=¬p→q
+D=¬(p→q)↔r
+E=((¬p∧q) →r) ↔(¬r∨s)
+0-level
+1-level
+2-level
+3-level
+4-level
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 43 页]
+[演讲者备注]
+合式公式的层次
+
+=== Slide 44 / 56 ===
+44
+Formula Assignment
+Definition 1.8 Let p1, p2, … , pn be all propositional variables in formula A. Assigning a truth value to each of p1, p2, … , pn, which is called a assignment (valuation) or interpretation of A.
+If A is set to 1, then this set of values is called the true assignment (valuation) of A;
+If A is set to 0, then this set of values is called the false assignment (valuation) of A;
+[演讲者备注]
+定义1.8  设p1, p2, … , pn是出现在公式A中的全部命题变项, 给p1, p2, … , pn各指定一个真值, 称为对A的一个赋值或解释Interpretation.
+若使A为1, 则称这组值为A的成真赋值;
+若使A为0, 则称这组值为A的成假赋值.
+
+=== Slide 45 / 56 ===
+45
+Some Notes on Formula Assignment
+Only p1, p2, … , pn appear in A . Assigning the value α=α1α2…αn to A means p1=α1, p2=α2, …, pn=αn, αi=0 or 1, and no punctuation marks appear between αi.
+Only p, q, r, …, appear in A. Assigning the value α1α2α3… to A means
+p=α1, q=α2 , r=α3 …
+A formula with n propositional variables has 2n assignments.
+For example, the formula ¬(p→q)↔r has 23=8 assignments.
+000, 010, 101, 110 are true assignments.
+001, 011, 100, 111 are false assignments.
+[演讲者备注]
+A中仅出现 p1, p2, … , pn，给A赋值α=α1α2…αn是指p1=α1, p2=α2, …, pn=αn, αi=0或1, αi之间不加标点符号.
+ A中仅出现 p, q, r, …, 给A赋值α1α2α3…是指
+p=α1, q=α2 , r=α3 …
+含n个命题变项的公式有2n个赋值.
+如公式¬(p→q)↔r有23=8个赋值。
+000, 010, 101, 110是成真赋值.
+001, 011, 100, 111是成假赋值.
+
+=== Slide 46 / 56 ===
+46
+Truth Table
+Defition 1.9 List the values of proposition formula A under all assignments into a table, which is call the truth table of A.
+Steps to construct truth table:
+(1) Find all the proposition variables p1, p2, … , pn contained in the formula (if there is no subscript, they are arranged in alphabetical order), list all 2n assignments, starting from 00…0, according to binary addition, add 1 each time until 11…1.
+(2) Write each value of the formula in order from low to high.
+(3) Calculate the truth value of each value for each assignment in sequence until the truth value of the formula is finally calculated.
+[演讲者备注]
+真值表
+定义1.9  将命题公式A在所有赋值下取值的情况列成表, 称作A的真值表.
+构造真值表的步骤:
+(1) 找出公式中所含的全部命题变项p1, p2, … , pn(若无下角标则按字母顺序排列), 列出2n个全部赋值, 从00…0开始, 按二进制加法, 每次加1, 直至11…1为止.
+(2) 按从低到高的顺序写出公式的各个层次.
+(3) 对每个赋值依次计算各层次的真值, 直到最后计算出公式的真值为止.
+
+=== Slide 47 / 56 ===
+47
+Truth Table
+Example 6 Write down truth tables for the following formulas and find their true and false assignments:
+(1) (p∨q)→¬r
+(2) (q→p)∧q→p
+(3) ¬(¬p∨q)∧q
+[演讲者备注]
+Example 6 写出下列公式的真值表, 并求它们的成真赋值和成假赋值:
+    (1) (p∨q)→¬r
+    (2) (q→p)∧q→p
+    (3) ¬(¬p∨q)∧q
+
+=== Slide 48 / 56 ===
+48
+(1)Truth table of A = (p∨q) →¬r
+| p q r | p∨q | ¬r | (p∨q)→¬r |
+| --- | --- | --- | --- |
+| 0 0 0 0 0 1 0 1 0 0 1 1 1 0 0 1 0 1 1 1 0 1 1 1 | 0 0 1 1 1 1 1 1 | 1 0 1 0 1 0 1 0 | 1 1 1 0 1 0 1 0 |
+True assignment: 000,001,010,100,110;
+False assignment: 011,101,111
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 48 页]
+
+=== Slide 49 / 56 ===
+49
+(2) Truth table of B＝(q→p)∧q→p
+| p q | q→p | (q→p)∧q | (q→p)∧q→p |
+| --- | --- | --- | --- |
+| 0 0 0 1 1 0 1 1 | 1 0 1 1 | 0 0 0 1 | 1 1 1 1 |
+True assignment: 00,01,10,11;
+No false assignment
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 49 页]
+
+=== Slide 50 / 56 ===
+50
+(3) Truth table of C＝¬(¬p∨q)∧q
+| p q | ¬p | ¬p∨q | ¬ (¬p∨q) | ¬ (¬p∨q)∧q |
+| --- | --- | --- | --- | --- |
+| 0 0 0 1 1 0 1 1 | 1 1 0 0 | 1 1 0 1 | 0 0 1 0 | 0 0 0 0 |
+False assignment: 00,01,10,11;
+No true assignment
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 50 页]
+
+=== Slide 51 / 56 ===
+51
+Formula Type
+Definition 1.10
+(1) If A is always true for every assignment, then A is called a tautology;
+(2) If A is always false for every assignment, then A is called a contradiction;
+(3) If A is not a contradiction, then A is called a contingency.
+[演讲者备注]
+公式的类型
+定义1.10
+(1) 若A在它的任何赋值下均为真, 则称A为重言式或永真式(Tautology);
+(2) 若A在它的任何赋值下均为假, 则称A为矛盾式或永假式(Contradiction);
+(3) 若A不是矛盾式, 则称A是可满足式(Contingency).
+
+=== Slide 52 / 56 ===
+52
+Some Notes
+Negation of tautology A, ¬A is a contradiction; Negation of contradiction A, ¬A is a tautology.
+A tautology must be a contingency, but a contingency is not necessarily a tautology.
+The negation of a contingency is not necessarily a contradiction.
+Through the truth table, all true and false assignments of the formula can be found, and the type of the formula can be determined.
+[演讲者备注]
+重言式A的否定¬A是矛盾式；矛盾式A的否定¬A是重言式。
+重言式一定是可满足式,可满足式不一定是重言式。
+可满足式的否定不一定为不可满足式(即为矛盾式)。
+通过真值表可以求出公式的全部成真赋值与成假赋值, 并判断公式的类型。
+
+=== Slide 53 / 56 ===
+53
+(1) Truth table of A = (p∨q)→¬r
+| p q r | p∨q | ¬r | (p∨q)→¬r |
+| --- | --- | --- | --- |
+| 0 0 0 0 0 1 0 1 0 0 1 1 1 0 0 1 0 1 1 1 0 1 1 1 | 0 0 1 1 1 1 1 1 | 1 0 1 0 1 0 1 0 | 1 1 1 0 1 0 1 0 |
+contingency
+True assignment: 000,001,010,100,110;
+False assignment: 011,101,111
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 53 页]
+
+=== Slide 54 / 56 ===
+54
+(2) Truth table of B＝(q→p)∧q→p
+True assignment: 00,01,10,11;
+No false assignment
+tautology
+| p q | q→p | (q→p)∧q | (q→p)∧q→p |
+| --- | --- | --- | --- |
+| 0 0 0 1 1 0 1 1 | 1 0 1 1 | 0 0 0 1 | 1 1 1 1 |
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 54 页]
+[演讲者备注]
+成真赋值:00,01,10,11; 无成假赋值
+
+=== Slide 55 / 56 ===
+55
+(3) Truth table of C＝¬ (¬p∨q)∧q
+False assignment: 00,01,10,11;
+No true assignment
+contradiction
+| p q | ¬p | ¬p∨q | ¬ (¬p∨q) | ¬ (¬p∨q)∧q |
+| --- | --- | --- | --- | --- |
+| 0 0 0 1 1 0 1 1 | 1 1 0 0 | 1 1 0 1 | 0 0 1 0 | 0 0 0 0 |
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch01_en.pptx 第 55 页]
+[演讲者备注]
+成假赋值:00,01,10,11; 无成真赋值
+
+=== Slide 56 / 56 ===
+56
+Determination Problem
+In the study of logic, computer inference, and decision-making, the most crucial concern regarding the propositions under investigation is the question of "true" or "false." Therefore, tautologies hold a special and significant place in the research of mathematical logic.
+The feasibility of providing a method to determine whether any given formula is a tautology is known as the determination problem.
+Because the number of interpretations of a propositional formula is finite, the determination problem of propositional logic is decidable (computable), meaning that the tautology or falsity of propositional formulas can be determined.
+[演讲者备注]
+判定问题
+在逻辑研究和计算机推理以及决策判断中，人们对于所研究的命题，最关心的莫过于“真”、“假”问题，所以重言式在数理逻辑研究中占有特殊且重要的地位。
+能否给出一个可行方法，对任意的公式，判定其是否是永真公式称为判定问题。
+因为一个命题公式的解释的数目是有穷的，所以命题逻辑的判定问题是可解的(可判定的，可计算的)，亦即，命题公式的恒真、恒假性是可判定的。

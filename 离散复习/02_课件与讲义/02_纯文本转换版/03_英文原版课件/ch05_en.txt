@@ -1,0 +1,520 @@
+=== Slide 1 / 47 ===
+1
+Chapter 5 First Order Logic Equivalent Calculus and Inference
+School of Computer Science and Technology, Beijing Institute of Technology
+
+=== Slide 2 / 47 ===
+2
+5.1 First order logic equivalence formula and permutation rules
+Definition 5.1 Let A, B be two predicate formulas, If A↔B is tautology, then A and B are equivalent, denoted by A⇔B, and A⇔B is an equivalence formula.
+It is obvious from the definition that the necessary and sufficient condition for the equivalence of formulas A and B is that the truth values of A and B under any interpretation I are the same.
+For any formulas A and B, under interpretation I, A and B are two propositions, so the basic equivalent formulas given in propositional logic still hold in predicate logic.
+
+=== Slide 3 / 47 ===
+3
+Basic Equivalence Formula
+1st group: substitution examples of the 16 basic equivalent formulas in propositional logic
+E.g. ¬¬∀xF(x)⇔∀xF(x),
+∀xF(x)→∃yG(y) ⇔ ¬∀xF(x)∨∃yG(y), etc.
+Determine the type of the following formula:
+（1）∀xP(x) →(∃x∃yQ(x,y) → ∀xP(x))
+（2）∀xP(x) →(∀xP(x) ∨ ∃yG(y))
+（3）¬ (P(x,y) →Q(x,y)) ∧ Q(x,y)
+tautology
+tautology
+contradiction formula
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch05_en.ppt 第 3 页]
+
+=== Slide 4 / 47 ===
+4
+Basic Equivalence Formula
+2nd group
+(1) elimination of quantifier equivalence formulas
+Let D ={a1, a2, … , an}
+① ∀xA(x) ⇔ A(a1)∧A(a2)∧…∧A(an)
+② ∃xA(x) ⇔ A(a1)∨A(a2)∨…∨A(an)
+Let object domain A={a, b}, After eliminating quantifiers on A formula
+(∀x)P(x) ∧(∃x)S(x) is:
+e.g.
+P(a)∧P(b)∧(S(a)∨S(b))
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch05_en.ppt 第 4 页]
+
+=== Slide 5 / 47 ===
+5
+Basic Equivalence Formula
+(2) quantifier negation equivalence formulas
+① ¬∀xA(x) ⇔ ∃x¬A(x)
+② ¬∃xA(x) ⇔ ∀x¬A(x)
+e.g.
+Let universe of discourse be people，P(x): x came to class，¬P(x): x didn’t come to class
+∀xP(x):everyone came to class
+¬∀xP(x):not everyone came to class
+∃x¬P(x): someone didn’t come to class
+∃xP(x):someone came to class
+¬∃xP(x):no one came to class
+∀x¬P(x): everyone didn’t come to class
+
+=== Slide 6 / 47 ===
+6
+Example
+Example 1 Symbolize the following proposition in two ways and prove their equivalence:
+(1) There is no one who does not make mistakes
+Sol. Let F(x)：x is a person，G(x)：x makes mistakes
+¬∃x(F(x)∧¬G(x)) or ∀x(F(x)→G(x))
+¬∃x(F(x)∧¬G(x))
+⇔ ∀x¬(F(x)∧¬G(x)) quantifier negation equivalence formula
+⇔ ∀x(¬F(x)∨G(x)) substitution
+⇔ ∀x(F(x)→G(x)) substitution
+
+=== Slide 7 / 47 ===
+7
+Example
+(2) Not everyone loves eating bread
+Sol. Let F(x)：x is a person，G(x): x loves eating bread.
+¬∀x(F(x)→G(x)) or ∃x(F(x)∧¬G(x))
+¬∀x(F(x)→G(x))
+⇔ ∃x¬(F(x)→G(x)) quantifier negation equivalence formula
+⇔ ∃x¬(¬F(x)∨G(x)) substitution
+⇔ ∃x(F(x)∧¬G(x)) substitution
+
+=== Slide 8 / 47 ===
+8
+quantifier negation equivalence formula (continued)
+Let The object variables in the object domain be a1,a2,…,an，then
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch05_en.ppt 第 8 页]
+
+=== Slide 9 / 47 ===
+9
+Basic Equivalence Formula
+(3) quantifier domain contraction and expansion equivalence.
+A(x) is a formula containing a free occurrence of x，B does not contain a free occurrence of x.
+Regarding universal quantifiers:
+① ∀x(A(x)∨B) ⇔ ∀xA(x)∨B
+② ∀x(A(x)∧B) ⇔ ∀xA(x)∧B
+③ ∀x(A(x)→B) ⇔ ∃xA(x)→B
+④ ∀x(B→A(x)) ⇔ B→∀xA(x)
+
+=== Slide 10 / 47 ===
+10
+Basic Equivalence Formula
+Regarding existential quantifier：
+① ∃x(A(x)∨B) ⇔ ∃xA(x)∨B
+② ∃x(A(x)∧B) ⇔ ∃xA(x)∧B
+③ ∃x(A(x)→B) ⇔ ∀xA(x)→B
+④ ∃x(B→A(x)) ⇔ B→∃xA(x)
+
+=== Slide 11 / 47 ===
+11
+Basic Equivalence Formula
+(4) quantifier distribution equivalence formula
+① ∀x(A(x)∧B(x)) ⇔ ∀xA(x)∧∀xB(x)
+② ∃x(A(x)∨B(x)) ⇔ ∃xA(x)∨∃xB(x)
+PS：∀ over ∨，∃ over ∧, there’re no distribution law
+
+=== Slide 12 / 47 ===
+12
+Permutation rule, renaming rule, Substitution rule
+1. Permutation rule：LetΦ(A) be a formula containing A. If A⇔B, then Φ(A)⇔Φ(B).
+2. renaming rule ：Let A be a formula. Replace all occurrences of individual variables bound by a quantifier in A with new individual variable symbols that have not appeared in the scope of the quantifier. The rest of the formula remains unchanged. Let the resulting formula be A′，then A′⇔A.
+3. Substitution rule：Let A be a formula, replace all free occurrences of a certain individual variable in A with a variable symbol that has not appeared in A, and leave the rest unchanged. Let the resulting formula be A′, then A′⇔A.
+
+=== Slide 13 / 47 ===
+13
+renaming rule for bound variables
+The renaming rule for bound variables is as follows：
+The renaming scope: the guided variables in the quantifier and the variable that appears in the scope. The rest of the formula remains unchanged.
+The variable name should be changed to a name that does not appear in the scope.
+e.g.
+√
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch05_en.ppt 第 13 页]
+
+=== Slide 14 / 47 ===
+14
+substitution rule for free variables
+The substitution rule for free variables is as follows：
+Substitute the variable at each occurrence of the free variable.
+The variable used for substitution should not have the same name as any other variable in the original formula.
+e.g.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch05_en.ppt 第 14 页]
+
+=== Slide 15 / 47 ===
+15
+Example
+Example 2 To convert a formula into an equivalent one that does not contain individual variables that appear both as bound and free variables: ∀x(F(x,y,z)→∃yG(x,y,z))
+Sol. ∀x(F(x,y,z)→∃yG(x,y,z))
+⇔ ∀x(F(x,y,z)→∃tG(x,t,z)) renaming rule
+⇔ ∀x∃t(F(x,y,z)→G(x,t,z)) scope expansion equivalence formula or
+∀x(F(x,y,z)→∃yG(x,y,z))
+⇔ ∀x(F(x,u,z)→∃yG(x,y,z)) substitution rule
+⇔ ∀x∃y(F(x,u,z)→G(x,y,z)) scope expansion equivalence formula
+
+=== Slide 16 / 47 ===
+16
+Example
+Example 3 Given the individual domain D={a,b,c}, eliminate the quantifiers in the following formulas:
+(1) ∀x∃y(F(x)→G(y)) (2) ∃x∀yF(x,y)
+Sol. ∀x∃y(F(x)→G(y))
+⇔ (∃y(F(a)→G(y)))∧(∃y(F(b)→G(y))) ∧(∃y(F(c)→G(y)))
+⇔((F(a)→G(a))∨(F(a)→G(b))∨(F(a)→G(c)))
+∧((F(b)→G(a))∨(F(b)→G(b))∨(F(b)→G(c)))
+∧((F(c)→G(a))∨(F(c)→G(b))∨(F(c)→G(c)))
+
+=== Slide 17 / 47 ===
+17
+Example
+Sol. 2
+∀x∃y(F(x)→G(y))
+⇔ ∀x(F(x)→∃yG(y)) scope reduction equivalence formula ⇔ ∀x(F(x)→G(a)∨G(b)∨G(c))
+⇔ (F(a)→G(a)∨G(b)∨G(c))
+∧(F(b)→G(a)∨G(b)∨G(c))
+∧(F(c)→G(a)∨G(b)∨G(c))
+
+=== Slide 18 / 47 ===
+18
+Example
+Sol. 3
+∀x∃y(F(x)→G(y))
+⇔ ∃xF(x)→∃yG(y) scope reduction equivalence formula ⇔ (F(a)∨F(b)∨F(c))→(G(a)∨G(b)∨G(c))
+If the question requires the elimination of quantifiers in the formula and the conclusion to be as simple as possible, then the correct answer is sol. 3
+
+=== Slide 19 / 47 ===
+19
+Example
+(2) ∃x∀yF(x,y)
+∃x∀yF(x,y)
+⇔ ∃x(F(x,a)∧F(x,b)∧F(x,c))
+⇔ (F(a,a)∧F(a,b)∧F(a,c))
+∨(F(b,a)∧F(b,b)∧F(b,c))
+∨(F(c,a)∧F(c,b)∧F(c,c))
+
+=== Slide 20 / 47 ===
+20
+5.2 First-order prenex normal form (PNF)
+Definition 5.2 Let A be a first-order logic formula. If A has the following form Q1x1Q2x2…QkxkB, then A is called a prenex normal form, where Qi (1≤ i ≤k) is either ∀ or ∃, and B is a quantifier-free formula.
+E.g. ∀x¬(F(x)∧G(x))
+∀x∃y(F(x)→(G(y)∧H(x,y))) is a PNF
+and ¬∃x(F(x)∧G(x))
+∀x(F(x)→∃y(G(y)∧H(x,y))) isn’t a PNF
+
+=== Slide 21 / 47 ===
+21
+Existence of prenex normal form
+Theorem 5.1 (Existence of prenex normal form): Any formula in first-order logic has an equivalent prenex normal form.
+Example 4 find the prenex normal form of the following formulas:
+(1) ¬∃x(M(x)∧F(x))
+Sol. ¬∃x(M(x)∧F(x))
+⇔ ∀x(¬M(x)∨¬F(x)) （quantifier negation equivalence formula）
+⇔ ∀x(M(x)→¬F(x))
+The fact that the results of the last two steps are both prenex normal forms indicating that the prenex normal forms of a formula are not unique
+
+=== Slide 22 / 47 ===
+22
+Examples of finding PNF
+(2) ∀xF(x)∧¬∃xG(x)
+Sol. ∀xF(x)∧¬∃xG(x)
+⇔ ∀xF(x)∧∀x¬G(x) (quantifier negation equivalence formula )
+⇔ ∀x(F(x)∧¬G(x)) （quantifier distribution equivalence formula）
+or
+∀xF(x)∧¬∃xG(x)
+⇔ ∀xF(x)∧∀x¬G(x) (quantifier negation equivalence formula )
+⇔ ∀xF(x)∧∀y¬G(y) renaming rule
+⇔ ∀x∀y(F(x)∧¬G(y))
+scope expansion/reduction equivalence formula
+
+=== Slide 23 / 47 ===
+23
+Examples of finding PNF
+(3) ∀xF(x)→∃y(G(x,y)∧¬H(y))
+Sol. ∀xF(x)→∃y(G(x,y)∧¬H(y))
+⇔ ∀zF(z)→∃y(G(x,y)∧¬H(y)) renaming rule
+⇔ ∃z∃y(F(z)→(G(x,y)∧¬H(y))) scope expansion/reduction equivalence formula
+or
+⇔ ∀xF(x)→∃y(G(z,y)∧¬H(y)) substitution rule
+⇔ ∃x∃y(F(x)→(G(z,y)∧¬H(y)))
+
+=== Slide 24 / 47 ===
+24
+Examples of finding PNF
+or
+[OCR补充]
+<←> 三x(P(x) V Q(x))
+[OCR补充]
+4) VxP(x)→>三xQ(x)
+[OCR补充]
+<> VxP(x) V 三xQ(x)
+[OCR补充]
+<> 三x-P(x)  三xQ(x)
+[OCR补充]
+<> 三x(P(x) →> 2(x))
+[OCR补充]
+<
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch05_en.ppt 第 24 页]
+
+=== Slide 25 / 47 ===
+25
+Examples of finding PNF
+[OCR补充]
+<> VxVyVz(P(x,z) ^ P(y,z) -> 3uQ(x, y,u))
+[OCR补充]
+5) VxVy(Ez(P(x, z) ^ P(y, z)) >uQ(x, y,u))
+[OCR补充]
+<> VxVyVz3u(P(x, z) ^ P(y, z) >Q(x, y,u))
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch05_en.ppt 第 25 页]
+
+=== Slide 26 / 47 ===
+26
+Examples of finding PNF
+[OCR补充]
+6) (VxF(x,y)-→> EyG(y)) -> VxH(x,y)
+[OCR补充]
+<>(VxF(x, z) →>EyG(y))→> VxH(x, z)
+[OCR补充]
+<> 三x3y(F(x, z) >G(y)) > VxH(x, z)
+[OCR补充]
+<> 三x(F(x, z) >EyG(y)) > VxH(x, z)
+[OCR补充]
+<> VxVyVt((F(x,z) ->G(y))-> H(t,z))
+[OCR补充]
+<> VxVy((F(x, z)->G(y)) -> VtH(t,z)
+[OCR补充]
+<> 3x3y(F(x, z) >G(y)) →> VtH(t, z)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch05_en.ppt 第 26 页]
+
+=== Slide 27 / 47 ===
+27
+Examples of finding PNF
+1. ¬ goes deep
+2. rename，put quantifiers in front
+[OCR补充]
+Vx3y[-B(x,y) V 3y-(A(y, x) -> B(x,y))I}
+[OCR补充]
+Vur[B(u,r)  z-(A(z,u) -> B(u,z))l)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch05_en.ppt 第 27 页]
+
+=== Slide 28 / 47 ===
+28
+5.3 The inference theory of first-order logic
+Formal structure of inference
+1. A1∧A2∧…∧Ak →B
+If it’s a tautology, then inference is correct, denoted by A1∧A2∧…∧Ak ⇒B
+2. Premises : A1, A2,…, Ak
+Conclusion: B
+Deduction Laws: Tautological Implication
+
+=== Slide 29 / 47 ===
+29
+Deduction Laws
+1st group Substitution examples of propositional logic deduction laws
+e.g. ∀xF(x)∧∃yG(y) ⇒ ∀xF(x)
+2nd group Deduction laws generated by the basic equivalence formulas
+e.g. ∀xF(x) ⇒¬¬∀xF(x), ¬¬∀xF(x) ⇒∀xF(x)
+¬∀xF(x)⇒∃x¬F(x), ∃x¬F(x) ⇒ ¬∀xF(x)
+3rd group others
+(1) ∀xA(x)∨∀xB(x) ⇒ ∀x(A(x)∨B(x))
+(2) ∃x(A(x)∧B(x))⇒∃xA(x)∧∃xB(x)
+(3) ∀x(A(x)→B(x)) ⇒ ∀xA(x)→∀xB(x)
+(4) ∀x(A(x)→B(x)) ⇒ ∃xA(x)→∃xB(x)
+
+=== Slide 30 / 47 ===
+30
+Equivalence and implication formulas with multiple variables
+∀x∀yA(x,y):All people in village B and village C have the same surname.
+∃y∀xA(x,y):There’s a person in village C whose surname is the same with all people in village B.
+∀x∃yA(x,y):All people in village B have the same surname as someone in village C.
+∃y∃xA(x,y):There are people with the same surname in village B and village C.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch05_en.ppt 第 30 页]
+
+=== Slide 31 / 47 ===
+31
+Equivalence and implication formulas with multiple variables
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch05_en.ppt 第 31 页]
+
+=== Slide 32 / 47 ===
+32
+Universal Quantifier Eliminating Rule
+1. Universal Quantifier Eliminating Rule (∀-)
+or
+where x, y are individual variable symbols, c is an individual constant symbol, and x does not appear freely in the scope of ∀y and ∃y in A
+∀xA(x)
+∴A(y)
+∀xA(x)
+∴A(c)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch05_en.ppt 第 32 页]
+
+=== Slide 33 / 47 ===
+33
+Caution
+Counterexample 1：Let the individual domain be R, F(x, y):x>y, ∀x∃yF(x, y) is a true proposition.
+“proof”
+① ∀x∃yF(x, y) premise introduction
+② ∃yF(y, y) ①∀-
+The conclusion is a false proposition
+Reason： x appears freely in the scope of F(x, y) in ∃yF(x, y)
+
+=== Slide 34 / 47 ===
+34
+Universal Quantifier Introduction Rule
+2. Universal Quantifier Introduction Rule (∀+)
+where y is an individual variable symbol and does not appear freely in any formula in the premise.
+A(y)
+∴∀xA(x)
+
+=== Slide 35 / 47 ===
+35
+Caution
+Counterexample 2：Let the individual domain be the set of integers Z, P(x): x is even, Q(x): x is divisible by 2. Then, P(x)→Q(x) is a true proposition, P(x) has an undefined truth value, and ∀xQ(x) is a false proposition.
+“proof”:
+① P(x)→Q(x) premise introduction
+② P(x) premise introduction
+③ Q(x) ①②modus ponens
+④ ∀xQ(x) ③∀+
+Reason: Use ∀+ in ④, but x appears freely in the premise’s formula.
+
+=== Slide 36 / 47 ===
+36
+Existential Quantifier Eliminating Rule
+3. Existential Quantifier Eliminating Rule (∃-)
+or
+or
+where y is an individual variable symbol and does not appear freely in any formula in the premise and B. c is an individual constant symbol and does not appear in any formula in the premise A or B.
+A(y)→B ∴∃xA(x) → B
+∃xA(x)
+A(y)→B
+∴ B
+∃xA(x)
+A(c)→B
+∴ B
+A(c)→B ∴∃xA(x) → B
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch05_en.ppt 第 36 页]
+
+=== Slide 37 / 47 ===
+37
+Caution
+Counterexample 3：Let the individual domain be the set of integers Z, A(y)：y>5. Clearly, A(y)→A(y) is a true proposition.
+“proof”
+① A(y)→A(y) premise introduction
+② ∃yA(y)→A(y) ①∃-
+③ ∃xA(x)→A(y) ②rename
+The reason for the error is that y appears freely in the consequent of the implication.
+
+=== Slide 38 / 47 ===
+38
+Existential Quantifier Introduction Rule
+4. Existential Quantifier Introduction Rule (∃+)
+or
+or
+where x, y are individual variable symbols, c is an individual constant symbol, and y and c do not appear freely in the scope of ∀x and ∃x in A.
+B→A(y)
+∴B→∃xA(x)
+B→A(c)
+∴B→∃xA(x)
+A(y)
+∴∃xA(x)
+A(c)
+∴∃xA(x)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch05_en.ppt 第 38 页]
+
+=== Slide 39 / 47 ===
+39
+Caution
+Counterexample 4：Let the individual domain be the set of integers Z B(x,y): x>y, ∀y∃xB(x,y) is a true proposition.
+“proof”:
+① ∀y∃xB(x,y) premise introduction
+② ∃xB(x,y) ①∀-
+③ ∃x∃xB(x,x) ②∃+
+④ ∃xB(x,x) ③substitution
+The conclusion is a false proposition. The reason is that y appears freely in the scope of ∃x.
+
+=== Slide 40 / 47 ===
+40
+Natural Reasoning System NL
+Definition 5.3 Natural Reasoning System NL is defined as below:
+1. Alphabet. The alphabet of the same-order language L.
+2. Well-formed formula. The well-formed formula of the same-order language L.
+3. Rules of inference:
+(1) Premise introduction rule.
+(2) Conclusion introduction rule.
+(3) Substitution rule.
+(4) Modus ponens rule.
+(5) Addition rule.
+(6) Simplification rule.
+(7) Negation rule.
+
+=== Slide 41 / 47 ===
+41
+Natural Reasoning System NL
+(8) Hypothetical syllogism rule
+(9) Disjunctive syllogism rule
+(10) Constructive dilemma rule
+(11) Conjunction introduction rule
+(12) ∀- rule
+(13) ∀+ rule
+(14) ∃- rule
+(15) ∃+ rule
+Proof of inference
+
+=== Slide 42 / 47 ===
+42
+Example of Constructing a Proof
+Example 5 Construct the proof of the following reasoning in the natural reasoning system NL , taking the individual domain R. Any natural number is an integer. There are natural numbers. So, there are integers.
+Sol. Let F(x): x be a natural number, G(x): x be an integer
+Premises: ∀x(F(x)→G(x)), ∃xF(x)
+Conclusion: ∃xG(x)
+
+=== Slide 43 / 47 ===
+43
+Example of Constructing a Proof
+Proof:
+① ∀x(F(x)→G(x)) Premise introduction rule
+② F(x)→G(x) ①∀-
+③ F(x)→∃xG(x) ②∃+
+④ ∃xF(x)→∃xG(x) ③∃-
+⑤ ∃xF(x) Premise introduction rule
+⑥ ∃xG(x) ④⑤ Modus ponens
+
+=== Slide 44 / 47 ===
+44
+Example of Constructing a Proof
+Example 6 Construct the proof of the following reasoning in the natural reasoning system NL , taking the individual domain R. There is no irrational number that can be expressed as a fraction. Rational numbers can be expressed as fractions. So, rational numbers are not irrational numbers.
+Sol.: Let F(x):x be an irrational number, G(x): x be a rational number, H(x): x be expressed as a fraction.
+Premises: ¬∃x(F(x)∧H(x)), ∀x(G(x)→H(x))
+Conclusion: ∀x(G(x)→¬F(x))
+
+=== Slide 45 / 47 ===
+45
+Example of Constructing a Proof
+Proof:
+① ¬∃x(F(x)∧H(x)) Premise introduction rule
+② ∀x(¬F(x)∨¬H(x)) ① Substitution
+③ ∀x(F(x)→¬H(x)) ② Substitution
+④ F(x)→¬H(x) ③∀-
+⑤ ∀x(G(x)→H(x)) Premise introduction rule
+⑥ G(x)→H(x) ⑤∀-
+⑦ H(x)→¬F(x) ④ Substitution
+⑧ G(x)→¬F(x) ⑥⑦Hypothetical syllogism
+⑨ ∀x(G(x)→¬F(x)) ⑧∀+
+
+=== Slide 46 / 47 ===
+46
+Example of Constructing a Proof
+Example 7 Premises ：∀x(F(x)→G(x)), ∃x(F(x)∧H(x)) Conclusion：∃x(G(x)∧H(x))
+Proof：
+∀x(F(x)→G(x)) Premise introduction rule
+F(x)→G(x) ∀-
+F(x)∧H(x)→F(x) Simplification
+F(x)∧H(x)→H(x) Simplification
+F(x)∧H(x)→G(x) 2)3) Hypothetical syllogism
+¬(F(x)∧H(x))∨H(x) 4) Substitution
+¬(F(x)∧H(x))∨G(x) 5) Substitution
+
+=== Slide 47 / 47 ===
+47
+Example of Constructing a Proof
+8)(¬(F(x)∧H(x))∨H(x)) ∧ (¬(F(x)∧H(x))∨G(x))
+6)7) Conjunction
+9) ¬(F(x)∧H(x)) ∨ (H(x)∧G(x)) 8) Substitution
+10) (F(x)∧H(x)) → (H(x)∧G(x)) 9) Substitution
+11) (F(x)∧H(x)) → ∃x(H(x)∧G(x)) 10)∃+
+12) ∃x(F(x)∧H(x)) → ∃x(H(x)∧G(x)) 11)∃-
+13) ∃x(F(x)∧H(x)) Premise introduction
+14) ∃x(H(x)∧G(x)) 12)13) Modus ponens

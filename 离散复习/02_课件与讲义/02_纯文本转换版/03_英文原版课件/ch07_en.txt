@@ -1,0 +1,1096 @@
+=== Slide 1 / 92 ===
+Main contents
+Ordered pairs and Cartesian products
+Definition and representation of binary relations
+Operations on relations
+Properties of relations
+Closures of relations
+Equivalence relations and partitions
+Partial orderings
+7 Binary Relations
+
+=== Slide 2 / 92 ===
+Definition 7.1 An ordered 2-tuple consisting of elements x and y is called an ordered pair, denoted by <x, y>.
+Properties of ordered pairs:
+(1) Ordered <x, y>≠<y, x> (x≠y)
+(2) The necessary and sufficient conditions of <x, y>=<u, v>
+<x, y>=<u, v> ⇔ x=u∧y=v.
+7.1 Ordered Pairs and Cartesian Products
+
+=== Slide 3 / 92 ===
+Definition 7.2 Let A, B be sets, the Cartesian product of A and B is denoted by A×B, where A×B = {<x,y>| x∈A∧y∈B}.
+Example 1 A={1,2,3}, B={a,b,c}
+A×B={<1,a>,<1,b>,<1,c>,<2,a>,<2,b>,<2,c>,<3,a>,
+<3,b>,<3,c>}
+B×A={<a,1>,<b,1>,<c,1>,<a,2>,<b,2>,<c,2>,<a,3>,
+<b,3>,<c,3>}
+A={∅}, B=∅
+P(A)×A = {<∅,∅>, <{∅},∅>}
+P(A)×B = ∅
+Cartesian Products
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 3 页]
+
+=== Slide 4 / 92 ===
+(1) Non-commutativity
+A×B ≠ B×A (A≠B, A≠∅, B≠∅)
+(2) Non-associativity
+(A×B)×C ≠ A×(B×C) (A≠∅, B≠∅, C≠∅)
+(3) Distributive over unions and intersections
+A×(B∪C) = (A×B)∪(A×C)
+(B∪C)×A = (B×A)∪(C×A)
+A×(B∩C) = (A×B)∩(A×C)
+(B∩C)×A = (B×A)∩(C×A)
+Properties of Cartesian Products
+
+=== Slide 5 / 92 ===
+5
+(4) If A or B is an empty set, A×B is an empty set.
+A×∅ = ∅×B = ∅
+(5) If |A| = m and |B| = n, |A×B| = mn
+Properties of Cartesian Products
+
+=== Slide 6 / 92 ===
+Prove that A×(B∪C) = (A×B)∪(A×C)
+Proof: For any <x,y>,
+<x,y>∈A×(B∪C)
+⇔ x∈A∧y∈B∪C
+⇔ x∈A∧(y∈B∨y∈C)
+⇔ (x∈A∧y∈B)∨(x∈A∧y∈C)
+⇔ <x,y>∈A×B∨<x,y>∈A×C
+⇔ <x,y>∈(A×B)∪(A×C)
+Thus A×(B∪C) = (A×B)∪(A×C).
+Proof
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 6 页]
+
+=== Slide 7 / 92 ===
+Example 2
+(1) Prove that A=B, C=D ⇒ A×C=B×D
+(2) Can we infer that A=B,C=D from A×C = B×D? Why?
+Solution: (1) For any <x,y>
+<x,y>∈A×C
+⇔ x∈A∧y∈C
+⇔ x∈B∧y∈D
+⇔ <x,y>∈B×D
+(2) No. Here is a counterexample:
+A={1}, B={2}, C = D = ∅, then A×C = B×D while A ≠ B.
+Examples
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 7 页]
+
+=== Slide 8 / 92 ===
+Definition 7.3 If a set satisfies one of the following conditions:
+(1) The set is not empty, and its elements are ordered pairs
+(2) The set is an empty set
+Then the set is called a binary relation, or simply relation, denoted by R.
+If <x, y>∈R, it is denoted by xRy;
+If <x, y>∉R, it is denoted by
+Example: R={<1,2>,<a,b>}, S={<1,2>,a, b}.
+R is a binary relation; If a, b is not an ordered pair, S is not a binary relation.
+It can be denoted by 1R2, aRb, .
+7.2 Binary Relations
+y
+R
+x
+a R c
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 8 页]
+
+=== Slide 9 / 92 ===
+Example 3 A={0,1}, B={1,2,3}, then
+R1={<0,2>}, R2=A×B, R3=∅, R4={<0,1>}
+R1, R2, R3, R4 are binary relations from A to B,
+R3 and R4 are also binary relations on A.
+Definition 7.4
+Let A,B be sets, a binary relation defined by a subset of
+A×B is called a binary relation from A to B,
+If A=B, it is called a binary relation on A.
+Relations from A to B and Relations on A
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 9 页]
+
+=== Slide 10 / 92 ===
+10
+Cardinality: |A|=n, |A×A|=n2,
+Questions: 1. How many subsets does A×A have?
+2. How many distinct binary relations are there on A?
+E.g. |A| = 3, then there are 512 distinct binary relations on A.
+Relations from A to B and Relations on A
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 10 页]
+
+=== Slide 11 / 92 ===
+Definition 7.5 Let A be a set,
+(1) ∅ is a relation on A, called the empty relation
+(2) Some important relations:
+Universal relation EA = {<x,y>| x∈A∧y∈A} = A×A
+Identity relation IA = {<x,x>| x∈A}
+Less than or equal to relation LA = {<x,y>| x,y∈A∧x≤y}, A is a subset of real numbers
+Divisibility relation DB = {<x,y>| x,y∈B∧y is divisible by x}, B is a subset of positive integers
+Inclusion relation R⊆ = {<x,y>| x,y∈A∧x⊆y}, A is a family of sets
+Examples of Important Relations on A
+
+=== Slide 12 / 92 ===
+A={1, 2}, then
+EA = {<1,1>,<1,2>,<2,1>,<2,2>}
+IA = {<1,1>,<2,2>}
+A = {1, 2, 3}, then
+LA = {<1,1>,<1,2>,<1,3>,<2,2>,<2,3>,<3,3>}
+DA = {<1,1>,<1,2>,<1,3>,<2,2>,<3,3>}
+Examples
+
+=== Slide 13 / 92 ===
+13
+B={a, b}, A = P(B) = {∅,{a},{b},{a,b}},
+then the inclusion relation on A is
+R⊆ = { <∅,∅>,<∅,{a}>,<∅,{b}>,<∅,{a,b}>,
+<{a},{a}>, <{a},{a,b}>,
+<{b},{b}>, <{b},{a,b}>,
+<{a,b},{a,b}> }
+Similarly, we can define:
+less than relation, greater than relation,
+greater than or equal to relation,
+proper inclusion relation, etc.
+Examples
+
+=== Slide 14 / 92 ===
+1. Sets
+2. Relation matrices
+A={x1, x2, …, xm}, B={y1, y2, …, yn}, R is a relation from A to B, the relation matrix of R is a Boolean matrix MR = [ rij ] m×n, where rij = 1⇔ < xi, yj> ∈R.
+3. Relation graphs
+A= {x1, x2, …, xm}, R is a relation on A, the relation graph of R is GR=<A, R>, where A is the set of vertices, R is the set of directed edges. If <xi,xj> belongs to R, there is a directed edge from xi to xj in the graph.
+Remark:
+Relation matrices are suitable for relations from A to B or relations on A (A,B are finite sets)
+Relation graphs are suitable for relations on finite set A
+Representing Relations
+
+=== Slide 15 / 92 ===
+Example 4
+A={1,2,3,4}, R={<1,1>,<1,2>,<2,3>,<2,4>,<4,2>},
+the relation matrix MR and relation graph GR of R are:
+Examples
+[OCR补充]
+2
+1
+3  4
+[OCR补充]
+1  0  0
+0  0
+M
+R  0  0  0
+0  0  0
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 15 页]
+
+=== Slide 16 / 92 ===
+Basic operations on relations
+Definition 7.6 Domain, range and field of a relation are defined as follows
+domR = { x | ∃y (<x,y>∈R) }
+ranR = { y | ∃x (<x,y>∈R) }
+fldR = domR ∪ ranR
+Example 5 R={<1,2>,<1,3>,<2,4>,<4,3>}, then
+domR={1, 2, 4}
+ranR={2, 3, 4}
+fldR={1, 2, 3, 4}
+7.3 Operations on Relations
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 16 页]
+
+=== Slide 17 / 92 ===
+Definition 7.7 Inverse of relations
+R−1 = { <y, x> | <x, y>∈R }
+Definition 7.8 Composite of relations
+R°S = { <x, z> | ∃ y (<x, y>∈R ∧ <y, z>∈S) }
+Example 6 R = {<1,2>, <2,3>, <1,4>, <2,2>}
+S = {<1,1>, <1,3>, <2,3>, <3,2>, <3,3>}
+R−1 = {<2,1>, <3,2>, <4,1>, <2,2>}
+R°S = {<1,3>, <2,2>, <2,3>}
+S°R = {<1,2>, <1,4>, <3,2>, <3,3>}
+Operations (Inverse & Composite)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 17 页]
+
+=== Slide 18 / 92 ===
+Find the composite via graphs (not relation graphs)
+R°S ={<1,3>, <2,2>, <2,3>}
+S°R ={<1,2>, <1,4>, <3,2>, <3,3>}
+Graphs of Composite
+[OCR补充]
+1
+2  2  2  2
+3
+3  3
+4
+4
+SR  R.S
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 18 页]
+
+=== Slide 19 / 92 ===
+Definition 7.9 Let R be a binary relation, A be a set
+(1) The restriction of R on A is denoted by R↾A, where R↾A = { <x,y> | xRy∧x∈A }
+(2) The image of A by R is denoted by R[A], where R[A]=ran(R↾A)
+Remark：
+R↾A is a subrelation of R, i.e. R↾A ⊆ R
+R[A] is a subset of ranR, i.e. R[A]⊆ ranR
+Operations (Restriction & Image)
+
+=== Slide 20 / 92 ===
+Example 7 R={<1,2>,<1,3>,<2,2>,<2,4>,<3,2>}, then
+R↾{1} = {<1,2>,<1,3>}
+R↾∅ = ∅
+R↾{2,3} = {<2,2>,<2,4>,<3,2>}
+R[{1}] = {2,3}
+R[∅] = ∅
+R[{3}] = {2}
+Examples
+
+=== Slide 21 / 92 ===
+Theorem 7.1 Let F be an arbitrary relation, then
+(1) (F−1)−1=F
+(2) domF−1= ranF, ranF−1= domF
+Proof:
+(1) For any <x,y>, by the definition of inverse
+<x,y>∈(F−1)−1 ⇔ <y,x>∈F−1 ⇔ <x,y>∈F.
+Thus (F−1)−1=F.
+(2) For any x,
+x∈domF−1 ⇔ ∃y(<x,y>∈F−1) ⇔ ∃y(<y,x>∈F)⇔ x∈ranF
+Thus domF−1=ranF.
+Similarly, ranF−1=domF.
+Properties of Operations on Relations
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 21 页]
+
+=== Slide 22 / 92 ===
+Theorem 7.2 Let F, G, H be arbitrary relations, then
+(1) (F°G)°H = F°(G°H)
+(2) (F°G)−1 = G−1°F−1
+关系运算的性质
+Proof: (1) For any <x,y>,
+<x,y>∈(F°G)°H
+⇔ ∃t (<x,t>∈F°G∧<t,y>∈H)
+⇔ ∃t ( ∃s (<x,s>∈F∧<s,t>∈G)∧<t,y>∈H) ⇔ ∃t ∃s (<x,s>∈F∧<s,t>∈G∧<t,y>∈H) ⇔ ∃s (<x,s>∈F∧∃t (<s,t>∈G∧<t,y>∈H))
+⇔ ∃s (<x,s>∈F∧<s,y>∈G°H)
+⇔ <x,y>∈F°(G°H)
+Thus (F°G)°H = F°(G°H)
+Properties of Operations on Relations
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 22 页]
+
+=== Slide 23 / 92 ===
+(2) (F°G)−1 = G−1°F−1
+Proof: For any <x,y>, <x,y>∈(F°G)−1 ⇔ <y,x>∈F°G ⇔ ∃t (<y,t>∈F∧<t,x>∈G) ⇔ ∃t (<x,t>∈G−1∧<t,y>∈F−1) ⇔ <x,y>∈G−1 °F−1 Thus (F ° G)−1 = G−1 °F−1
+Proof
+
+=== Slide 24 / 92 ===
+关系运算的性质
+Theorem 7.3 Let R be a relation on A, then R°IA= IA°R=R
+Proof: For any <x,y> <x,y>∈R°IA ⇔ ∃t (<x,t>∈R∧<t,y>∈IA)
+⇔ ∃t (<x,t>∈R∧t=y∧y∈A)
+⇔ <x,y>∈R
+Thus, R°IA=R
+Similarly, IA°R=R
+Properties of Operations on Relations
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 24 页]
+
+=== Slide 25 / 92 ===
+关系运算的性质
+Theorem 7.4
+(1) F°(G∪H) = F°G∪F°H (2) (G∪H)°F = G°F∪H°F
+(3) F°(G∩H) ⊆ F°G∩F°H (4) (G∩H)°F ⊆ G°F∩H°F
+Proof of (3) For any <x,y>,
+<x,y>∈F°(G∩H)
+⇔ ∃t (<x,t>∈F∧<t,y>∈G∩H)
+⇔ ∃t (<x,t>∈F∧<t,y>∈G∧<t,y>∈H)
+⇔ ∃t ((<x,t>∈F∧<t,y>∈G)∧(<x,t>∈F∧<t,y>∈H))
+⇒ ∃t (<x,t>∈F∧<t,y>∈G)∧∃t (<x,t>∈F∧<t,y>∈H)
+⇔ <x,y>∈F°G∧<x,y>∈F°H
+⇔ <x,y>∈F°G∩F°H
+Thus F°(G∩H) ⊆ F°G∩F°H
+Properties of Operations on Relations
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 25 页]
+
+=== Slide 26 / 92 ===
+The conclusion of theorem 7.4 can be generalized to finite relations
+R°(R1∪R2∪…∪Rn) = R°R1∪R°R2∪…∪R°Rn
+(R1∪R2∪…∪Rn)°R = R1°R∪R2°R∪…∪Rn°R
+R°(R1∩R2∩ … ∩Rn) ⊆ R°R1∩R°R2∩ … ∩R°Rn
+(R1∩R2∩ … ∩Rn)°R ⊆ R1°R∩R2°R∩ … ∩Rn°R
+Generalize
+
+=== Slide 27 / 92 ===
+Theorem 7.5 Let F be a relation, A, B be sets, then
+(1) F ↾(A∪B) = F ↾A∪F ↾B
+(2) F [A∪B] = F [A]∪F [B]
+(3) F ↾(A∩B) = F ↾A∩F ↾B
+(4) F [A∩B] ⊆ F [A]∩F [B]
+Properties of Operations on Relations
+
+=== Slide 28 / 92 ===
+Proof of (1) and (4).
+(1) F ↾(A∪B) = F ↾A∪F ↾B
+For any <x,y> <x,y>∈F ↾(A∪B)
+⇔ <x,y>∈F∧x∈A∪B
+⇔ <x,y>∈F∧(x∈A∨x∈B)
+⇔ (<x,y>∈F∧x∈A)∨(<x,y>∈F∧x∈B)
+⇔ <x,y>∈F ↾A∨<x,y>∈F ↾B
+⇔ <x,y>∈F ↾A∪F ↾B
+Thus F ↾(A∪B) = F ↾A∪F ↾B.
+Proof
+
+=== Slide 29 / 92 ===
+证明
+(4) F [A∩B] ⊆ F [A]∩F [B]
+For any y,
+y∈F [A∩B]
+⇔ ∃x (<x,y>∈F∧x∈A∩B)
+⇔ ∃x (<x,y>∈F∧x∈A∧x∈B)
+⇔ ∃x ((<x,y>∈F∧x∈A)∧(<x,y>∈F∧x∈B))
+⇒ ∃x (<x,y>∈F∧x∈A)∧∃x (<x,y>∈F∧x∈B)
+⇔ y∈F [A]∧y∈F [B]
+⇔ y∈F [A]∩F [B]
+Thus F [A∩B] ⊆ F [A]∩F [B].
+Proof
+
+=== Slide 30 / 92 ===
+Definition 7.10
+Let R be a relation on A, n be a natural number, the n-th power of R is defined as:
+(1) R0 = { <x,x> | x∈A } = IA
+(2) Rn+1 = Rn°R
+Remark：
+For any relations R1 and R2 on A, R10 = R20 = IA
+For any relation R on A, R1 = R
+Powers of Relations
+
+=== Slide 31 / 92 ===
+[OCR补充]
+Matrices of Composite
+X={Xi,X2, ..xm), Y=(yi,y2,"-,yn?
+Z={21,22,",Zp)  X_  R  >Y  >Z,
+logical OR (v)  MR =(aj  Ms =(bj
+0v0=0
+0v1=1
+mxn  nxp  1v0=1
+1v1=1  MRros = MRo Ms =(cy)
+mxp  logical AND (N)
+00=0
+0^1=0  where Cij  bk
+1^0=0
+ik  1 ^1 =1
+k=1
+OR  AND
+31
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 31 页]
+
+=== Slide 32 / 92 ===
+Example 8 A = {a,b,c,d}, R = {<a,b>,<b,a>,<b,c>,<c,d>},
+calculate the powers of R, represented in relation matrices and graphs.
+Solution: The relation matrices of R and R2 are:
+Calculating Powers
+[OCR补充]
+0  0  0  0  0  0  0  0
+0  0  0  0  0  0
+000  000  0  000
+0  0  0  0  0  0  0  0  0  0
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 32 页]
+
+=== Slide 33 / 92 ===
+The matrices of R3 and R4 are:
+Thus M4=M2, i.e. R4=R2.
+We have
+R2=R4=R6=…， R3=R5=R7=…
+The relation matrix of R0 is
+幂的求法
+Calculating Powers
+[OCR补充]
+1  1  0  1  1  0  0  0
+0  0  0  0
+0  0  0  0  0  0  0  0
+0  0  0  0  0  0  0  0
+[OCR补充]
+1  0  0  0
+0  0  0
+M
+0  0
+0  0  0
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 33 页]
+
+=== Slide 34 / 92 ===
+The relation graphs of R0, R1, R2, R3,… are as follows.
+R0
+R1
+R2=R4=…
+R3=R5=…
+Relation Graphs
+[OCR补充]
+C
+R°  R'=R
+R=R*  R3-R5
+[OCR补充]
+C
+R°  R'=R
+R=R*  R3-R5
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 34 页]
+
+=== Slide 35 / 92 ===
+Theorem 7.6 Let A be a set containing n elements, R be a relation on A, there exist natural numbers s and t, s.t. Rs = Rt.
+Proof: R is a relation on A,
+|A|=n, thus there are distinct relations on A.
+List the powers of R
+R0, R1, R2, … , , …,
+There must exist natural numbers s and t s.t. Rs = Rt
+Properties of Powers
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 35 页]
+
+=== Slide 36 / 92 ===
+Theorem 7.7 Let R be a relation on A, m, n∈N, then
+(1) Rm°Rn = Rm+n
+(2) (Rm)n = Rmn
+幂运算的性质
+Proof: Mathematical induction
+(1) For a fixed integer m∈N, induction on n.
+If n=0, we have
+Rm°R0 = Rm°IA = Rm = Rm+0
+Assuming that Rm°Rn = Rm+n, we have
+Rm°Rn+1 = Rm °(Rn °R) = (Rm °Rn)°R = Rm+n+1 ,
+Thus for all m,n∈N, Rm°Rn = Rm+n holds.
+Properties of Powers
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 36 页]
+
+=== Slide 37 / 92 ===
+(2) (Rm)n = Rmn
+For a fixed integer m∈N, induction on n.
+If n=0,we have
+(Rm)0 = IA = R0 = Rm×0
+Assuming that (Rm)n = Rmn, we have
+(Rm)n+1 = (Rm)n°Rm = (Rmn)°Rm
+= Rmn+m = Rm(n+1)
+Thus for all m,n∈N, (Rm)n = Rmn holds.
+Proof
+
+=== Slide 38 / 92 ===
+Theorem 7.8 Let R be a relation on A,
+if there exist natural numbers s, t (s<t) s.t. Rs=Rt, then
+(1) For any k∈N, Rs+k = Rt+k holds
+(2) For any k, i∈N, Rs+kp+i = Rs+i holds, where p = t−s
+(3) S = {R0,R1,…,Rt−1}, then for any q∈N, Rq∈S holds
+Proof: (1) Rs+k = Rs°Rk = Rt °Rk = Rt+k
+(2) Induction on k. If k=0, we have Rs+0p+i = Rs+i
+Assuming that Rs+kp+i = Rs+i, where p = t−s, then
+Rs+(k+1)p+i = Rs+kp+i+p = Rs+kp+i°Rp
+= Rs+i°Rp = Rs+p+i = Rs+t−s+i = Rt+i = Rs+i
+Proved by mathematical induction.
+Properties of Powers
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 38 页]
+
+=== Slide 39 / 92 ===
+(3) S = {R0,R1,…,Rt−1}, then for any q∈N, Rq∈S holds
+Proof: For any q∈N,
+If q < t, apparently Rq∈S,
+If q ≥ t, there exist natural numbers k and i s.t.
+q = s+kp+i, where 0≤i≤p−1.
+Thus Rq = Rs+kp+i = Rs+i
+While
+s+i ≤ s+p−1 = s+t−s−1 = t−1
+We proved that Rq∈S.
+Proof
+
+=== Slide 40 / 92 ===
+Definition 7.11 Let R be a relation on A,
+(1) If ∀x(x∈A→<x, x>∈R), R is called reflexive on A.
+(2) If ∀x(x∈A→<x, x>∉R), R is called antireflexive on A.
+Examples:
+reflexive: universal relation EA, identity relation IA,
+less than or equal to relation LA, divisibility relation DA
+antireflexive: less than relation on real numbers, proper inclusion relation on power sets.
+7.4 Properties of Relations
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 40 页]
+
+=== Slide 41 / 92 ===
+41
+Examples:
+A={1,2,3}, R1, R2, R3 are relations on A, where
+R1＝{<1,1>,<2,2>}
+R2＝{<1,1>,<2,2>,<3,3>,<1,2>}
+R3＝{<1,3>}
+then
+R1 is neither reflexive nor antireflexive,
+R2 is reflexive,
+R3 is antireflexive.
+7.4 Properties of Relations
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 41 页]
+
+=== Slide 42 / 92 ===
+Definition 7.12 Let R be a relation on A,
+(1) If ∀x∀y( x, y∈A∧<x, y>∈R→<y, x>∈R), R is called symmetric on A.
+(2) If ∀x∀y( x, y∈A∧<x, y>∈R∧<y, x>∈R→x=y), R is called antisymmetric on A.
+Examples:
+symmetric: universal relation EA, identity relation IA and empty relation ∅ on A.
+antisymmetric: identity relation IA and empty relation ∅ on A.
+Symmetric & Antisymmetric
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 42 页]
+
+=== Slide 43 / 92 ===
+43
+Let A＝{1,2,3}, R1, R2, R3, R4 are relations on A, where
+R1＝{<1,1>,<2,2>}, R2＝{<1,1>,<1,2>,<2,1>}
+R3＝{<1,2>,<1,3>}, R4＝{<1,2>,<2,1>,<1,3>}
+R1: symmetric and antisymmetric;
+R2: just symmetric;
+R3: just antisymmetric;
+R4: neither symmetric nor antisymmetric
+Symmetric & Antisymmetric
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 43 页]
+
+=== Slide 44 / 92 ===
+Definition 7.13 Let R be a relation on A, if ∀x∀y∀z(x,y,z∈A∧<x, y>∈R∧<y, z>∈R→<x, z>∈R), R is called transitive on A.
+Examples:
+universal relation EA, identity relation IA and empty relation ∅ on A,
+less than or equal to relation, less than relation,
+divisibility relation,
+inclusion relation, proper inclusion relation.
+Transitive
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 44 页]
+
+=== Slide 45 / 92 ===
+45
+Definition 7.13 Let R be a relation on A, if ∀x∀y∀z(x,y,z∈A∧<x, y>∈R∧<y, z>∈R→<x, z>∈R), R is called transitive on A.
+Example: Let A＝{1, 2, 3}, R1, R2, R3 are relations on A, where
+R1＝{<1, 1>,<2, 2>}
+R2＝{<1, 2>,<2, 3>}
+R3＝{<1, 3>}
+R1 and R3 are transitive on A,
+R2 is not transitive.
+Transitive
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 45 页]
+
+=== Slide 46 / 92 ===
+Theorem 7.9 Let R be a relation on A, then
+(1) R is reflexive on A iff IA ⊆ R
+(2) R is antireflexive on A iff R∩IA = ∅
+(3) R is symmetric on A iff R=R−1
+(4) R is antisymmetric on A iff R∩R−1 ⊆ IA
+(5) R is transitive on A iff R°R ⊆ R
+Necessary and Sufficient Conditions for Properties
+
+=== Slide 47 / 92 ===
+Proof: We give the proofs of (1), (3), (4), (5)
+(1) R is reflexive on A iff IA ⊆ R
+Necessity: R is reflexive on A ⇒ IA ⊆ R
+For any <x,y>, since R is reflexive on A, <x,y>∈IA ⇒ x,y∈A∧x=y ⇒ <x,y>∈R
+Thus IA⊆R
+Sufficiency: IA ⊆ R ⇒ R is reflexive on A
+For any x, we have x∈A ⇒ <x,x>∈IA ⇒ <x,x>∈R
+Thus R is reflexive on A.
+Proof
+
+=== Slide 48 / 92 ===
+证明
+(3) R is symmetric on A iff R=R−1
+Necessity: R is symmetric on A ⇒ R=R−1
+For any <x,y>, <x,y>∈R ⇔ <y,x>∈R ⇔ <x,y>∈R−1
+Thus R = R−1
+Sufficiency: R=R−1 ⇒ R is symmetric on A
+For any <x,y>, since R = R−1, <x,y>∈R ⇒ <y,x>∈R−1 ⇒ <y,x>∈R
+Thus R is symmetric on A.
+Proof
+
+=== Slide 49 / 92 ===
+证明
+(4) R is antisymmetric on A iff R∩R−1 ⊆ IA
+Necessity: R is antisymmetric on A ⇒ R∩R−1 ⊆ IA
+For any <x,y>, <x,y>∈R∩R−1 ⇒ <x,y>∈R∧<x,y>∈R−1 ⇒ <x,y>∈R∧<y,x>∈R ⇒ x=y ∧ x,y∈A ⇒ <x,y>∈IA
+Thus R∩R−1⊆IA
+Sufficiency: R∩R−1 ⊆ IA ⇒ R is antisymmetric on A
+For any <x,y>,
+<x,y>∈R∧<y,x>∈R ⇒ <x,y>∈R∧<x,y>∈R−1 ⇒ <x,y>∈R∩R−1 ⇒ <x,y>∈IA ⇒ x=y
+Thus R is antisymmetric on A.
+Proof
+
+=== Slide 50 / 92 ===
+证明
+(5) R is transitive on A iff R°R ⊆ R
+Necessity: R is transitive on A ⇒ R°R ⊆ R
+For any <x,y>, <x,y>∈R°R
+⇒ ∃t (<x,t>∈R∧<t,y>∈R)
+⇒ <x,y>∈R
+Thus R°R ⊆ R.
+Sufficiency: R°R ⊆ R ⇒ R is transitive on A
+For any <x,y>,<y,z>∈R, <x,y>∈R∧<y,z>∈R
+⇒ <x,z>∈R°R ⇒ <x,z>∈R
+Thus R is transitive on A.
+Proof
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 50 页]
+
+=== Slide 51 / 92 ===
+|  | Reflexive | Antireflexive | Symmetric | Antisymmetric | Transitive |
+| --- | --- | --- | --- | --- | --- |
+| Set | IA⊆R | R∩IA=∅ | R=R−1 | R∩R−1⊆IA | R°R⊆R |
+| Relation matrix | All the entries on the main diagonal are 1 | All the entries on the main diagonal are 0 | Symmetric matrix | If rij＝1 and i≠j, then rji＝0 | For each 1 in M2, there is a 1 on the corresponding position in M |
+| Relation graph | Each vertex has a loop | All vertices have no loop | If two vertices are connected, there are two directed edges of opposite directions | If two vertices are connected, there is only one directed edge | If there is an edge from xi to xj, and an edge from xj to xk, there is also an edge from xi to xk |
+Three Equivalent Conditions
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 51 页]
+
+=== Slide 52 / 92 ===
+|  | Reflexive | Antireflexive | Symmetric | Antisymmetric | Transitive |
+| --- | --- | --- | --- | --- | --- |
+| R1−1 | √ | √ | √ | √ | √ |
+| R1∩R2 | √ | √ | √ | √ | √ |
+| R1∪R2 | √ | √ | √ | × | × |
+| R1−R2 | × | √ | √ | √ | × |
+| R1 ° R2 | √ | × | × | × | × |
+Connection Between Properties and Operations
+√ means "always hold"
+× means "not always hold"
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 52 页]
+
+=== Slide 53 / 92 ===
+Main contents
+Definition of closures
+Construction of closures
+Set representation
+Matrix representation
+Graph representation
+Properties of closures
+7.5 Closures of Relations
+
+=== Slide 54 / 92 ===
+Definition 7.14 Let R be a relation on a nonempty set A, the reflexive/symmetric/transitive closure of R is a relation R′ on A, where:
+(1) R′ is reflexive/symmetric/transitive
+(2) R⊆R′
+(3) For any reflexive/symmetric/transitive relation R′′ on A that contains R, R′⊆R′′
+The reflexive closure of R is denoted by r(R),
+The symmetric closure is denoted by s(R),
+The transitive closure is denoted by t(R).
+Definition of Closures
+
+=== Slide 55 / 92 ===
+55
+Theorem 7.10 Let R be a relation on A, we have
+(1) r(R)=R∪R0
+(2) s(R)=R∪R−1
+(3) t(R)=R∪R2∪R3∪…
+Remark: For a relation on a finite set A (|A|=n), the union in (3) is up to Rn
+Definition of Closures
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 55 页]
+
+=== Slide 56 / 92 ===
+We prove (1) and (3).
+(1) r(R)=R∪R0
+Since IA=R0⊆R∪R0, R∪R0 is reflexive, and R⊆R∪R0 holds
+Let R′′ be a reflexive relation on A that contains R, then we have R⊆R′′ and IA ⊆R′′. Thus R∪R0⊆R′′.
+According to the definition of reflexive closures, we know that r(R)=R∪R0.
+Proof
+
+=== Slide 57 / 92 ===
+57
+(3) t(R)=R∪R2∪R3∪…
+Proof:
+We first prove that R∪R2∪…⊆ t(R).
+By induction, for any positive integer n, Rn ⊆ t(R) holds.
+If n=1, R1=R ⊆ t(R).
+Assuming that Rn⊆t(R), then for any <x,y> <x,y>∈Rn+1=Rn°R ⇒ ∃t ( <x,t>∈Rn∧<t,y>∈R)
+⇒ ∃t (<x,t>∈t(R)∧<t,y>∈t(R)) ⇒ <x,y>∈t(R)
+so that Rn+1⊆t(R).
+Proof
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 57 页]
+
+=== Slide 58 / 92 ===
+证明
+(3) t(R)=R∪R2∪R3∪…
+Then we prove that t(R) ⊆ R∪R2∪…, and we only need to prove that R∪R2∪… is transitive.
+For any <x,y>,<y,z>, we have (<x,y>∈R∪R2∪…)∧(<y,z>∈R∪R2∪…) ⇒ ∃t (<x,y>∈Rt)∧∃s(<y,z>∈Rs) ⇒ ∃t ∃s (<x,z>∈Rt°Rs ) ⇒ ∃t ∃s (<x,z>∈Rt+s ) ⇒ <x,z>∈R∪R2∪…
+Thus R∪R2∪… is transitive.
+Proof
+
+=== Slide 59 / 92 ===
+Let the relation matrices of R, r(R), s(R), t(R) are M, Mr, Ms, Mt respectively
+Then
+Mr=M+E
+Ms=M+M '
+Mt=M+M2+M3+…
+Where E is the identity matrix, M ' is the transpose of M, and plus sign stands for logical OR.
+Matrix and Graph Representation of Closures
+
+=== Slide 60 / 92 ===
+60
+Let the relation graphs of R, r(R), s(R), t(R) are G, Gr, Gs, Gt respectively, then Gr, Gs, Gt have the same vertices with G. Besides the edges of G, add new edges by the following methods:
+(1) For each vertex of G, add a loop if it doesn’t have one, then we get Gr
+(2) For each edge of G, if there is a directed edge from xi to xj, i≠j, then add a new directed edge from xj to xi, then we get Gs
+(3) For each vertex xi of G, find all reachable vertices xj from xi (including when i=j), add an edge from xi to xj if there isn’t one, then we get Gt
+Matrix and Graph Representation of Closures
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 60 页]
+
+=== Slide 61 / 92 ===
+Example 9 Let A={a,b,c,d}, R={<a,b>,<b,a>,<b,c>,<c,d>,<d,b>},
+the relation graphs of R, r(R), s(R), t(R) are as follows.
+R
+r(R)
+s(R)
+t(R)
+Examples
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 61 页]
+
+=== Slide 62 / 92 ===
+62
+A={x1,x2,…,xn}, R is a binary relation on A, the relation matrix of R is M.
+In the relation graph of R, the length of the path from xi to xj without circuits won’t be longer than n.
+t(R)=R∪R2∪R3∪…
+Mt=M+M2+M3+…
+Warshall’s Algorithm
+t(R)=R∪R2∪R3∪… ∪Rn
+Mt=M+M2+M3+…+Mn
+
+=== Slide 63 / 92 ===
+63
+Construct n+1 matrices: M1, M2, …, Mn
+Mk[i,j]=1 ⇔ In the relation graph of R, there exists a path from xi to xj, which only passes vertices in {x1, x2, …, xk}.
+M0=MR Mn=Mt
+Warshall’s Algorithm
+Walshall’s algorithm starts from M0, and then calculates M1, M2, …, Mn
+
+=== Slide 64 / 92 ===
+64
+Calculate Mk+1 from Mk:
+For this path, there are two situations:
+1) Only passes vertices in {x1, x2, …, xk};
+2) Passes xk+1, xi → xk+1 →xj
+xi → xk+1 and xk+1 →xj both only passes vertices in {x1, x2, …, xk}
+Warshall’s Algorithm
+Situation 1: Mk [i,j]=1;
+Situation 2: Mk [i,k+1]=1 ∧ Mk [k+1,j]=1
+Mk+1[i,j]=1 ⇔ In the relation graph of R, there exists a path from xi to xj, which only passes vertices in {x1, x2, …, xk, xk+1}.
+
+=== Slide 65 / 92 ===
+Theorem 7.11 Let R be a relation on a nonempty set A, then
+(1) R is reflexive iff r(R)=R.
+(2) R is symmetric iff s(R)=R.
+(3) R is transitive iff t(R)=R.
+Theorem 7.12 Let R1 and R2 be relations on a nonempty set A, and R1⊆R2, then
+(1) r(R1) ⊆ r(R2)
+(2) s(R1) ⊆ s(R2)
+(3) t(R1) ⊆ t(R2)
+Properties of Closures
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 65 页]
+
+=== Slide 66 / 92 ===
+Theorem 7.13 Let R be a relation on a nonempty set A,
+(1) If R is reflexive, then s(R) and t(R) are reflexive
+(2) If R is symmetric, then r(R) and t(R) are symmetric
+(3) If R is transitive, then r(R) is transitive
+Remark:
+In the case of multiple closure operations, e.g. the reflexive, symmetric, transitive closure of R, the operation order is as follows:
+tsr(R) = rts(R) = trs(R)
+闭包的性质
+Properties of Closures
+
+=== Slide 67 / 92 ===
+Main contents
+Definition and examples of equivalence relations
+Equivalence classes and their properties
+Quotient sets and partitions
+One-to-one correspondence between equivalence relations and partitions
+7.6 Equivalence Relations and Partitions
+
+=== Slide 68 / 92 ===
+Definition 7.15 Let R be a relation on a nonempty set. If R is
+reflexive, symmetric, and transitive,
+then R is called an equivalence relation on A.
+Let R be an equivalence relation, if <x, y>∈R,
+then x is equivalent to y, denoted by x～y.
+Definition and Examples of Equivalence Relations
+On the set of students, the relation of belonging to the same class;
+Similarity relation on triangles;
+The relation of having the same suit or rank on poker cards, etc.
+
+=== Slide 69 / 92 ===
+69
+Example: Let A={1,2,…,8}, relation R on A is defined as follows:
+R={<x,y>| x,y∈A∧x ≡ y(mod 3)}
+where x ≡ y(mod 3) denotes that x and y are congruent modulo 3, i.e. the remainders of x and y divided by 3 are equal.
+R is an equivalence relation on A, since
+(1) ∀x∈A, x ≡ x (mod 3)
+(2) ∀x,y∈A, if x ≡ y(mod 3), then y ≡ x(mod 3)
+(3) ∀x,y,z∈A, if x ≡ y(mod 3), y ≡ z(mod 3), then x ≡ z(mod 3)
+Definition and Examples of Equivalence Relations
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 69 页]
+
+=== Slide 70 / 92 ===
+Relation graph of congruence modulo 3
+Examples of Equivalence Relations
+[OCR补充]
+3
+8
+6
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 70 页]
+
+=== Slide 71 / 92 ===
+Definition 7.16 Let R be an equivalence relation on a nonempty set A, ∀x∈A, let
+[x]R = {y | y∈A∧xRy}
+[x]R is called the equivalence class of x with respect to R, or simply called the equivalence class of x, denoted by [x] or
+Example: Equivalence classes with respect to congruence modulo 3 on A={1, 2, … , 8}:
+[1] = [4] = [7] = {1, 4, 7}
+[2] = [5] = [8] = {2, 5, 8}
+[3] = [6] = {3, 6}
+Definition of Equivalence Classes
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 71 页]
+
+=== Slide 72 / 92 ===
+Theorem 7.14 Let R be an equivalence relation on a nonempty set A, then
+(1) ∀x∈A, [x] is a nonempty subset of A
+(2) ∀x,y∈A, if xRy, then [x] = [y]
+(3) ∀x,y∈A, if , then [x] and [y] are disjoint
+(4) ∪{[x] | x∈A}=A
+Proof:
+(1) According to the definition, ∀x∈A, [x]⊆A. And x∈[x], i.e. [x] is nonempty.
+(2) For any z, we have
+z∈[x] ⇒ <x,z>∈R ⇒ <z,x>∈R
+<z,x>∈R∧<x,y>∈R ⇒ <z,y>∈R ⇒ <y,z>∈R
+Thus z∈[y]. Summarizing, [x]⊆[y]. Similarly, [y]⊆[x]. Therefore [x] = [y].
+Properties of Equivalence Classes
+y
+R
+x
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 72 页]
+
+=== Slide 73 / 92 ===
+Proof:
+Assuming that [x]∩[y]≠∅, then there exists z∈[x]∩[y],
+therefore z∈[x]∧z∈[y], i.e. <x,z>∈R∧<y,z>∈R holds.
+R is symmetric and transitive, thus <x,y>∈R,
+in contradiction with
+(3) ∀x,y∈A, if , then [x] and [y] are disjoint
+Proof
+y
+R
+x
+y
+R
+x
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 73 页]
+
+=== Slide 74 / 92 ===
+74
+(4) ∪{[x] | x∈A}=A
+We first prove that ∪{[x] | x∈A} ⊆ A. For any y,
+y∈∪{[x] | x∈A} ⇔ ∃x(x∈A∧y∈[x])
+⇒ y∈[x]∧[x] ⊆ A ⇒ y∈A
+Therefore ∪{[x] | x∈A} ⊆ A.
+Then we prove that A ⊆ ∪{[x] | x∈A}. For any y,
+y∈A ⇒ y∈[y]∧y∈A ⇒ y∈∪{[x] | x∈A}
+Therefore A ⊆ ∪{[x] | x∈A}.
+Summarizing, ∪{[x] | x∈A} = A.
+Proof
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 74 页]
+
+=== Slide 75 / 92 ===
+Definition 7.17 Let R be an equivalence relation on a nonempty set A, the set of equivalence classes with respect to R is called the quotient set of A by R, denoted by A/R, A/R = {[x]R | x∈A}
+Example: Let A={1,2,…,8}, the quotient set of A by R congruence modulo 3 is A/R = {{1,4,7}, {2,5,8}, {3,6}}
+The quotient sets of A by identity relation and universal relation are:
+A/IA = {{1}, {2}, …, {8}},
+A/EA = {{1,2,…,8}}
+Quotient Sets and Partitions
+
+=== Slide 76 / 92 ===
+76
+Definition 7.18 Let A be a nonempty set, if a subset family π(π ⊆ P(A)) of A satisfies
+(1) ∅ ∉π
+(2) ∪π = A
+(3) ∀x∀y(x, y∈π∧x≠y→x∩y=∅)
+Then π is called a partition of A, the elements of π are called partition blocks of A.
+Quotient Sets and Partitions
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 76 页]
+
+=== Slide 77 / 92 ===
+77
+Example 10 Let A＝{ a, b, c, d }, given π1, π2, π3, π4, π5, π6 as follows: π1={{ a, b, c },{ d }} π2={{ a, b}, { c }, { d }} π3={{ a }, { a, b, c, d }} π4={{ a, b}, { c }} π5={∅,{ a, b }, { c, d }} π6={{ a, { a }}, { b, c, d }}
+Then π1 and π2 are partitions of A, while the others are not.
+Examples of Partitions
+
+=== Slide 78 / 92 ===
+78
+Theorem 7.15 An equivalence relation R on set A determines a partition of A, i.e. the quotient set A/R.
+Theorem 7.16 A partition of set A determines an equivalence relation on A.
+(a R b iff a and b are in the same partition block)
+Equivalence Relations and Partitions
+Partitions and equivalence relations are equivalent.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 78 页]
+
+=== Slide 79 / 92 ===
+79
+Example 11 Given X={a,b,c,d,e}, C={{a,b},{c},{d,e}}
+Calculate the equivalence relation R on X constructed from C, and find the relation matrix and relation graph.
+Examples of Partitions
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 79 页]
+
+=== Slide 80 / 92 ===
+Example 12 Find all equivalence relations on A＝{1,2,3}
+实例
+1
+2
+3
+π1
+1
+2
+3
+π5
+1
+2
+3
+π2
+1
+2
+3
+π4
+1
+2
+3
+π3
+π1 corresponds to EA, π5 corresponds to IA, π2, π3 and π4 correspond to R2, R3和 R4 respectively.
+R2={<2,3>,<3,2>}∪IA R3={<1,3>,<3,1>}∪IA R4={<1,2>,<2,1>}∪IA
+Solution: First, find all partitions of A, denoted by π1, π2, π3, π4, π5 respectively.
+Examples
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 80 页]
+
+=== Slide 81 / 92 ===
+Main contents
+Partial orderings
+Definition of partial orderings
+Examples of partial orderings
+Posets and Hasse diagrams
+Special elements in posets and their properties
+maximal element, minimal element,
+greatest element, least element
+upper bound, lower bound,
+least upper bound, greatest lower bound
+7.7 Partial Orderings
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 81 页]
+
+=== Slide 82 / 92 ===
+Definition 7.19
+Partial ordering:
+A reflexive, antisymmetric and transitive relation on a nonempty set A, denoted by ≼.
+Let ≼ be a partial ordering, <x, y> ∈≼ is denoted by x ≼ y, we say that x is “less than or equal to” y.
+Example:
+Identity relation IA on set A is a partial ordering on A.
+Less than or equal to relation, divisibility relation and inclusion relation are partial orderings too.
+Definition and Examples
+
+=== Slide 83 / 92 ===
+Definition 7.20 Let R be a partial ordering on a nonempty set A,
+(1) x, y∈A, x and y are comparable ⇔ x ≼ y∨y ≼ x
+(2) For any elements x and y, possible situations are as follows: x ≺ y (or y ≺ x), x＝y, x and y are incomparable
+Related Concepts
+
+=== Slide 84 / 92 ===
+84
+Definition 7.21 R is a partial ordering on a nonempty set A,
+∀x,y∈A, x and y are comparable, then R is called a total ordering (or linear ordering)
+Example: The less than or equal to relation on number sets is a total ordering,
+the divisibility relation on positive integers is not a total ordering
+Definition 7.22 x,y∈A, if x≺y and there is no z∈A s.t. x≺z≺y, then we say that y covers x.
+E.g. the divisibility relation on {1,2,4,6},
+2 covers 1, 4 and 6 cover 2, 4 doesn’t cover 1.
+Related Concepts
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 84 页]
+
+=== Slide 85 / 92 ===
+Definition 7.23 A set A together with a partial ordering ≼ on A is called a poset, denoted by <A, ≼>.
+Example: <Z, ≤>, <P(A), R⊆> .
+Hasse diagram: A relation graph simplified out of the reflexivity, antisymmetry, transitivity of a partial ordering.
+Features:
+(1) Vertices don’t have loop;
+(2) The order of two connected vertices is represented by their positions, the lower one is less;
+(3) Two vertices with a covering relation are connected.
+Posets and Hasse Diagrams
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 85 页]
+
+=== Slide 86 / 92 ===
+Example 12 The Hasse diagrams of posets <{1,2,3,4,5,6,7,8,9}, Rdivisibility> and
+<P({a,b,c}),R⊆>.
+Examples
+[OCR补充]
+8
+0  {a,b,c}
+9  6
+4  [a,b)
+[a,c}  O{b,c)
+(c]  {6b?
+1
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 86 页]
+
+=== Slide 87 / 92 ===
+87
+Hasse diagrams are simplified relation graphs[原符号 U+E004]
+(1) Reflexive: Each vertex has a loop, remove these loops.
+(2) Antisymmetric: Arrange vertices from small to large, remove the arrows.
+(3) Transitive: since (a, b), (b, c)∈R
+then (a, c)∈R, thus we keep edges (a, b), (b, c), remove edge (a, c).
+Hasse Diagrams and Relation Graphs
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 87 页]
+
+=== Slide 88 / 92 ===
+Example 13 Given the Hasse diagram of a poset <A,R>, calculate the set A and the relation R.
+Solution: A={ a, b, c, d, e, f, g, h }
+R={<b,d>,<b,e>,<b,f>,<c,d>,<c,e>,
+<c,f>,<d,f>,<e,f>,<g,h>}∪IA
+实例
+Examples
+[OCR补充]
+h
+0
+a  b  c
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 88 页]
+
+=== Slide 89 / 92 ===
+Definition 7.24 Let <A,≼> be a poset, B⊆A, y∈B
+(1) If ∀x(x∈B→y≼x), y is called the least element of B
+(2) If ∀x(x∈B→x≼y), y is called the greatest element of B
+(3) If ∀x(x∈B∧x≼y→x=y), y is called a minimal element of B
+(4) If ∀x(x∈B∧y≼x→x=y), y is called a maximal element of B
+Properties:
+(1) For finite sets, there must be one or multiple minimal elements and maximal elements.
+(2) The least element and the greatest element don’t necessarily exist, and are unique if they do.
+(3) The least element is a minimal element; the greatest element is a maximal element.
+(4) Isolated vertices are both minimal elements and maximal elements.
+Special Elements in Posets
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 89 页]
+
+=== Slide 90 / 92 ===
+Definition 7.25 Let <A, ≼> be a poset, B⊆A, y∈A
+(1) If ∀x(x∈B→x≼y), y is called an upper bound of B
+(2) If ∀x(x∈B→y≼x), y is called a lower bound of B
+(3) Let C＝{y| y is an upper bound of B},
+The least element of C is called the least upper bound or supremum of B
+(4) Let D＝{y| y is a lower bound of B},
+The greatest element of D is called the greatest lower bound or infimum of B
+偏序集中的特殊元素
+Properties:
+(1) Lower bounds, upper bounds, infimum, supremum don’t necessarily exist
+(2) Lower bounds, upper bounds may not be unique
+(3) Infimum, supremum are unique if they exist
+(4) The least/greatest element of a set is its infimum/supremum, but not vice versa
+Special Elements in Posets
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 90 页]
+
+=== Slide 91 / 92 ===
+Example 15 Given a poset <A,≼>, A＝{a, b, c, d, e, f, g, h },
+What are the minimal/least/maximal/greatest elements of A?
+Given B＝{ b, c, d },
+What are the lower bounds/upper bounds/infimum/supremum of B?
+Solution:
+Minimal elements of A: a, b, c, g;
+Maximal elements of A: a, f, h;
+There is no least or greatest element.
+Lower bound and infimum of B don’t exist;
+Upper bounds: d and f;
+Supremum: d.
+Examples
+[OCR补充]
+h
+0
+a  b  c
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 91 页]
+
+=== Slide 92 / 92 ===
+实例
+Example 16 Let X be a set, A＝P(X)－{∅}－{X}, and A≠∅. If |X|=n, n≥2.
+(1) Does the poset <A, R⊆> have a greatest element?
+(2) Does the poset <A, R⊆> have a least element?
+(3) What is the general expression of the maximal/minimal elements of the poset <A, R⊆>?
+And why?
+Solution:
+(1) <A, R⊆> doesn’t have a least or greatest element.
+(2) The minimal elements of <A, R⊆> are singletons included in X, i.e. {x}, x∈X.
+(3) The maximal elements of <A, R⊆> have exactly one element less than X, i.e. X−{x}, x∈X.
+Examples
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch07_en.ppt 第 92 页]

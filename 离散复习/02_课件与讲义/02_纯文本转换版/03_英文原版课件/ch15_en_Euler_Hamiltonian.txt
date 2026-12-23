@@ -1,0 +1,526 @@
+=== Slide 1 / 44 ===
+1
+Chapter 15 Euler and Hamiltonian Graphs
+primary coverage
+15.1 Euler Graph
+15.2 Hamiltonian Graph
+
+=== Slide 2 / 44 ===
+2
+15.1 Euler graph
+Historical background: The Seven Bridges Problem and Euler Graph
+Euler not only successfully answered the question raised by the residents of Konigsberg through his study of the Seven Bridges problem, but also obtained and proved a broader conclusion about a single stroke, commonly known as the "Euler's theorem".
+Can you start from a riverbank or small island, and return to the original location passing through each bridge once and only once?
+problem
+[OCR补充]
+A  B  B
+D
+D
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 2 页]
+[演讲者备注]
+于1736年出版的欧拉的关于柯尼斯堡七桥问题的论文是图论领域的第一篇文章
+Pregel论文发表在2010年ACM／SIGMOD（ Special Interest Group on Management Of Data）上，其名字是欧拉七桥问题中那条河的名字。
+Pregel是Google提出的大规模分布式图计算平台，专门用来解决网页链接分析、社交数据挖掘等实际应用中涉及的大规模分布式图计算问题。
+
+=== Slide 3 / 44 ===
+3
+Euler Graph definition
+Definition 15.1
+(1) Euler path - a path that passes through all vertices in a graph once and only once for each edge
+(2) Euler circuit - a circuit that passes through all vertices in a graph once and only once for each edge
+(3) Euler graph - a graph with an Euler circuit
+(4) Semi Euler graph - a graph with Euler paths but no Euler circuits
+Several explanations:
+Define a trivial graph as an Euler graph
+The Euler path is a generated simple path, and the Euler circuit is a generated simple circuit
+The circuit does not affect the Euler properties of the graph
+
+=== Slide 4 / 44 ===
+example
+Euler Graph
+Semi Euler graph
+Neither Euler graph
+Nor semi Euler graph
+Determine if the following figures are Euler graphs or semi Euler graphs?
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 4 页]
+
+=== Slide 5 / 44 ===
+5
+Testing Method for Undirected Euler Graphs
+Theorem 15.1 An undirected graph G is an Euler graph if and only if G is connected and has no odd degree vertices
+Proof: If G is a trivial graph, there is no problem
+Let G be an undirected graph with m edges of order n
+Necessity: Let C be an Euler circuit in G
+Obviously, G is connected
+∀vi ∈V(G), vi gains 2 degrees every time it appears on C, so vi is an even degree vertex. The conclusion is true due to the arbitrariness of vi.
+Sufficiency: induction method for the number of edges m (mathematical induction method)
+When m=1, G is a ring, then G is an Euler graph
+(2) Let the conclusion be true when m ≤ k（k≥1）, and prove that the conclusion is also true when m=k+1
+
+=== Slide 6 / 44 ===
+Seven Bridges Problem
+The number of odd degree nodes in the graph is 4, so it is not an Euler graph.
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 6 页]
+
+=== Slide 7 / 44 ===
+7
+Testing Method for Undirected Semi Euler Graphs
+
+=== Slide 8 / 44 ===
+Example: One stroke judgment problem
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 8 页]
+
+=== Slide 9 / 44 ===
+Example: Walk through the room
+Can you start from any room or outside and pass through each door without repeating it?
+problem
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 9 页]
+
+=== Slide 10 / 44 ===
+Example: Walk through the flower path
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 10 页]
+
+=== Slide 11 / 44 ===
+11
+Example question
+In the above figure, (1) and (2) are both Euler graphs, starting from point A. How can we successfully walk out of an Euler circuit at once?
+(1) (2)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 11 页]
+
+=== Slide 12 / 44 ===
+12
+Fleury algorithm
+Algorithm:
+(1) Let v0∈V(G) be taken, and P0=v0
+(2) Assuming Pi = v0e1v1e2…eivi has already been passed through, follow the method below to select ei+1 from E(G)−{e1,e2,…,ei}
+(a) ei+1 is associated with vi;
+(b) If there are other edges to traverse, ei+1 should not be a bridge in Gi = G−{e1,e2,…,ei }
+(3) When (2) cannot continue, the algorithm stops
+It can be proven that the simple path Pm = v0e1v1e2…emvm
+(vm=v0) obtained when the algorithm stops is an Euler circuit in G
+
+=== Slide 13 / 44 ===
+Example of Fleury algorithm
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 13 页]
+[演讲者备注]
+走法不只一个
+
+=== Slide 14 / 44 ===
+example
+Example Figure (1) is a given Euler graph G. When someone used the Fleury algorithm to find the Euler circuit in G, they went through a simple circuit v2e2v3e3v4e14v9e10v2e1v1e8v8e9v2 and couldn't go through it. Analyze at which step did they make a mistake?
+[OCR补充]
+e
+V4  en  en
+e12  e  e12  4  E4
+(1)  (2)
+[OCR补充]
+V2  E2
+e1o
+N9
+e12  ers  es
+()
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 14 页]
+
+=== Slide 15 / 44 ===
+15
+Testing method for directed Euler graphs
+Theorem 15.3: A directed graph D is an Euler graph if and only if D is strongly connected and for each vertex its in degree is equal to its out degree
+The proof of this theorem is similar to Theorem 15.1
+Theorem 15.4: A directed graph D is a semi Euler graph if and only if D is unidirectionally connected, and there are exactly two vertices with odd degrees in D, one of which has in degree greater than out degree by 1, and the other has out degree greater than in degree by 1, while the degree of in for all other vertices is equal to the degree of out
+The proof of this theorem is similar to Theorem 15.1
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 15 页]
+
+=== Slide 16 / 44 ===
+16
+In the above figures, (1) and (4) are Euler graphs, (2) and (5) are semi Euler graphs, (3) (6) is neither an Euler graph nor a semi Euler graph
+How many edges can be added to each of (3) and (6) to form an Euler graph?
+Euler graph example
+(1) (2) (3)
+(4) (5) (6)
+[OCR补充]
+el  e6
+e5  e5  2  E4  e2  e4  e2
+E4
+e3  e3  e3
+el  e  e
+Q
+e5
+e2  E4  e4  E2  e24  e4
+e3  e3  e3
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 16 页]
+[演讲者备注]
+(3)中至少加2条边
+(6)中至少加4条边
+
+=== Slide 17 / 44 ===
+17
+Theorem 15.5
+Theorem 15.5: G is a non trivial Euler graph if and only if G is connected and the union of several cycles with non overlapping edges
+Theorem 15.5 can be proven through induction
+PLAY
+Euler graphs can be decomposed into
+Union of several circles with non overlapping edges
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 17 页]
+
+=== Slide 18 / 44 ===
+example
+According to Theorem 15.1, Figure (a) is an Euler graph, which can be viewed as the union of cycles v1v2v8v1, v2v3v4v2, v4v5v6v4, v6v7v8v6 (Figure (b)), or as the union of cycles v1v2v3v4v5v6v7v8v1 and v2v4v6v8v2 (in Figure (c)).
+(a)
+(b)
+(c)
+[OCR补充]
+v1  v2  v3
+v8  v4
+v?  v6  v5
+[OCR补充]
+v2 v2  v1  v3
+v4  V8
+v4
+V8
+r5
+V7  v6 v6
+[OCR补充]
+v1  v2  v3
+v2
+V8  v4  4
+r6
+v7  v6  v5
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 18 页]
+[演讲者备注]
+将（a）分解成若干个边不重的圈之并不是（a）所特有的性质，任何欧拉图都有这个性质。
+
+=== Slide 19 / 44 ===
+19
+Example
+Example 1: If G is an Euler graph, but G is not a trivial graph or a ring, then λ(G)≥2
+Proof : only needs to prove that there cannot be a bridge in G :
+Method 2: Using the Euler graph with no odd degree vertices and the inference of the handshake theorem.
+Otherwise, if e=(u,v) is the bridge in G, then G−e has two connected branches G1 and G2. It is possible to set u in G1 and v in G2
+Due to the fact that removing e from G only changes the degrees of u and v (each minus 1), both G1 and G2 contain only one odd degree vertex, which contradicts the inference of the handshake theorem
+Method 1: Direct proof.
+Proof: C is an Euler circuit in G, because any e∈E(C),
+Therefore, p(G−e)= p(G), e is not a bridge
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 19 页]
+
+=== Slide 20 / 44 ===
+20
+Chapter 15 Euler and Hamiltonian Graphs
+primary coverage
+15.1 Euler Graph
+15.2 Hamiltonian Graph
+
+=== Slide 21 / 44 ===
+21
+15.2 Hamiltonian graph
+Historical background:
+The Problem of Hamilton's Journey Around the World
+And Hamiltonian graph
+Can we find a circuit in the dodecahedron shown in the figure that contains all the nodes of the graph?
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 21 页]
+[演讲者备注]
+1859年，英国数学家兼物理学家哈密顿提出以下周游世界问题：用一个正十二面体的二十个顶点表示二十个城市，怎样才能从一个城市出发，沿着棱经过每个城市恰好一次，最后返回到出发点？
+
+=== Slide 22 / 44 ===
+22
+Hamiltonian graphs and semi Hamiltonian graphs
+Definition 15.2
+(1) Hamiltonian path - a path that passes through all vertices in a graph once and only once
+(2) Hamiltonian circuit - a circuit that passes through all vertices in a graph once and only once
+(3) Hamiltonian graph - a graph with a Hamiltonian circuit
+(4) Semi Hamiltonian graph - a graph with a Hamiltonian path and no Hamiltonian circuit
+Several explanations:
+A trivial graph is a Hamiltonian graph
+Rings and parallel edges do not affect Hamiltonian properties
+The essence of a Hamiltonian graph is the ability to place all vertices in the graph on the same cycle
+[演讲者备注]
+初级通路要求点边都不同
+
+=== Slide 23 / 44 ===
+example
+Hamiltonian graph
+semi- Hamiltonian graph
+Determine if the following graphs are Hamiltonian graphs or semi Hamiltonian graphs?
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 23 页]
+
+=== Slide 24 / 44 ===
+24
+A necessary condition for undirected Hamiltonian graphs
+Theorem 15.6: Let an undirected graph G=<V,E> be a Hamiltonian graph, for any V1⊂V and V1≠∅, there is
+p(G−V1) ≤ |V1|
+Proof: C is a Hamiltonian circuit in G
+(1) p(C−V1) ≤ |V1|
+(2) p(G−V1) ≤ p(C−V1) ≤ |V1| (because C⊆G)
+Theorem 15.6 provides a necessary condition for a Hamiltonian graph, which can be used to determine if a graph is not a Hamiltonian.
+If there is a point set V1≠∅ in the graph, it satisfies p(G−V1) > |V1|, Then the graph is not a Hamiltonian graph
+caution
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 24 页]
+
+=== Slide 25 / 44 ===
+Example: determine if the following graph is a Hamiltonian graph
+In G′, take
+Therefore, G′ is not a Hamiltonian graph
+p(G−V1) > |V1|
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 25 页]
+
+=== Slide 26 / 44 ===
+Peterssen graph
+Peterson graph satisfies
+p(G - V1) ≤ | V1 |
+But it is not a Hamiltonian graph.
+Peterson graph
+A graph that satisfies the condition of Theorem 15.6 is not necessarily a Hamiltonian graph
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 26 页]
+
+=== Slide 27 / 44 ===
+27
+A necessary condition for undirected semi Hamiltonian graphs
+Inference: Let the undirected graph G=<V,E> be a semi Hamiltonian graph, and for any V1⊂V and V1≠∅, there are
+p(G−V1) ≤ |V1|+1
+Proof: Γ is a Hamiltonian path in G that starts from vertex u and ends at vertex v,
+Let G ′=G∪(u,v)(add new edges between the vertices u,v of G),
+It is easy to know that G ′ is a Hamiltonian graph,
+According to Theorem 15.6, it can be inferred that p(G ′-V1)≤|V1|
+Therefore, p(G-V1) ＝ p(G ′-V1-(u,v))
+≤ p(G ′-V1)+1
+≤|V1|+1
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 27 页]
+
+=== Slide 28 / 44 ===
+28
+example
+In the above figure,
+(1) (2) is a Hamiltonian graph;
+(3) It is a semi Hamiltonian graph;
+(4) It is neither a Hamiltonian nor a semi Hamiltonian, why?
+(1) (2) (3) (4)
+Determine if the following graphs are Hamiltonian graphs or semi Hamiltonian graphs?
+[OCR补充]
+0
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 28 页]
+
+=== Slide 29 / 44 ===
+example
+The three graphs shown in the following figure are all bipartite graphs. Which of them are Hamiltonian graphs? What are semi Hamiltonian graphs? Why?
+[OCR补充]
+a  a
+b
+f
+d  b
+h
+b
+1
+d
+(1)  (2)  (3)
+[OCR补充]
+a  a
+b
+f
+d  b
+h
+b
+1
+d
+(1)  (2)  (3)
+[OCR补充]
+a  a
+b
+f
+d  b
+h
+b
+1
+d
+(1)  (2)  (3)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 29 页]
+
+=== Slide 30 / 44 ===
+Example (continued)
+The three graphs shown in the following figure are all bipartite graphs. Which of them are Hamiltonian graphs? What are semi Hamiltonian graphs? Why?
+Solve: In Figure 1, the complementary vertex subset
+V1={a,f},V2={b,c,d,e}.
+Let these two figures be G1=<V1,V2,E> p(G1-V1)= |V2|=4 > |V1|= 2.
+According to Theorem 15.6 and its corollaries, G1 is not a Hamiltonian or a semi Hamiltonian graph
+[OCR补充]
+a  a
+b
+f
+d  b
+h
+b
+1
+d
+(1)  (2)  (3)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 30 页]
+
+=== Slide 31 / 44 ===
+Example (continued)
+The three graphs shown in the following figure are all bipartite graphs. Which of them are Hamiltonian graphs? What are semi Hamiltonian graphs? Why?
+Let the graph be G2=<V1,V2,E>, where V1={a,g,h,i,c}, V2={b,e,f,j,k,d}.
+p(G2-V1)=|V2|=6 > |V1|=5.
+According to Theorem 15.6, G2 is not a Hamiltonian graph. However, baegjckhfid is a Hamiltonian path, so G2 is a semi Hamiltonian graph
+[OCR补充]
+a  a
+b
+f
+d  b
+h
+b
+1
+d
+(1)  (2)  (3)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 31 页]
+
+=== Slide 32 / 44 ===
+Example (continued)
+The three graphs shown in the following figure are all bipartite graphs. Which of them are Hamiltonian graphs? What are semi Hamiltonian graphs? Why?
+In the figure, abcdgihjefa is a Hamiltonian circuit, so it is a Hamiltonian graph. Let this graph be G3=<V1,V2,E>, where V1={a,c,g,h,e}, V2={b,i,f,d,j}. Here is |V1|=|V2|
+[OCR补充]
+a  a
+b
+f
+d  b
+h
+b
+1
+d
+(1)  (2)  (3)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 32 页]
+
+=== Slide 33 / 44 ===
+33
+Further explanation about the above example
+In general, let a bipartite graph G＝<V1,V2,E>，|V1|≤|V2|， and |V1|≥2，|V2|≥2. From Theorem 15.6 and its corollaries, the following conclusion can be drawn:
+(1) If G is a Hamiltonian graph, then |V1|＝|V2|
+(2) If G is a semi Hamiltonian graph, then |V2|＝|V1|+1
+(3) If |V2|≥|V1|+2, then G is not a Hamiltonian graph or a semi Hamiltonian graph
+[演讲者备注]
+由上例可总结出
+
+=== Slide 34 / 44 ===
+34
+example
+Example 2: Let G be an n-order undirected connected simple graph. If there are cut points or bridges in G, then G is not a Hamiltonian graph
+Proof: If v is the cut point, then p(G−v) ≥ 2>|{v}|=1.
+According to Theorem 15.6, it can be concluded that a graph with cut points is not a Hamiltonian graph
+Also, K2 has a bridge, so it is obviously not a Hamiltonian graph
+Except for K2, all other connected graphs with bridges have cut points
+q.e.d.
+
+=== Slide 35 / 44 ===
+35
+A Sufficient Condition for Undirected Half Hamiltonian Graphs
+Theorem 15.7: Let G be an undirected simple graph of order n, if for any non adjacent vertex vi,vj, there are
+d(vi)+d(vj) ≥ n−1 (∗)
+There is a Hamiltonian path in G
+Proof clues:
+(1) Prove G connectivity by (∗)
+(2) Γ = v1v2…vl is the maximum path in G If l = n, then q.e.d.
+(3) Otherwise, if there is a circuit C that passes through all the vertices on G, it is known from (1) that there is a vertex adjacent to a vertex on C outside of C, resulting in a longer path than G, repeating (2) - (3), and finally obtaining the Hamiltonian path in G.
+
+=== Slide 36 / 44 ===
+36
+A Sufficient Condition for Undirected Hamiltonian Graphs
+Inference: Let G be an undirected simple graph of order n (n≥3), if for any two non adjacent vertices vi, vj of G, there are
+d(vi)+d(vj) ≥ n （∗∗）
+So there is a Hamiltonian circuit in G, then G is a Hamiltonian graph
+Proof clues:
+According to Theorem 15.7, Γ = v1v2…vn is the Hamiltonian path in G
+If (v1,vn)∈E(G), q.e.d.
+Otherwise, use（∗∗）to prove the existence of cycles (Hamiltonian circuits) that have passed through v1, v2,…, vn
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 36 页]
+
+=== Slide 37 / 44 ===
+practice
+Are the following two figures are Hamiltonian graphs?
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 37 页]
+
+=== Slide 38 / 44 ===
+38
+Several explanations
+1.Theorem 15.7 is a sufficient condition for semi Hamiltonian graphs, but not a necessary condition
+The graph composed of paths with a length of n−1（n≥4） does not satisfy the condition of d(vi)+d(vj) ≥ n-1 , but it is clearly a semi Hamiltonian graph
+2.The inference of Theorem 15.7 is also not a necessary condition for Hamiltonian graphs
+G is a cycle of length n, which does not satisfy the condition d(vi)+d(vj) ≥ n, but of course it is a Hamiltonian graph
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 38 页]
+
+=== Slide 39 / 44 ===
+Theorem 15.8
+39
+Theorem 15.8: If u,v are two non adjacent vertices in an n-order undirected simple graph G, and d(u)+d(v) ≥ n, then G is a Hamiltonian graph if and only if G∪(u,v) is a Hamiltonian graph ((u,v) is the new edge added)
+Proof (omitted)
+
+=== Slide 40 / 44 ===
+example
+Example: in the preparatory meeting of an international conference, a total of 8 people participated from different countries. Given that the sum of each of the two individuals who do not share a common language and the others who share a common language is greater than or equal to 8, can these 8 individuals be placed next to the round table so that anyone can talk to both sides.
+Solve: set 8 individuals as v1,v2,…,v8, and create an undirected simple graph G＝<V,E>,
+Where V＝{v1,v2,…,v8}，∀vi,vj∈V, and i≠j,
+If vi and vj have a common language, connect undirected edges (vi,vj) between them,
+If this forms the edge set E, then G is an 8-order undirected simple graph,
+∀vi∈V，d(vi) is the number of people who share a common language with vi.
+According to the known conditions, ∀vi,vj∈V and i≠j, all have d(vi)+d(vj)≥8.
+According to the inference of Theorem 15.7, there exists a Hamiltonian circuit in G,
+Let C＝vi1vi2…vi8 be a Hamiltonian circuit in G,
+Arrange the seats in the order of this circuit.
+A Hamiltonian graph is a graph in which all vertices can be arranged on a certain cycle
+
+=== Slide 41 / 44 ===
+41
+Theorem 15.9 If D is a tournament of n（n≥2）order, then D has a Hamiltonian path
+Proof idea:
+Note that the base graph of the tournament is an undirected complete graph For n（n≥2）
+Make a summary Just observe the following two figures
+There is a Hamiltonian path in a Tournament of order n(n≥2)
+[OCR补充]
+V
+k+1  k+1
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 41 页]
+
+=== Slide 42 / 44 ===
+42
+Method of determining whether a certain graph is a Hamiltonian graph
+It is still a difficult problem to determine whether a certain graph is a Hamiltonian graph
+Summarize some feasible methods for determining whether a graph is a Hamiltonian graph or not
+1. Observe the Hamiltonian circuit
+Example 3: The right figure
+(traveling around the world problem)
+is a Hamiltonian graph
+Easy to know
+a b c d e f g h i j k l m n p q r s t a
+is a Hamiltonian circuit in the figure
+Note that this image does not meet
+the requirements the conditions
+for the inference of Theorem 15.7
+[OCR补充]
+66
+c
+n
+m  d
+k
+r
+q
+0  p
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 42 页]
+
+=== Slide 43 / 44 ===
+43
+2. Satisfy the conditions for the inference of Theorem 15.7（∗∗）
+Example 4: Any two vertices u,v in the complete graph Kn (n≥3) have
+d(u)+d(v) = 2(n−1) ≥ n（n≥3），
+So Kn is a Hamiltonian graph
+3.The graph that violates the condition of Theorem 15.6 is not a Hamiltonian graph
+Example 5: Taking V1＝{b,e,h}, remove V1 from the graph to obtain 4 connected branches,
+According to Theorem 15.6,
+it can be inferred that it is not
+a Hamiltonian graph
+Method of determining whether a certain graph is a Hamiltonian graph
+[OCR补充]
+()  (2)  (3)
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 43 页]
+
+=== Slide 44 / 44 ===
+Which of the following graphs are E or H graphs?
+[OCR补充]
+E
+[OCR补充]
+H
+[非文字图形占位：见原件 01_原版资料/03_英文原版课件/ch15_en_Euler_Hamiltonian.pptx 第 44 页]

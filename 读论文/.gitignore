@@ -1,0 +1,41 @@
+# ==========================================
+# Paper Reading Workflow — Git Ignore Rules
+# 原则：Git 仅追踪纯文本知识资产（Markdown/配置/模板/脚本），
+# 严禁提交大体积 PDF、原始压缩包、解析缓存与模型权重。
+# ==========================================
+
+# 1. 论文原始 PDF 与电子书（统一不提交）
+*.pdf
+*.PDF
+*.epub
+*.djvu
+
+# 2. 解析产物与原始 arXiv 源码缓存（按需本地重建）
+01_papers/_parsed/
+
+# 3. 复现实验的大体积数据、权重与环境
+05_repro/**/data/
+05_repro/**/datasets/
+05_repro/**/checkpoints/
+05_repro/**/weights/
+05_repro/**/.venv/
+05_repro/**/venv/
+05_repro/**/__pycache__/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+
+# 4. 系统与编辑器临时文件
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.swp

@@ -79,9 +79,12 @@ flowchart LR
     RAG2 --> AA["Stage 2: Answer Agent (RL)\nMemory Distillation → 答案 y"]
 ```
 
-### 2.3 主实验与消融实验核心结果（待核对并补充解读）
-- **主表定位**：`[Table 1, p.6]`（LoCoMo Overall 指标，待 L2 阶段结合原文核对并填表）
-- **消融实验关键发现**：`[Fig. 5, p.7]`、`[Fig. 6–8, Table 2, p.8]`（[用户填写：哪个组件掉点最严重？为何不用 J-reward 而用 EM-reward？]）
+### 2.3 遮罩预测、作者关键决策与实验证据链（待核对并补充解读）
+- **遮罩预测（看 Table 1 & 消融图前先写 1 句 — 品味训练肌肉）**：[用户填写：看完 Method 骨架，我猜两个 Agent 里哪个贡献更大？PPO 和 GRPO 谁更强？哪些题型可能翻车？看完数据后当场记下与预期不符之处]
+- **作者关键决策的 Why（跟决策走，不只跟结论走）**：[用户填写：作者为何选 `Mem0 / MemoryOS / Memory-SFT` 当基线？为何同时用 `F1 / BLEU-1 / LLM-as-a-Judge` 三个指标？为何剔除 LoCoMo 的 adversarial 子集？]
+- **主表与消融图 → 支撑主张映射**：
+  - `Table 1 (p.6)`：LoCoMo 主结果对比（LLaMA-3.1-8B & Qwen-2.5-7B）——*待 L2 阶段核对填表*
+  - `Fig. 5 (p.7)`、`Fig. 6–8 & Table 2 (p.8)`：组件消融、更强 Manager 增益、PPO vs GRPO 收敛、J-reward vs EM-reward、蒸馏 vs Reranker 延迟权衡——[用户填写：哪个组件掉点最严重？为何不用 J-reward 而用 EM-reward？]
 
 ### 2.4 作者承认的 Limitations & 待补前置文献
 - **作者自述局限**（`[Limitations, p.9]`）：
@@ -102,6 +105,8 @@ flowchart LR
 ---
 
 ## Part 3：L3 精读（Deep Dive & Re-implementation，2–6h+）
+
+> **减法防臃肿提示**：`3.1–3.4` 与 `3.7` 是核心主干；`3.5（复现）` 与 `3.6（写作偷师）` 若当前阶段时间紧或无算力，**明确允许先留白/延后**，切忌被次要格子卡住主线。
 
 ### 3.1 读前反构想（Pre-reading Design — 看 Sec 3 细节与附录前先写！）
 - **[用户填写] 如果由你来用 RL 训练 LLM 管理并利用长期记忆：**
@@ -135,17 +140,18 @@ flowchart LR
 - **Weaknesses & Overclaims（最脆弱的假设、论证漏洞或过度宣称）**：[用户填写]
 - **Questions for Authors（Rebuttal 最想追问的 3 个问题）**：[用户填写]
 
-### 3.5 代码复现与实操记录
+### 3.5 代码复现与实操记录（选填 / 按算力推进）
 - **官方代码 / 关键超参位置**：待核查附录 D / 外部检索开源仓库
 - **复现阶段**：`[ ] 跑通 Demo` → `[ ] 复现主 Baseline` → `[ ] 消融/替换一个模块`
 
-### 3.6 读研同源：写作与作图偷师
+### 3.6 读研同源：写作与作图偷师（选填 / 时间紧可延后）
 - **叙事与句式**：[用户填写，同步至 [[Writing_&_Figure_Bank]]]
 - **图表设计**：[用户填写，重点看 `Fig. 1`、`Fig. 2`、`Fig. 5`、`Fig. 8`]
 
 ### 3.7 科研产出与三项复利沉淀（封板前必检）
-- **对我的启发 / 可执行 Next-step Idea（至少 1 条）**：[用户填写]
-- [ ] **沉淀 1（横向入表）**：已补全 [[LLM_Agent_Memory_Matrix]] 中 `Yan2025_MemoryR1` 一行
+- **优先沉淀真问题 / 反直觉异常（Problem Bank）**：[用户填写：本文没解决什么？我们在审计中发现哪些隐含假设或异常现象？同步写入 [[Idea_Backlog]] 问题库]
+- **若有初步 Next-step Idea（选填，用假设自测句式）**：[用户填写：`有效是因为假定 A；A 不成立则在 B 情况下失败`]
+- [ ] **沉淀 1（横向入表）**：已补全 [[LLM_Agent_Memory_Matrix]] 中 `Yan2025_MemoryR1` 一行及 Limitations 原文页码摘录
 - [ ] **沉淀 2（原子概念）**：已将核心概念（如 `GRPO`、`Outcome-driven RL for Agent Memory`、`Memory Distillation`）至少抽离 1 张至 `03_concepts/`
-- [ ] **沉淀 3（产出孵化）**：已将 Gap/Idea 记入 [[Idea_Backlog]]，生词记入 [[Glossary]]
-- [ ] **终极验收（Anteroom Test）**：脱离笔记与 AI，能完整向组会讲清本文动机、机制、最弱假设以及自己的下一步计划。
+- [ ] **沉淀 3（产出孵化）**：已将真问题/Idea 记入 [[Idea_Backlog]]，生词记入 [[Glossary]]
+- [ ] **终极验收（Anteroom Test — 脱离 AI 闭卷）**：关掉笔记与 AI，能完整向组会讲清本文动机、机制、最弱假设以及自己的下一步计划。

@@ -14,9 +14,9 @@
 | `01_papers/attachments/` | 手动截取的关键架构图/结果图 | 是 |
 | `02_topics/` | 专题横向对比矩阵（Comparison Matrix）与技术演进树 | 是 |
 | `03_concepts/` | 原子永久概念卡（一卡一概念，跨论文复用） | 是 |
-| `04_ideas_and_writing/` | 全局产出池：`Idea_Backlog.md`、`Glossary.md`、`Writing_&_Figure_Bank.md` | 是 |
+| `04_ideas_and_writing/` | 全局产出池：`Idea_Backlog.md`（问题库优先 + Idea 孵化）、`Glossary.md`、`Writing_&_Figure_Bank.md` | 是 |
 | `05_repro/` | L3 论文复现笔记、实验记录与外部代码仓索引 | 仅追踪文本/脚本 |
-| `99_system/` | 4 套标准模板（`templates/`）、脚本（`scripts/`）与 `library.bib` | 是 |
+| `99_system/` | 4 套模板（`templates/`）、演进日志（`WORKFLOW_CHANGELOG.md`）、方法论参考库（`references/`）、`library.bib` | 是 |
 | `READER.md` | **论文精读全流程操作手册**（Stage 0–5 速查 Checklist + AI 口令 + 专页地图） | 是 |
 | `AGENTS.md` | AI 协作宪章（防理解幻觉、强制原文锚点、三档触发协议） | 是 |
 

@@ -28,6 +28,21 @@
 
 int is_balanced(const char *s) {
     /* TODO: 用字符栈判断 () [] {} 是否匹配，匹配返回 1，否则返回 0 */
+    char data[MAXN];
+    // int len = s.size();  // 改：C 语言字符串是 const char*（没有 .size()），求长度用 strlen(s)
+    int len = (int)strlen(s);
+    int top = -1;
+    for (int i=0;i < len;i++) {
+        if (s[i] != '(' && s[i]!=')' && s[i]!='[' && s[i]!=']' && s[i]!='{' && s[i]!='}') continue;
+        else if (top==-1 || (s[i]=='(' || s[i]=='[' || s[i]=='{')) data[++top] = s[i];
+        else if ((s[i]==')' && data[top]=='(') || (s[i]==']' && data[top]=='[') || (s[i]=='}' && data[top]=='{')) {
+            // data[top--] = '0';  // 改：数组栈出栈只需 top--（逻辑边界由 top 决定，不必擦写内存）
+            top--;
+        }
+        else data[++top] = s[i];
+    }
+    // if (data[0] == '0') return 1;  // 改：空串/无括号串时 data[0] 未初始化！判栈空必须看 top == -1
+    if (top == -1) return 1;
     return 0;
 }
 
@@ -37,22 +52,59 @@ typedef struct {
     int top; /* 建议 EmptyTOS = -1 */
 } IntStack;
 
+/* 补：两个栈必须声明在函数外部作为全局/静态实体变量，供所有函数共享，且不需要野指针 */
+static IntStack stk1;
+static IntStack stk2;
+
+/* 补：仅当 stk2 为空时，把 stk1 全部元素依次弹入 stk2（颠倒两次 = 恢复 FIFO 顺序） */
+static void transfer_if_empty(void) {
+    if (stk2.top == -1) {
+        while (stk1.top != -1) {
+            stk2.data[++stk2.top] = stk1.data[stk1.top--];
+        }
+    }
+}
+
 void queue_init(void) {
     /* TODO: 初始化两个栈 */
+    // IntStack* stk1;       // 改：函数内定义的局部变量出函数就销毁，且未初始化指针直接 -> 会崩溃
+    // stk1->data = [0];     // 改：[0] 是 Python 语法；数组栈靠 top = -1 判空，不必清空 data[]
+    // stk1->top = -1;
+    // IntStack* stk2;
+    // stk2->data = [0];
+    // stk2->top = -1;
+    stk1.top = -1;
+    stk2.top = -1;
 }
 
 void queue_enq(int x) {
     /* TODO: 入队 */
+    // stk1->data[top++] = x; // 改：top 初始为 -1，必须先 ++top 再写（否则越界写 data[-1]），且应访问 stk1.top
+    stk1.data[++stk1.top] = x;
 }
 
 int queue_deq(int *out) {
     /* TODO: 出队，成功返回 1 并写入 *out；队空返回 0 */
-    return 0;
+    // if (stk2->data[0] != 0) return 0;  // 改：0 可能是合法入队数据，不能用 ==0 判空；应看 stk2.top == -1
+    // int top = -1;                      // 改：*out 只指向单个 int（见 main 中的 &v），不是数组
+    // for (int i=0;i<MAXN;i++) {
+    //     if (stk2->data[i] == 0) break;
+    //     out[++top] = stk2->data[i];
+    //     stk2->data[i] = 0;
+    // }
+    transfer_if_empty();
+    if (stk2.top == -1) return 0;
+    *out = stk2.data[stk2.top--];
+    return 1;
 }
 
 int queue_front(int *out) {
     /* TODO: 取队头但不出队，成功返回 1 并写入 *out；队空返回 0 */
-    return 0;
+    // return 0;
+    transfer_if_empty();
+    if (stk2.top == -1) return 0;
+    *out = stk2.data[stk2.top]; /* 只取队头不出栈，top 不减 */
+    return 1;
 }
 
 static char line_buf[MAXN];

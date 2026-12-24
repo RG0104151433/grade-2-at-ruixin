@@ -29,15 +29,75 @@
 #define MAX_TOKENS 256
 #define MAX_CAP 1005
 
+static int in_stack_prec(char op) {
+    if (op == '(') return 20;
+    if (op == '+' || op == '-') return 40;
+    if (op == '*' || op == '/') return 60;
+    return 0;
+}
+
+static int incoming_prec(char op) {
+    if (op == '(') return 100;
+    if (op == '+' || op == '-') return 30;
+    if (op == '*' || op == '/') return 50;
+    return 0;
+}
+
 /*
  * 将中缀 token 数组 infix[0..n-1] 转为后缀 token 数组 postfix（存入 out_len 个 token），
  * 并返回后缀表达式的 long long 计算结果。
  */
 long long infix_to_postfix_and_eval(char infix[][32], int n, char postfix[][32], int *out_len) {
-    /* TODO: 1) 按 In-stack / Incoming 优先级将 infix 转为 postfix；
-             2) 用操作数栈对 postfix 求值并返回结果（注意减法与除法的左右操作数顺序）。 */
-    *out_len = 0;
-    return 0;
+    /* 阶段 1：中缀转后缀 */
+    char op_stk[MAX_TOKENS];
+    int op_top = -1, k = 0;
+    for (int i = 0; i < n; ++i) {
+        char *tok = infix[i];
+        if (tok[0] >= '0' && tok[0] <= '9') {
+            strcpy(postfix[k++], tok);
+        } else if (tok[0] == ')') {
+            while (op_top >= 0 && op_stk[op_top] != '(') {
+                postfix[k][0] = op_stk[op_top--];
+                postfix[k][1] = '\0';
+                k++;
+            }
+            if (op_top >= 0) op_top--; /* 丢弃 '(' */
+        } else {
+            char op = tok[0];
+            while (op_top >= 0 && in_stack_prec(op_stk[op_top]) > incoming_prec(op)) {
+                postfix[k][0] = op_stk[op_top--];
+                postfix[k][1] = '\0';
+                k++;
+            }
+            op_stk[++op_top] = op;
+        }
+    }
+    while (op_top >= 0) {
+        postfix[k][0] = op_stk[op_top--];
+        postfix[k][1] = '\0';
+        k++;
+    }
+    *out_len = k;
+
+    /* 阶段 2：后缀求值（先弹右操作数 rhs，后弹左操作数 lhs） */
+    long long val_stk[MAX_TOKENS];
+    int val_top = -1;
+    for (int i = 0; i < k; ++i) {
+        char *tok = postfix[i];
+        if (tok[0] >= '0' && tok[0] <= '9') {
+            val_stk[++val_top] = strtoll(tok, NULL, 10);
+        } else {
+            long long rhs = val_stk[val_top--];
+            long long lhs = val_stk[val_top--];
+            long long res = 0;
+            if (tok[0] == '+') res = lhs + rhs;
+            else if (tok[0] == '-') res = lhs - rhs;
+            else if (tok[0] == '*') res = lhs * rhs;
+            else if (tok[0] == '/') res = lhs / rhs;
+            val_stk[++val_top] = res;
+        }
+    }
+    return val_top >= 0 ? val_stk[val_top] : 0;
 }
 
 typedef struct {
@@ -48,22 +108,31 @@ typedef struct {
 } CircularQueue;
 
 void cq_init(CircularQueue *q, int cap) {
-    /* TODO: 初始化循环队列（front = rear = 0，cap = cap） */
+    // q->data = [0]; // 改：C 语言不能用 [0] 给数组赋值；循环队列靠 front == rear 判空，不必清零 data[]
+    q->front = 0;
+    q->rear = 0;
+    q->cap = cap;
 }
 
 int cq_size(const CircularQueue *q) {
-    /* TODO: 返回 (q->cap + q->rear - q->front) % q->cap */
-    return 0;
+    return (q->cap + q->rear - q->front) % q->cap;
 }
 
 int cq_enqueue(CircularQueue *q, int x) {
-    /* TODO: 若满返回 0；否则入队并返回 1 */
-    return 0;
+    if (cq_size(q) == q->cap - 1) return 0;
+    // q->data[q->rear++] = x; // 改：循环队列推进 rear 必须对 q->cap 取模回绕，否则越界
+    q->data[q->rear] = x;
+    q->rear = (q->rear + 1) % q->cap;
+    return 1;
 }
 
 int cq_dequeue(CircularQueue *q, int *out) {
-    /* TODO: 若空返回 0；否则出队写入 *out 并返回 1 */
-    return 0;
+    // if (cq_size(q) == q->cap - 1) return 0; // 改：出队判空应是 front == rear（或 cq_size(q) == 0），不是判满
+    if (q->front == q->rear) return 0;
+    // out = q->data[--q->rear];               // 改：1) 写输出参数必须解引用 *out；2) 队列从 front 出队（--rear 是栈尾弹出）且须取模回绕
+    *out = q->data[q->front];
+    q->front = (q->front + 1) % q->cap;
+    return 1;
 }
 
 int main(void) {

@@ -24,7 +24,7 @@ updated: 2026-12-23
 
 # Yan2025_MemoryR1 — Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning
 
-> **读前意图（Read with Intent）**：[用户填写：这是一篇必须精读的论文，你希望从它身上重点搞懂或拿走什么？（如：RL 如何训练记忆管理 / 复现基线 / 找改进 Idea）]
+> **读前意图（Read with Intent）**：我希望从中了解智能体记忆相关研究的情况（由于是第一次读论文，确实这个每太想清楚）
 > **关联资产**：专题矩阵 [[LLM_Agent_Memory_Matrix]] ｜ 复现索引 [05_repro](../05_repro/README.md) ｜ 原始 PDF [Memory-R1.pdf](../00_inbox/Memory-R1%20(arXiv%202508.19828)%20-%20Enhancing%20LLM%20Agents%20to%20Manage%20and%20Utilize%20Memories%20via%20RL.pdf)
 
 ---
@@ -34,18 +34,9 @@ updated: 2026-12-23
 > **阅读区**：标题、摘要（p.1）、Fig. 1（p.2）、Fig. 2（p.4）、Table 1（p.6）、Conclusion & Limitations（p.8–9）。
 
 ### 1.1 一句话 TL;DR（用自己的话）
-- **[用户填写]**：
+- **[用户填写]**：针对当前绝大多数大模型自身所处的“无状态”情况和一般外置的知识库依赖直觉驱动且缺乏学习机制的情况，本文做着引入强化学习的 Memory-R1 机制，通过外设Memory Manager 和 Answer Agent 帮助大模型整理并合理筛选记忆信息。论文结果显示，仅通过较小样本的学习，该框架就达到了较好的准确率。
 
-### 1.2 5C 快速评估
-| 维度 | 评估内容（带原文锚点） |
-| :--- | :--- |
-| **Category（类别）** | 方法与框架创新（RL 微调的 LLM 外部记忆管理与利用框架，`[Sec 1, p.1–2]`） |
-| **Context（承接谁）** | 外部记忆/RAG 智能体（`MemGPT`, `Mem0`, `A-Mem`, `MemoryOS`）+ 结果驱动 LLM RL（`PPO`, `GRPO`, `Search-R1`, `ToolRL`）`[Sec 2, p.3]` |
-| **Correctness（大体靠谱吗）** | [用户填写：初看假设与主实验结果是否合理？] |
-| **Contributions（核心贡献）** | 1. 双智能体 RL 记忆框架：Memory Manager（`ADD/UPDATE/DELETE/NOOP`）+ Answer Agent（Memory Distillation）`[Sec 1, p.2]`<br>2. 数据高效微调：仅用 152 条训练 QA 对（PPO/GRPO）即可在 LoCoMo 上大幅超越强基线 `Mem0`/`MemoryOS`/`Memory-SFT` `[Sec 1, p.2; Table 1, p.6]`<br>3. 跨规模（3B–14B）与零样本跨数据集泛化（MSC, LongMemEval）及奖励/蒸馏/延迟系统分析 `[Sec 4.3–4.4, p.6–8]` |
-| **Clarity（可读性）** | [用户填写：读完摘要与图 1/图 2 后的主观感受] |
-
-### 1.3 全文结构与核心图表导航（已核实页码）
+### 1.2 全文结构与核心图表导航（已核实页码）
 - **Abstract & Sec 1 Introduction**（p.1–2）：无状态痛点、Teaser 对比图 `Fig. 1 (p.2)`
 - **Sec 2 Related Work**（p.3）：`2.1` Memory-Augmented Agents、`2.2` LLM & RL
 - **Sec 3 Method**（p.3–5）：总览图 `Fig. 2 (p.4)`
@@ -57,9 +48,11 @@ updated: 2026-12-23
   - `Sec 4.3` 泛化与可扩展性（p.6–7）：`Fig. 3 (p.6)`（Qwen 3B/7B/14B）、`Fig. 4 (p.6)`（LoCoMo/MSC/LongMemEval）
   - `Sec 4.4` 消融与分析（p.7–8）：`Fig. 5 (p.7)` 组件消融、`Fig. 6 (p.8)` 更强 Manager 叠加增益、`Fig. 7 (p.8)` PPO vs GRPO 曲线、`Table 2 (p.8)` J-reward vs EM-reward、`Fig. 8 (p.8)` 蒸馏 vs Reranker 延迟精度权衡
 - **Sec 5 Conclusion & Limitations**（p.8–9）：仅评测对话数据、两个 Agent **分开训练**而非端到端 MARL
-- **Appendix 索引**（p.11–20）：`A` 真实案例、`B` 数据构造、`C` LLM-as-a-Judge 细节、`D` 训练超参与实现细节、`F` 分题型明细、`G` 额外延迟/重排分析
+- **Appendix 索引**（p.11–20）：`A` 真实案例、`B` 数据构造、`C` LLM-as-a-Judge 细节、`D` 训练超参与实现细节、`E` 算法伪代码、`F` 分题型明细、`G` 额外延迟/重排分析
 
-### 1.4 L1 验收与止损门禁
+### 1.3 L1 快速体感、好奇点与分流门禁
+- **顺手记：好奇点 / 陌生点（选填，没想法直接留空）**：
+- **快速体感**：可读性（`[ ] 清晰` / `[ ] 一般` / `[ ] 晦涩`）｜ 前置门槛（`[ ] 低` / `[ ] 中` / `[ ] 高`）
 - [ ] **30 秒闭卷口述测试**：合上原文，能用 1–2 句话说清本文解决什么问题、核心由哪两个模块构成、用什么训练信号。
 - **分流结论**：`[x] 晋级 L2 → L3（用户指定必须精读）`
 
@@ -67,7 +60,8 @@ updated: 2026-12-23
 
 ## Part 2：L2 略读 / 泛读（Structural Skim，30–60 min）
 
-### 2.1 前人痛点与本文核心假设
+### 2.1 前人谱系（Context）、痛点与本文核心假设
+- **承接的前人路线 / 谱系位置**（参考 `Sec 2, p.3`：外部记忆智能体 `MemGPT/Mem0/A-Mem/MemoryOS` + 结果驱动 LLM RL `PPO/GRPO/Search-R1`）：[用户填写]
 - **现有方法的具体痛点**：[用户填写]
 - **本文押注的核心假设（Core Hypothesis）**：[用户填写]
 

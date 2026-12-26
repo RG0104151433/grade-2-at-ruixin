@@ -1,0 +1,26 @@
+{
+  "title": "M3-07：BST 插入、查找、删除与全局合法性校验 ADT（harness 模式）",
+  "mode": "harness",
+  "solution": "../../03_核心代码/07_BST核心操作与验证ADT.c",
+  "harness": "../驱动/07_driver.c",
+  "include_dirs": ["../驱动"],
+  "comparison": "tokens",
+  "timeout_seconds": 1.0,
+  "cases": [
+    {
+      "name": "bst_insert 与 bst_find（含重复键忽略与空树/未找到）",
+      "input": "1\n",
+      "expected": "PASS\n"
+    },
+    {
+      "name": "bst_delete 全边界（不存在/叶子/度1/度2/删根/删空）",
+      "input": "2\n",
+      "expected": "PASS\n"
+    },
+    {
+      "name": "is_valid_bst 全局不变量校验（跨层反例/重复键/INT极值）",
+      "input": "3\n",
+      "expected": "PASS\n"
+    }
+  ]
+}

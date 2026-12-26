@@ -1,0 +1,31 @@
+{
+  "title": "M3-06：二叉树重建、高度/叶子统计与非递归中序 ADT（harness 模式）",
+  "mode": "harness",
+  "solution": "../../03_核心代码/06_二叉树重建与遍历ADT.c",
+  "harness": "../驱动/06_driver.c",
+  "include_dirs": ["../驱动"],
+  "comparison": "tokens",
+  "timeout_seconds": 1.0,
+  "cases": [
+    {
+      "name": "build_from_pre_in 空树/7节点一般树/左斜树重建校验",
+      "input": "1\n",
+      "expected": "PASS\n"
+    },
+    {
+      "name": "tree_height 课件口径空树(-1)/叶子(0)/一般树高度",
+      "input": "2\n",
+      "expected": "PASS\n"
+    },
+    {
+      "name": "count_leaves 空树/单节点/一般树叶子计数",
+      "input": "3\n",
+      "expected": "PASS\n"
+    },
+    {
+      "name": "iter_inorder 非递归栈中序遍历（空树与一般树）",
+      "input": "4\n",
+      "expected": "PASS\n"
+    }
+  ]
+}

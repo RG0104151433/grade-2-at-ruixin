@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 265" width="700" height="265">
+  <rect width="700" height="265" fill="#ffffff" rx="6" />
+  <defs>
+    <marker id="arr-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+  </defs>
+  <style>text { font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }</style>
+
+  <!-- LEFT: RADIAL SERIES -->
+  <text x="165" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">径向分层（横截面）→ 串联（Part 2 P20）</text>
+  <circle cx="155" cy="115" r="76" fill="#ccfbf1" stroke="#1f2937" stroke-width="2.5" />
+  <circle cx="155" cy="115" r="46" fill="#ffffff" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" />
+  <circle cx="155" cy="115" r="14" fill="#1f2937" />
+  <text x="155" y="119" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="600">+</text>
+
+  <line x1="169" y1="115" x2="225" y2="115" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="141" y1="115" x2="85" y2="115" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="155" y1="101" x2="155" y2="45" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="155" y1="129" x2="155" y2="185" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="165" y1="105" x2="205" y2="65" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr-e)" />
+  <line x1="145" y1="125" x2="105" y2="165" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr-e)" />
+
+  <text x="238" y="82" font-size="12" fill="#111827">外层 κ (R~b)</text>
+  <text x="238" y="104" font-size="12" fill="#b45309">虚线: 分界面 r=R</text>
+  <text x="238" y="126" font-size="12" fill="#4b5563">内层空气 (a~R)</text>
+  <text x="238" y="148" font-size="12" fill="#dc2626">径向 E ⊥ 分界面</text>
+
+  <text x="165" y="214" text-anchor="middle" font-size="12" fill="#111827">每根径向场线依次穿过空气层和介质层</text>
+  <text x="165" y="236" text-anchor="middle" font-size="12" font-weight="600" fill="#111827">1/C = 1/C(a→R) + 1/C(R→b)（串联）</text>
+
+  <line x1="350" y1="10" x2="350" y2="255" stroke="#e5e7eb" stroke-width="1.5" />
+
+  <!-- RIGHT: AXIAL PARALLEL -->
+  <text x="525" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">轴向抽出（纵剖面）→ 并联（Quiz 3）</text>
+  <rect x="385" y="46" width="275" height="7" fill="#1f2937" />
+  <rect x="385" y="170" width="275" height="7" fill="#1f2937" />
+  <rect x="495" y="53" width="165" height="47" fill="#ccfbf1" />
+  <rect x="495" y="123" width="165" height="47" fill="#ccfbf1" />
+  <rect x="385" y="100" width="275" height="23" fill="#1f2937" />
+  <text x="522" y="116" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="600">内导体（同一等势体 +）</text>
+  <line x1="495" y1="40" x2="495" y2="182" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" />
+
+  <line x1="425" y1="100" x2="425" y2="57" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="460" y1="100" x2="460" y2="57" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="425" y1="123" x2="425" y2="166" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="460" y1="123" x2="460" y2="166" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="540" y1="100" x2="540" y2="57" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="600" y1="100" x2="600" y2="57" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="540" y1="123" x2="540" y2="166" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="600" y1="123" x2="600" y2="166" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+
+  <text x="440" y="38" text-anchor="middle" font-size="12" fill="#4b5563">空气段 l</text>
+  <text x="580" y="38" text-anchor="middle" font-size="12" fill="#111827">介质段 L−l (εᵣ)</text>
+  <text x="525" y="196" text-anchor="middle" font-size="12" fill="#b45309">分界面 ∥ 径向电场线，两段共享同一内外导体</text>
+  <text x="525" y="216" text-anchor="middle" font-size="12" fill="#4b5563">两段端电压均为 V，各自径向直达外柱</text>
+  <text x="525" y="238" text-anchor="middle" font-size="12" font-weight="600" fill="#111827">C = C_空气(l) + C_介质(L−l)（并联）</text>
+</svg>

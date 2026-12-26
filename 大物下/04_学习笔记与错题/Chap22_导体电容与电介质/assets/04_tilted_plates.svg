@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 265" width="700" height="265">
+  <rect width="700" height="265" fill="#ffffff" rx="6" />
+  <defs>
+    <marker id="arr-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b7280" />
+    </marker>
+  </defs>
+  <style>text { font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }</style>
+
+  <text x="350" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">倾斜极板电容器：沿平行于电场线切成窄条 → 无数微元电容并联（教材 #37）</text>
+
+  <polygon points="110,98 430,44 432,54 112,108" fill="#1f2937" />
+  <text x="442" y="54" font-size="12" fill="#dc2626" font-weight="600">上极板（等势体 A）</text>
+
+  <line x1="112" y1="108" x2="430" y2="108" stroke="#6b7280" stroke-width="1" stroke-dasharray="4,3" />
+  <text x="215" y="102" font-size="12" fill="#4b5563">θ（微小倾角）</text>
+
+  <polygon points="270,81 294,77 294,174 270,174" fill="#ccfbf1" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,2" />
+  <text x="282" y="192" text-anchor="middle" font-size="12" fill="#b45309" font-weight="600">dx</text>
+
+  <line x1="150" y1="102" x2="150" y2="170" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-e)" />
+  <line x1="210" y1="92" x2="210" y2="170" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-e)" />
+  <line x1="282" y1="80" x2="282" y2="170" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="355" y1="68" x2="355" y2="170" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-e)" />
+  <line x1="405" y1="60" x2="405" y2="170" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-e)" />
+
+  <rect x="110" y="174" width="322" height="10" fill="#1f2937" />
+  <text x="442" y="183" font-size="12" fill="#2563eb" font-weight="600">下极板（等势体 B）</text>
+
+  <line x1="92" y1="108" x2="92" y2="174" stroke="#6b7280" stroke-width="1.2" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)" />
+  <text x="78" y="146" text-anchor="middle" font-size="12" fill="#4b5563">d</text>
+  <text x="322" y="132" font-size="12" fill="#b45309" font-weight="600">d(x) ≈ d + xθ</text>
+
+  <line x1="110" y1="208" x2="432" y2="208" stroke="#6b7280" stroke-width="1.2" marker-end="url(#arr-dim)" />
+  <text x="110" y="226" text-anchor="middle" font-size="12" fill="#4b5563">x = 0</text>
+  <text x="430" y="226" text-anchor="middle" font-size="12" fill="#4b5563">x = l</text>
+
+  <text x="468" y="96" font-size="12" fill="#111827" font-weight="600">为何是并联积分？</text>
+  <text x="468" y="118" font-size="12" fill="#4b5563">每一窄条 dx 两端都直接</text>
+  <text x="468" y="136" font-size="12" fill="#4b5563">连在等势板 A 与 B 之间</text>
+  <text x="468" y="160" font-size="12" fill="#111827">dC = ε₀ l dx / (d + xθ)</text>
+  <text x="468" y="214" font-size="12" font-weight="600" fill="#111827">C = ∫ dC = (ε₀l/θ) ln(1 + lθ/d)</text>
+</svg>

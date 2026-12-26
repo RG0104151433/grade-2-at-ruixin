@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 265" width="700" height="265">
+  <rect width="700" height="265" fill="#ffffff" rx="6" />
+  <defs>
+    <marker id="arr-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+  </defs>
+  <style>text { font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }</style>
+
+  <!-- LEFT: SERIES -->
+  <text x="165" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">串联：分界面 ⊥ 电场线（作业 #57）</text>
+  <rect x="40" y="34" width="150" height="10" fill="#1f2937" />
+  <text x="200" y="43" font-size="12" fill="#dc2626" font-weight="600">+Q (A)</text>
+  <rect x="40" y="44" width="150" height="58" fill="#dbeafe" stroke="#9ca3af" />
+  <text x="52" y="77" font-size="12" fill="#111827" font-weight="500">κ₁ (d₁)</text>
+  <line x1="34" y1="102" x2="196" y2="102" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" />
+  <text x="200" y="106" font-size="12" fill="#b45309" font-weight="600">分界面 ⊥ E</text>
+  <rect x="40" y="102" width="150" height="58" fill="#ccfbf1" stroke="#9ca3af" />
+  <text x="52" y="135" font-size="12" fill="#111827" font-weight="500">κ₂ (d₂)</text>
+  <rect x="40" y="160" width="150" height="10" fill="#1f2937" />
+  <text x="200" y="169" font-size="12" fill="#2563eb" font-weight="600">−Q (B)</text>
+  <line x1="105" y1="46" x2="105" y2="155" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="135" y1="46" x2="135" y2="155" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="165" y1="46" x2="165" y2="155" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <text x="174" y="78" font-size="12" fill="#dc2626" font-weight="600">E</text>
+
+  <!-- Series Equivalent Circuit -->
+  <line x1="285" y1="42" x2="285" y2="74" stroke="#1f2937" stroke-width="1.5" />
+  <circle cx="285" cy="42" r="3" fill="#1f2937" />
+  <text x="295" y="46" font-size="12" fill="#111827">A</text>
+  <line x1="270" y1="74" x2="300" y2="74" stroke="#1f2937" stroke-width="2" />
+  <line x1="270" y1="84" x2="300" y2="84" stroke="#1f2937" stroke-width="2" />
+  <text x="306" y="83" font-size="12" fill="#111827">C₁</text>
+  <line x1="285" y1="84" x2="285" y2="120" stroke="#1f2937" stroke-width="1.5" />
+  <line x1="270" y1="120" x2="300" y2="120" stroke="#1f2937" stroke-width="2" />
+  <line x1="270" y1="130" x2="300" y2="130" stroke="#1f2937" stroke-width="2" />
+  <text x="306" y="129" font-size="12" fill="#111827">C₂</text>
+  <line x1="285" y1="130" x2="285" y2="164" stroke="#1f2937" stroke-width="1.5" />
+  <circle cx="285" cy="164" r="3" fill="#1f2937" />
+  <text x="295" y="168" font-size="12" fill="#111827">B</text>
+
+  <text x="165" y="196" text-anchor="middle" font-size="12" fill="#111827">同一根电场线依次穿过 κ₁、κ₂</text>
+  <text x="165" y="216" text-anchor="middle" font-size="12" fill="#4b5563">电荷量 Q 相同，电压相加：V = V₁ + V₂</text>
+  <text x="165" y="238" text-anchor="middle" font-size="12" font-weight="600" fill="#111827">1/C = 1/C₁ + 1/C₂</text>
+
+  <line x1="350" y1="10" x2="350" y2="255" stroke="#e5e7eb" stroke-width="1.5" />
+
+  <!-- RIGHT: PARALLEL -->
+  <text x="525" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">并联：分界面 ∥ 电场线（作业 #56）</text>
+  <rect x="380" y="34" width="150" height="10" fill="#1f2937" />
+  <text x="538" y="43" font-size="12" fill="#dc2626" font-weight="600">等势面 A</text>
+  <rect x="380" y="44" width="75" height="116" fill="#dbeafe" stroke="#9ca3af" />
+  <text x="392" y="105" font-size="12" fill="#111827" font-weight="500">κ₁</text>
+  <rect x="455" y="44" width="75" height="116" fill="#ccfbf1" stroke="#9ca3af" />
+  <text x="502" y="105" font-size="12" fill="#111827" font-weight="500">κ₂</text>
+  <line x1="455" y1="30" x2="455" y2="174" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" />
+  <rect x="380" y="160" width="150" height="10" fill="#1f2937" />
+  <text x="538" y="169" font-size="12" fill="#2563eb" font-weight="600">等势面 B</text>
+  <line x1="418" y1="46" x2="418" y2="155" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="438" y1="46" x2="438" y2="155" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="473" y1="46" x2="473" y2="155" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="493" y1="46" x2="493" y2="155" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+
+  <!-- Parallel Equivalent Circuit -->
+  <circle cx="635" cy="42" r="3" fill="#1f2937" />
+  <text x="644" y="46" font-size="12" fill="#111827">A</text>
+  <line x1="635" y1="42" x2="635" y2="62" stroke="#1f2937" stroke-width="1.5" />
+  <line x1="605" y1="62" x2="665" y2="62" stroke="#1f2937" stroke-width="1.5" />
+  <line x1="605" y1="62" x2="605" y2="96" stroke="#1f2937" stroke-width="1.5" />
+  <line x1="593" y1="96" x2="617" y2="96" stroke="#1f2937" stroke-width="2" />
+  <line x1="593" y1="106" x2="617" y2="106" stroke="#1f2937" stroke-width="2" />
+  <text x="572" y="105" font-size="12" fill="#111827">C₁</text>
+  <line x1="605" y1="106" x2="605" y2="142" stroke="#1f2937" stroke-width="1.5" />
+  <line x1="665" y1="62" x2="665" y2="96" stroke="#1f2937" stroke-width="1.5" />
+  <line x1="653" y1="96" x2="677" y2="96" stroke="#1f2937" stroke-width="2" />
+  <line x1="653" y1="106" x2="677" y2="106" stroke="#1f2937" stroke-width="2" />
+  <text x="681" y="105" font-size="12" fill="#111827">C₂</text>
+  <line x1="665" y1="106" x2="665" y2="142" stroke="#1f2937" stroke-width="1.5" />
+  <line x1="605" y1="142" x2="665" y2="142" stroke="#1f2937" stroke-width="1.5" />
+  <line x1="635" y1="142" x2="635" y2="164" stroke="#1f2937" stroke-width="1.5" />
+  <circle cx="635" cy="164" r="3" fill="#1f2937" />
+  <text x="644" y="168" font-size="12" fill="#111827">B</text>
+
+  <text x="525" y="196" text-anchor="middle" font-size="12" fill="#111827">电场线各自独立穿过 κ₁ 或 κ₂，不跨分界面</text>
+  <text x="525" y="216" text-anchor="middle" font-size="12" fill="#4b5563">端电压 V 相同，电荷相加：Q = Q₁ + Q₂</text>
+  <text x="525" y="238" text-anchor="middle" font-size="12" font-weight="600" fill="#111827">C = C₁ + C₂</text>
+</svg>

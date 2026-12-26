@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 265" width="700" height="265">
+  <rect width="700" height="265" fill="#ffffff" rx="6" />
+  <defs>
+    <marker id="arr-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+  </defs>
+  <style>text { font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }</style>
+
+  <!-- LEFT: 4 COAXIAL CYLINDERS -->
+  <text x="165" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">四层同轴 b、c 短接（作业 #84）</text>
+  <circle cx="150" cy="118" r="82" fill="#ccfbf1" stroke="#1f2937" stroke-width="2" />
+  <circle cx="150" cy="118" r="60" fill="#e5e7eb" stroke="#d97706" stroke-width="2" />
+  <circle cx="150" cy="118" r="40" fill="#dbeafe" stroke="#d97706" stroke-width="2" />
+  <circle cx="150" cy="118" r="16" fill="#1f2937" />
+  <text x="150" y="122" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="600">a</text>
+
+  <line x1="150" y1="58" x2="150" y2="78" stroke="#d97706" stroke-width="4" />
+  <line x1="150" y1="158" x2="150" y2="178" stroke="#d97706" stroke-width="4" />
+
+  <line x1="166" y1="118" x2="188" y2="118" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="210" y1="118" x2="230" y2="118" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="134" y1="118" x2="112" y2="118" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="90" y1="118" x2="70" y2="118" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+
+  <text x="242" y="88" font-size="12" fill="#b45309" font-weight="600">b、c 金属条短接</text>
+  <text x="242" y="108" font-size="12" fill="#4b5563">b~c 等势 → E = 0</text>
+  <text x="242" y="130" font-size="12" fill="#dc2626">仅 a~b 与 c~d 有场</text>
+  <text x="242" y="152" font-size="12" fill="#111827">等效为两段串联</text>
+  <text x="165" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="#111827">C/L = 2πε₀ / ln(R_b·R_d / R_a·R_c)</text>
+
+  <line x1="355" y1="10" x2="355" y2="255" stroke="#e5e7eb" stroke-width="1.5" />
+
+  <!-- RIGHT: CAPACITANCE BRIDGE -->
+  <text x="530" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">电容电桥：节点等势判定（教材 #35 / #38）</text>
+  <line x1="395" y1="115" x2="525" y2="50" stroke="#1f2937" stroke-width="1.5" />
+  <line x1="525" y1="50" x2="655" y2="115" stroke="#1f2937" stroke-width="1.5" />
+  <line x1="395" y1="115" x2="525" y2="180" stroke="#1f2937" stroke-width="1.5" />
+  <line x1="525" y1="180" x2="655" y2="115" stroke="#1f2937" stroke-width="1.5" />
+  <line x1="525" y1="50" x2="525" y2="180" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" />
+  <circle cx="525" cy="115" r="14" fill="#ffffff" stroke="#d97706" stroke-width="1.8" />
+  <text x="525" y="119" text-anchor="middle" font-size="12" fill="#b45309" font-weight="600">C₅</text>
+
+  <rect x="444" y="68" width="28" height="20" rx="3" fill="#ffffff" stroke="#9ca3af" />
+  <text x="458" y="82" text-anchor="middle" font-size="12" fill="#111827">C₁</text>
+  <rect x="578" y="68" width="28" height="20" rx="3" fill="#ffffff" stroke="#9ca3af" />
+  <text x="592" y="82" text-anchor="middle" font-size="12" fill="#111827">Cₓ</text>
+  <rect x="444" y="140" width="28" height="20" rx="3" fill="#ffffff" stroke="#9ca3af" />
+  <text x="458" y="154" text-anchor="middle" font-size="12" fill="#111827">C₂</text>
+  <rect x="578" y="140" width="28" height="20" rx="3" fill="#ffffff" stroke="#9ca3af" />
+  <text x="592" y="154" text-anchor="middle" font-size="12" fill="#111827">C₃</text>
+
+  <circle cx="395" cy="115" r="4" fill="#dc2626" />
+  <text x="383" y="119" text-anchor="end" font-size="12" fill="#dc2626" font-weight="600">V+</text>
+  <circle cx="655" cy="115" r="4" fill="#2563eb" />
+  <text x="665" y="119" font-size="12" fill="#2563eb" font-weight="600">V−</text>
+  <circle cx="525" cy="50" r="4" fill="#d97706" />
+  <text x="525" y="42" text-anchor="middle" font-size="12" fill="#b45309" font-weight="600">节点 c</text>
+  <circle cx="525" cy="180" r="4" fill="#d97706" />
+  <text x="525" y="196" text-anchor="middle" font-size="12" fill="#b45309" font-weight="600">节点 d</text>
+
+  <text x="530" y="218" text-anchor="middle" font-size="12" fill="#111827">平衡条件 C₁C₃ = C₂Cₓ → V_c = V_d（中臂 C₅ 拆除）</text>
+  <text x="530" y="238" text-anchor="middle" font-size="12" fill="#4b5563">不平衡时：对孤立节点 c、d 列净电荷之和为 0</text>
+</svg>

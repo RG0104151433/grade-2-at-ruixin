@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 265" width="700" height="265">
+  <rect width="700" height="265" fill="#ffffff" rx="6" />
+  <defs>
+    <marker id="arr-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+  </defs>
+  <style>text { font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }</style>
+
+  <!-- LEFT: INSERTED METAL SHEET -->
+  <text x="165" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">插入孤立金属板 → 串联（作业 #19）</text>
+  <rect x="55" y="36" width="160" height="9" fill="#1f2937" />
+  <text x="223" y="45" font-size="12" fill="#dc2626" font-weight="600">+Q (A)</text>
+  <rect x="55" y="85" width="160" height="36" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5" />
+  <text x="135" y="107" text-anchor="middle" font-size="12" fill="#111827" font-weight="600">金属板内 E = 0</text>
+  <text x="223" y="96" font-size="12" fill="#2563eb">感应 −Q</text>
+  <text x="223" y="118" font-size="12" fill="#dc2626">感应 +Q</text>
+  <rect x="55" y="166" width="160" height="9" fill="#1f2937" />
+  <text x="223" y="175" font-size="12" fill="#2563eb" font-weight="600">−Q (B)</text>
+
+  <line x1="95" y1="46" x2="95" y2="81" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="135" y1="46" x2="135" y2="81" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="175" y1="46" x2="175" y2="81" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <text x="35" y="68" font-size="12" fill="#4b5563">d₁</text>
+  <line x1="95" y1="122" x2="95" y2="162" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="135" y1="122" x2="135" y2="162" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="175" y1="122" x2="175" y2="162" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <text x="35" y="148" font-size="12" fill="#4b5563">d₂</text>
+
+  <text x="165" y="200" text-anchor="middle" font-size="12" fill="#111827">中间金属板悬空孤立，两间隙同带荷 Q</text>
+  <text x="165" y="220" text-anchor="middle" font-size="12" fill="#4b5563">有效空气厚 d₁ + d₂ = d − l，与插入位置无关</text>
+  <text x="165" y="242" text-anchor="middle" font-size="12" font-weight="600" fill="#111827">C = ε₀A / (d − l)</text>
+
+  <line x1="350" y1="10" x2="350" y2="255" stroke="#e5e7eb" stroke-width="1.5" />
+
+  <!-- RIGHT: 3 PLATES INTERLEAVED -->
+  <text x="525" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">三板交错接导线 → 并联（作业 #26）</text>
+  <rect x="425" y="42" width="160" height="9" fill="#2563eb" />
+  <text x="594" y="51" font-size="12" fill="#2563eb" font-weight="600">节点 A</text>
+  <rect x="425" y="102" width="160" height="9" fill="#dc2626" />
+  <text x="594" y="111" font-size="12" fill="#dc2626" font-weight="600">节点 B (+)</text>
+  <rect x="425" y="166" width="160" height="9" fill="#2563eb" />
+  <text x="594" y="175" font-size="12" fill="#2563eb" font-weight="600">节点 A</text>
+
+  <polyline points="425,46 392,46 392,170 425,170" fill="none" stroke="#2563eb" stroke-width="2" />
+  <line x1="392" y1="108" x2="368" y2="108" stroke="#2563eb" stroke-width="2" />
+  <circle cx="368" cy="108" r="3.5" fill="#2563eb" />
+  <text x="364" y="97" font-size="12" fill="#2563eb" font-weight="600">A</text>
+  <line x1="585" y1="106" x2="668" y2="106" stroke="#dc2626" stroke-width="2" />
+  <circle cx="668" cy="106" r="3.5" fill="#dc2626" />
+  <text x="662" y="95" font-size="12" fill="#dc2626" font-weight="600">B</text>
+
+  <line x1="470" y1="101" x2="470" y2="55" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="510" y1="101" x2="510" y2="55" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="550" y1="101" x2="550" y2="55" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="470" y1="112" x2="470" y2="162" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="510" y1="112" x2="510" y2="162" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+  <line x1="550" y1="112" x2="550" y2="162" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-e)" />
+
+  <text x="410" y="79" font-size="12" fill="#4b5563">d₁</text>
+  <text x="410" y="143" font-size="12" fill="#4b5563">d₂</text>
+
+  <text x="525" y="200" text-anchor="middle" font-size="12" fill="#111827">上下两间隙均跨接在节点 A 与 B 之间（同压 V）</text>
+  <text x="525" y="220" text-anchor="middle" font-size="12" fill="#4b5563">推广：N 块交替接 A/B 的极板构成 N−1 个并联电容</text>
+  <text x="525" y="242" text-anchor="middle" font-size="12" font-weight="600" fill="#111827">C = ε₀A (1/d₁ + 1/d₂)</text>
+</svg>
